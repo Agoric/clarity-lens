@@ -1,0 +1,17 @@
+Issue: ymax: which token to use for Axelar Gas
+Link: https://github.com/Agoric/agoric-sdk/issues/11501
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+We need to finalize which token will be used to pay gas fees for Axelar GMP.
+
+
+At the moment, `BLD` is used to cover gas fees on the `axelar-local` setup, while `aUSDC` is used on testnet.
+For mainnet, what token should we use, and what are the available options?
+
+Comments:
+- @ dckc | 2025-07-21T17:36:19Z | https://github.com/Agoric/agoric-sdk/issues/11501#issuecomment-3097708525
+contract / deployment use BLD as of #11590
+
+if there's more to do, please re-open and clarify

@@ -1,0 +1,45 @@
+Issue: Deploy Ymax Factory Contracts on Supported EVM Chains
+Link: https://github.com/Agoric/agoric-sdk/issues/11933
+
+Issue body:
+# What
+In reference to [#370 in ag-pvt](https://github.com/Agoric/agoric-private/issues/370) and #11920 we are adding support for extra chains in portfolio contract for which we also need to upload factory contract on these chains.
+
+## How
+Deploy factory contracts on the following:
+
+- [x] Arbitrum testnet
+- [x] Arbitrum mainnet
+- [ ] Optimism testnet
+- [x] Optimism mainnet
+- [x] Base testnet
+- [x] Base mainnet
+
+Comments:
+- @ amessbee | 2025-09-23T16:23:06Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3324729475
+We have tested created a `Compound` position on both Arbitrum and Base on devnet and we have tested creating an `Aave` position on Arbitrum on devnet.
+We have also tested `withdraw` from the protocols to the chain on both Arbitrum and Base but didn't completely test moving funds all the way back to user's account.
+
+CC: @frazarshad @LuqiPan
+
+- @ dckc | 2025-09-30T17:55:38Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3353242534
+I'm trying to use Avalanche mainnet... am I likely to win?
+
+- @ abad-agoric | 2025-10-08T21:43:50Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3383339232
+@amessbee Can you please update the list of where we've deployed factory contracts? We can use this single ticket to track status of them all - I added Avalanche (which i think is done) and Etheruem.
+
+- @ dckc | 2025-10-09T15:22:47Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3386244824
+Ideally record the address of the contract and the date/time it was installed. Oh... And the version of the contract.
+
+- @ LuqiPan | 2025-10-09T16:43:26Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3386666137
+Need tokens for:
+Eth
+Base
+Optimism
+
+- @ rabi-siddique | 2025-10-10T11:00:36Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3389372086
+We have mainnet deployment of Factory contracts on all supported EVM chains. 
+As for testnets, updated contract is only present on Arbitrum and Avalanche.
+
+- @ rabi-siddique | 2025-10-10T11:29:51Z | https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3389527971
+After merging #12086, the Factory contract deployment is complete on all testnets except Optimism

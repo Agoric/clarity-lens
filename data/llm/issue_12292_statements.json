@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue #12292",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+    "quote": "Create `MsgSetDenomMetaData` in `agoric-sdk/golang/cosmos/proto/agoric/vbank/msgs.proto`, which should be a standard Cosmos-SDK v0.50 `x/gov` proposal message."
+  },
+  {
+    "author": "Issue #12292",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+    "quote": "Add an `authority` parameter to the constructor for `agoric-sdk/golang/x/vbank/keeper.NewKeeper`, and provide the `x/gov` authority address to it in the call to `vbank.NewKeeper` in `agoric-sdk/golang/cosmos/app.NewAgoricApp`."
+  },
+  {
+    "author": "Issue #12292",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+    "quote": "Add `SetDenomMetaData` to the `agoric-sdk/golang/cosmos/x/vbank/types/expected_keepers.go` `BankKeeper` interface, with exactly the same type as `x/bank/keeper.SetDenomMetaData`."
+  },
+  {
+    "author": "Issue #12292",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+    "quote": "Add `MsgSetDenomMetaData` to the `agoric-sdk/golang/cosmos/x/vbank/types/msg_server.go`, and have it verify the `authority` field matches the Keeper's authority, and make other consistency checks for the message before calling `bankKeeper.SetDenomMetaData` with the appropriate parameters."
+  }
+]

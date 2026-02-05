@@ -1,0 +1,9 @@
+Issue: ✨Set up Copilot instructions
+Link: https://github.com/Agoric/agoric-sdk/issues/11717
+
+Issue body:
+Configure instructions for this repository as documented in [Best practices for Copilot coding agent in your repository](https://gh.io/copilot-coding-agent-tips)
+
+<Onboard this repo>
+
+Comments:

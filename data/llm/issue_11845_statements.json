@@ -1,0 +1,12 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11845",
+    "quote": "Rather, I hope to eventually enhance the ses causal `console` so it can *safely* do everything we needed tracers to do, but with a different API."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11845",
+    "quote": "At that point we can deprecate `makeTracer` and refactor its uses to avoid these hazards."
+  }
+]

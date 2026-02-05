@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue #11813",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11813",
+    "quote": "Run `yarn codegen` in both `cosmic-proto` and `client-utils` (at least until https://github.com/Agoric/agoric-sdk/issues/11763), and check whether the working tree is dirty."
+  }
+]

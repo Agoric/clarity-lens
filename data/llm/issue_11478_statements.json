@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue #11478",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+    "quote": "LocalChainAccount's `MsgSend` transaction message can be rewritten for hooked address receivers to deposit to the base account address."
+  },
+  {
+    "author": "Issue #11478",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+    "quote": "After the `MsgSend` completes successfully, the LocalChainAccount will call `E(vtransferBridgeManager).fromBridge(obj)` with a forged `obj` that activates the same vtransfer callbacks as an IBC transfer would."
+  },
+  {
+    "author": "Issue #11478",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+    "quote": "Providing the `vtransferBridgeManager` to `prepareLocalChainAccountKit` is an increase of the LCA's privileges, but its limited use can be easily audited."
+  },
+  {
+    "author": "Issue #11478",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+    "quote": "FastUSDC multichain tests can exercise this feature."
+  },
+  {
+    "author": "Issue #11478",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+    "quote": "Can be accomplished entirely via a core-eval upgrading `vat-transfer` and `vat-localchain`."
+  }
+]

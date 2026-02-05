@@ -1,0 +1,12 @@
+[
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3469711295",
+    "quote": "reject plan that results in CCTP transfer of < $1"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3469711953",
+    "quote": "reject plan with circular order"
+  }
+]

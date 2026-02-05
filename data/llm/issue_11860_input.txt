@@ -1,0 +1,38 @@
+Issue: ymax-planner: optimize transaction watcher for high-volume scenarios
+Link: https://github.com/Agoric/agoric-sdk/issues/11860
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. 
+If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+## How it works now
+- Each pending transaction spawns individual EVM event listeners  
+  ([pending-tx-manager.ts:77](https://github.com/Agoric/agoric-sdk/blob/rs-resolver-updates-for-gmp/services/ymax-planner/src/pending-tx-manager.ts#L77),  
+  [pending-tx-manager.ts:112](https://github.com/Agoric/agoric-sdk/blob/rs-resolver-updates-for-gmp/services/ymax-planner/src/pending-tx-manager.ts#L112))
+- GMP watcher: Listens for `MulticallExecuted` events  
+  ([gmp-watcher.ts:67](https://github.com/Agoric/agoric-sdk/blob/rs-resolver-updates-for-gmp/services/ymax-planner/src/watchers/gmp-watcher.ts#L67))
+- CCTP watcher: Listens for `Transfer` events  
+  ([cctp-watcher.ts:102](https://github.com/Agoric/agoric-sdk/blob/rs-resolver-updates-for-gmp/services/ymax-planner/src/watchers/cctp-watcher.ts#L102))
+- Each listener has a 5-minute timeout with a cleanup mechanism
+
+## Scalability concerns
+1. **RPC Provider Limits**  
+   Services like Alchemy/Infura have connection limits that could be exceeded with high transaction volumes.
+2. **Memory Usage**  
+   Linear scaling of listeners and timeout objects.
+3. **Network Overhead**  
+   Each listener maintains separate connections to EVM providers.
+
+## Possible design direction
+Instead of creating a new listener for every pending transaction:
+- Have **one listener per supported chain**.  
+- That listener would listen events on:  
+  - The **USDC contract** for CCTP transfers.  
+  - The **Axelar gateway contract** for GMP transactions.
+
+Comments:
+- @ rabi-siddique | 2025-09-02T04:43:05Z | https://github.com/Agoric/agoric-sdk/issues/11860#issuecomment-3243759899
+## Next steps
+- Inspect actual memory usage under load to confirm scaling concerns.
+- Verify how many concurrent connections typical RPC providers allow.
+- Determine if batching or shared listeners could reduce overhead.

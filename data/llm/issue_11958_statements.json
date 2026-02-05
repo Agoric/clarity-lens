@@ -1,0 +1,22 @@
+[
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+    "quote": "client process keeps a sequence number"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+    "quote": "Retrieve the sequence number from API (query auth account - find corresponding cosmjs code)"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+    "quote": "Increment on each send."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+    "quote": "If there's any sequence number issue, retrieve again"
+  }
+]

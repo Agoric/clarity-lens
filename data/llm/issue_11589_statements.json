@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+    "quote": "Design and implement a dynamic or configurable gas estimation mechanism in the contract."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+    "quote": "Design and automate the funding process for the Factory contract."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+    "quote": "Implement the ability for remote EVM accounts to send responses back to Agoric."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+    "quote": "Ensure remote accounts receive native gas tokens to support outgoing transactions."
+  }
+]

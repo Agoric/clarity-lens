@@ -1,0 +1,61 @@
+Issue: NPM packages broken since adopting workspace protocol
+Link: https://github.com/Agoric/agoric-sdk/issues/11598
+
+Issue body:
+## Describe the bug
+We adopted the yarn's workspace protocol quite a while ago. Since then our packages published to npm are broken as we are using an outdated version of lerna which does not replace `workspace:*` entries with the actual versions when publishing to npm.
+
+## To Reproduce
+Steps to reproduce broken package behavior:
+
+- try installing any agoric-sdk package using the `latest` or `u21` tag outside of agoric-sdk monorepo
+- throws `Workspace not found` error
+
+Steps to reproduce broken publishing behavior:
+ - see u21's recent publish to npm. 
+
+## Expected behavior
+- Should not throw above error and successfully install the package. 
+- Lerna should publish the correct package.json files to npm (`workspace:*` replaced with actual versions)
+
+## Platform Environment
+ - what OS are you using? what version of Node.js? MacOS, node 20.19.1
+ - is there anything special/unusual about your platform? Nope
+ - what version of the Agoric-SDK are you using? (run `git describe --tags --always`) master or release branch
+
+Comments:
+- @ mhofman | 2025-07-14T18:44:30Z | https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070603376
+Integration tests should have caught this, but they've been [broken](https://github.com/Agoric/agoric-sdk/issues/9258) for some time
+
+- @ turadg | 2025-07-14T19:42:47Z | https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070750674
+Upgrading Lerna has been blocked on migrating the custom versioning in https://github.com/Agoric/agoric-sdk/blob/master/.yarn/patches/%40lerna-conventional-commits-npm-5.6.2-a373ba4bc0.patch
+
+See 2023 attempt,
+- https://github.com/Agoric/agoric-sdk/pull/8062
+
+We shouldn't need Lerna in order to publish packages. `yarn pack` will resolve the workspace protocol to create working tarballs for publishing. But the quickest fix for this issue is I think to use `lerna version` to bump versions and then `yarn pack` to get resolve the workspace dependencies. E.g. at this line,
+https://github.com/Agoric/agoric-sdk/blob/91c9e91fe9e3b387b86dc6c6ca5d0f75a01f7948/MAINTAINERS.md?plain=1#L267
+
+change it to something like,
+```sh
+yarn workspaces foreach --all --topological --no-private npm publish --tolerate-republish
+```
+
+- @ mhofman | 2025-07-14T19:55:05Z | https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070779770
+> We shouldn't need Lerna in order to publish packages
+
+It shouldn't but our release process is currently based on `lerna` and (ab)uses pre-release versions too. I'm a little worried at having to change our process to fix this.
+
+
+
+> See 2023 attempt,
+
+Looks like there was a more recent attempt by @michaelfig : https://github.com/Agoric/agoric-sdk/pull/11503
+
+- @ mhofman | 2025-07-15T04:16:35Z | https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3071830769
+As mentioned in https://github.com/Agoric/agoric-sdk/pull/11599#issuecomment-3071816914, I believe https://github.com/Agoric/agoric-sdk/pull/11397 also regressed the semver constraints by using `workspace:*` instead of `workspace:^`. We likely should fix before we start publishing packages with `=` [constraints](https://yarnpkg.com/features/workspaces#cross-references).
+
+- @ turadg | 2025-07-15T13:16:44Z | https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3073563756
+> As mentioned in https://github.com/Agoric/agoric-sdk/pull/11599#issuecomment-3071816914, I believe https://github.com/Agoric/agoric-sdk/pull/11397 also regressed the semver constraints by using `workspace:*` instead of `workspace:^`. We likely should fix before we start publishing packages with `=` [constraints](https://yarnpkg.com/features/workspaces#cross-references).
+
+I replied there with counterpoints.

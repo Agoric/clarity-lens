@@ -1,0 +1,56 @@
+Issue: Add GMP abstraction layer over transfer with end-to-end ack semantics
+Link: https://github.com/Agoric/agoric-sdk/issues/11828
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. 
+If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+## Problem
+
+`lca.transfer()` resolves once the Agoric → Axelar IBC hop succeeds.  
+This is fine for simple token transfers, but misleading for multi-step flows.
+
+Example (ymax):
+- Agoric → Axelar transfer succeeds.
+- Axelar then reads the memo and performs an additional action on the destination EVM chain.
+
+Right now, the caller sees success **before** the downstream operation is actually confirmed.
+
+## Desired Behavior
+GMP should be its own abstraction layer that exposes a GMP-style call which resolves only when the end-to-end operation is acknowledged, not merely when the IBC packet is relayed. This keeps the caller API consistent regardless of the underlying transport.
+
+## Design (transport-agnostic, layered)
+
+- Implement a **GMP invocation** that:
+  - Sends the message over the current transport (Axelar today; Hyperlane or others in future).
+  - **Holds a promise** that resolves only on **ack** delivered by a resolver service.
+- Internals:
+  - Maintain a **pending-vows table** keyed by message/trace ID.
+  - On ack from the resolver, resolve the corresponding vow.
+- Callers use the **GMP API**; they do **not** call `lca.transfer()` directly for multi-step flows.
+
+Comments:
+- @ rabi-siddique | 2025-08-27T05:54:23Z | https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226825433
+For the Axelar stuff, we need to clarify and design around a few points:
+
+- Confirm whether the `messageId` is emitted by the `AxelarGateway` contract upon successful execution of the downstream transaction (e.g., remote account creation).
+
+- Determine if this `messageId` is returned to Agoric after the IBC transfer succeeds, so we can use it as a correlation handle for resolving vows.
+
+- @ rabi-siddique | 2025-08-27T05:57:57Z | https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805
+If we naïvely create one listener per pending transaction, 10,000 pending tx would mean 10,000 listeners — which is not scalable.
+
+### Alternative: Shared AxelarGateway Event Listener
+
+Instead of creating a listener per pending transaction/account, we can run a single subscription to AxelarGateway events and match by `messageId`:
+
+### Flow
+
+- Subscribe once to AxelarGateway execution events.
+- For each event, extract `messageId` and outcome (success/failure).
+- If `messageId` ∈ our pending set, resolve/reject the corresponding vow and remove it from the table.
+
+- @ rabi-siddique | 2025-08-29T06:43:38Z | https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3235914852
+> Determine if this messageId is returned to Agoric after the IBC transfer succeeds, so we can use it as a correlation handle for resolving vows.
+
+@frazarshad confirmed. `messageId` is not returned back to Agoric.

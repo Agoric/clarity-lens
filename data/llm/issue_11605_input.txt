@@ -1,0 +1,11 @@
+Issue: Once 7/15 sync is done, fix golden error tests broken by `qp`
+Link: https://github.com/Agoric/agoric-sdk/issues/11605
+
+Issue body:
+When working on #11594 , some agoric-sdk golden error message tests were broken because of improvements to error messages emitted by endo. Specifically, pattern error messages used to quote nested patterns using `q`, but now use `qp`. During the transition, we made some of these golden tests less precise, tolerating anything at the position of these quoted nested patterns. Once this transition is behind us, we should restore the precision of these golden tests.
+
+Admittedly, it is hard to write good goldens for messages containing `qp`-quoted elements. Refer to the existing `qp` error message tests in endo to see some reasonable patterns.
+
+See https://github.com/Agoric/agoric-sdk/pull/11594/commits/c7fbaf83ec7c9786d2c94275cea1a1fb99ba7c1b
+
+Comments:

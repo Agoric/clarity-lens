@@ -1,0 +1,162 @@
+Issue: Multichain `swap-on-osmosis` fails to configure contracts on newer `osmod`
+Link: https://github.com/Agoric/agoric-sdk/issues/11450
+
+Issue body:
+## Describe the bug
+Osmosis v28 appears not to support the same APIs as Osmosis v25, so the multichain-testing of `swap-on-osmosis` fails.
+
+## To Reproduce
+Steps to reproduce the behavior:
+1. Go to [multichain-e2e workflow](https://github.com/Agoric/agoric-sdk/actions/workflows/multichain-e2e.yml)
+2. Click on the grey 'Run Workflow' and set the options to `mfig-upgrade-starship` and `swap-on-osmosis` as per this screenshot:
+
+![Image](https://github.com/user-attachments/assets/5becef87-edc3-4930-9b9c-6de9fa63a064)
+
+3. Click the green 'Run Workflow'
+4. See the 'Multichain E2E Tests' workflow start running on the `mfig-upgrade-starship` branch.
+5. Click on the title and navigate to the individual job:
+
+![Image](https://github.com/user-attachments/assets/d38711b9-d152-4801-80cf-01efa3fee61a)
+
+6. Watch the job run and eventually fail.
+7. See error:
+ 
+<details><summary>Expand for a text output capture, or visit the <a href="https://github.com/Agoric/agoric-sdk/actions/runs/15478682031/job/43583513011?pr=11411#step:16:178">original CI run showing failures</a></summary>
+
+```
+Pool Route is not set for agoric.ubld <> osmosis.uosmo (Error#1)
+Pool being created with assets ubld and uosmo
+Error#1: Hash not found for ubld on osmosis
+    at getDenomHash (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:638:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async getFinalDenom (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:649:18)
+    at async Promise.all (index 0)
+    at async getPoolRoute (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:707:33)
+    at async isRouteSet (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:821:7)
+    at async setupNewPool (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:836:11)
+    at async setupPoolsInBatch (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:857:7)
+    at async file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/swap-anything.test.ts:90:3
+
+destination wallet balances before transfer:  [ { denom: 'uosmo', amount: '9879400000' } ]
+Transferred tokens found on destination address: osmo1636nze5spm2kp8lh3xef0tee6qmjlamwy84302
+Pool Route is not set for cosmoshub.uatom <> osmosis.uosmo (Error#2)
+Pool being created with assets uatom and uosmo
+Error#2: Hash not found for uatom on osmosis
+    at getDenomHash (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:638:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async getFinalDenom (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:649:18)
+    at async Promise.all (index 0)
+    at async getPoolRoute (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:707:33)
+    at async isRouteSet (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:821:7)
+    at async setupNewPool (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:836:11)
+    at async setupPoolsInBatch (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:857:7)
+    at async file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/swap-anything.test.ts:90:3
+
+destination wallet balances before transfer:  [
+  { denom: 'gamm/pool/1', amount: '100000000000000000000' },
+  {
+    denom: 'ibc/E7827844CB818EE9C4DB2C159F1543FF62B26213B44CE8029D5CEFE52F0EE596',
+    amount: '90000000'
+  },
+  { denom: 'uosmo', amount: '8829390000' }
+]
+Transferred tokens found on destination address: osmo1636nze5spm2kp8lh3xef0tee6qmjlamwy84302
+Pool Route is not set for cosmoshub.uatom <> agoric.ubld (Error#3)
+Pool being created with assets uatom and ubld
+Error#3: Query failed with (6): type: alloc::vec::Vec<osmosis_std::types::osmosis::poolmanager::v1beta1::SwapAmountInRoute>; key: [00, 0D, 72, 6F, 75, 74, 69, 6E, 67, 5F, 74, 61, 62, 6C, 65, 00, 44, 69, 62, 63, 2F, 32, 37, 33, 39, 34, 46, 42, 30, 39, 32, 44, 32, 45, 43, 43, 44, 35, 36, 31, 32, 33, 43, 37, 34, 46, 33, 36, 45, 34, 43, 31, 46, 39, 32, 36, 30, 30, 31, 43, 45, 41, 44, 41, 39, 43, 41, 39, 37, 45, 41, 36, 32, 32, 42, 32, 35, 46, 34, 31, 45, 35, 45, 42, 32, 69, 62, 63, 2F, 45, 37, 38, 32, 37, 38, 34, 34, 43, 42, 38, 31, 38, 45, 45, 39, 43, 34, 44, 42, 32, 43, 31, 35, 39, 46, 31, 35, 34, 33, 46, 46, 36, 32, 42, 32, 36, 32, 31, 33, 42, 34, 34, 43, 45, 38, 30, 32, 39, 44, 35, 43, 45, 46, 45, 35, 32, 46, 30, 45, 45, 35, 39, 36] not found: query wasm contract failed: unknown request
+    at QueryClient.queryAbci (/home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/node_modules/.store/@cosmjs-stargate-npm-0.33.1-4b9d62caba/package/src/queryclient/queryclient.ts:521:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Object.request (/home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/node_modules/.store/@cosmjs-stargate-npm-0.33.1-4b9d62caba/package/src/queryclient/utils.ts:35:24)
+    at async Object.queryContractSmart (/home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/node_modules/.store/@cosmjs-cosmwasm-stargate-npm-0.33.1-7227e39382/package/src/modules/wasm/queries.ts:137:26)
+    at async CosmWasmClient.queryContractSmart (/home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/node_modules/.store/@cosmjs-cosmwasm-stargate-npm-0.33.1-7227e39382/package/src/cosmwasmclient.ts:475:14)
+    at async queryOsmosisContract (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:260:20)
+    at async getPoolRoute (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:718:28)
+    at async isRouteSet (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:821:7)
+    at async setupNewPool (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:836:11)
+    at async setupPoolsInBatch (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:857:7)
+    at async file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/swap-anything.test.ts:90:3
+
+destination wallet balances before transfer:  [
+  { denom: 'gamm/pool/1', amount: '100000000000000000000' },
+  { denom: 'gamm/pool/2', amount: '100000000000000000000' },
+  {
+    denom: 'ibc/27394FB092D2ECCD56123C74F36E4C1F926001CEADA9CA97EA622B25F41E5EB2',
+    amount: '90000000'
+  },
+  {
+    denom: 'ibc/E7827844CB818EE9C4DB2C159F1543FF62B26213B44CE8029D5CEFE52F0EE596',
+    amount: '90000000'
+  },
+  { denom: 'uosmo', amount: '7779380000' }
+]
+destination wallet balances before transfer:  [
+  { denom: 'gamm/pool/1', amount: '100000000000000000000' },
+  { denom: 'gamm/pool/2', amount: '100000000000000000000' },
+  {
+    denom: 'ibc/27394FB092D2ECCD56123C74F36E4C1F926001CEADA9CA97EA622B25F41E5EB2',
+    amount: '90000000'
+  },
+  {
+    denom: 'ibc/E7827844CB818EE9C4DB2C159F1543FF62B26213B44CE8029D5CEFE52F0EE596',
+    amount: '90000000'
+  },
+  { denom: 'uosmo', amount: '7779380000' }
+]
+Transferred tokens found on destination address: osmo1636nze5spm2kp8lh3xef0tee6qmjlamwy84302
+Transferred tokens found on destination address: osmo1636nze5spm2kp8lh3xef0tee6qmjlamwy84302
+Proposing PFM for cosmoshub
+OsmosisClient balance {
+  proposeBalance: {
+    denom: 'ibc/27394FB092D2ECCD56123C74F36E4C1F926001CEADA9CA97EA622B25F41E5EB2',
+    amount: '[180](https://github.com/Agoric/agoric-sdk/actions/runs/15478682031/job/43583513011?pr=11411#step:16:181)000000'
+  }
+}
+  ✘ [fail]: setup XCS Rejected promise returned by test
+    ℹ REJECTED from ava test.serial("setup XCS"): (Error#4)
+    ℹ Error#4: failed after 20 retries: PFM not enabled for cosmoshub
+    ℹ     at retryUntilCondition (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/tools/sleep.ts:58:9)
+          at async setupPfmEnabled (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:485:5)
+          at async enablePfmInBatch (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:501:7)
+          at async file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/swap-anything.test.ts:92:3
+
+  ─
+
+  setup XCS
+  Rejected promise returned by test. Reason:
+
+  Error {
+    message: 'failed after 20 retries: PFM not enabled for cosmoshub',
+  }
+
+  Error: failed after 20 retries: PFM not enabled for cosmoshub
+      at retryUntilCondition (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/tools/sleep.ts:58:9)
+      at async setupPfmEnabled (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:485:5)
+      at async enablePfmInBatch (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/helpers.ts:501:7)
+      at async file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/xcs-swap-anything/swap-anything.test.ts:92:3
+
+  ─
+```
+
+</details>
+
+## Expected behavior
+
+xcs tests pass without failure.
+
+
+## Platform Environment
+ - what OS are you using? CI what version of Node.js? v20
+ - is there anything special/unusual about your platform? Github Actions CI
+ - what version of the Agoric-SDK are you using? `fast-usdc-cctp-b1-208-g73d99e0070`
+
+## Additional context
+The `swap-on-osmosis` test used to be run on Osmosis v25, Starship 0.2.20, but as of `mfig-upgrade-starship` it's running with a newer Osmosis Docker image v28 on Starship 1.7.
+
+This new Osmosis image is probably incompatible with some of the assumptions originally made by `swap-on-osmosis`.
+
+## Screenshots
+See above.
+
+Comments:
+- @ anilhelvaci | 2025-06-06T14:59:48Z | https://github.com/Agoric/agoric-sdk/issues/11450#issuecomment-2949533618
+Looks like something is indeed broken when setting up XCS. Trying to reproduce this locally. Thanks for pointing this out @michaelfig !

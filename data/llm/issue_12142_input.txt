@@ -1,0 +1,8 @@
+Issue: Build YMax bundle in CI
+Link: https://github.com/Agoric/agoric-sdk/issues/12142
+
+Issue body:
+## Describe the bug
+Have a CI job that builds the YMax bundle. It will help us avoid incident like oct 20 and have a consistent re-proable workflow.
+
+Comments:

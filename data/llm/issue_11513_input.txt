@@ -1,0 +1,32 @@
+Issue: create working noble pool in multichain-testing
+Link: https://github.com/Agoric/agoric-sdk/issues/11513
+
+Issue body:
+## What is the Problem Being Solved?
+
+The noble chain in multichain-testing lacks a pool where we can execute swaps from ymax.
+
+## Description of the Design / Testing
+
+See:
+
+ - https://github.com/Agoric/agoric-sdk/discussions/11515
+
+In particular, the acceptance criteria are that a swap transaction succeeds.
+It's probably best to include that in `make start` somewhere.
+
+Comments:
+- @ Muneeb147 | 2025-06-20T13:07:23Z | https://github.com/Agoric/agoric-sdk/issues/11513#issuecomment-2991556350
+Working on it 👍
+
+- @ dckc | 2025-06-21T18:48:12Z | https://github.com/Agoric/agoric-sdk/issues/11513#issuecomment-2993719866
+The original scope was to create a pool. #11514 did that. 
+
+But to be useful, the pool needs liquidity. So after discussion with @Muneeb147 , I'm re-opening with clarified / expanded scope.
+
+See also:
+
+ - https://github.com/Agoric/agoric-sdk/discussions/11515
+   - especially not only [creating the pool](https://github.com/Agoric/agoric-sdk/discussions/11515#discussioncomment-13539056) but also
+   - [creating a USDN whale](https://github.com/Agoric/agoric-sdk/discussions/11515#discussioncomment-13539099) and
+   - [adding liquidity](https://github.com/Agoric/agoric-sdk/discussions/11515#discussioncomment-13539112)

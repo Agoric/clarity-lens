@@ -1,0 +1,7 @@
+[
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12160#issuecomment-3445182102",
+    "quote": "Thinking that one approach may be to change `smartWallet.js` to have `publishCurrentState` (and possibly `updateBalance`) strip out unneeded fields of the amount when it encounters a `SetAmount<InvitationDetails>` before publishing."
+  }
+]

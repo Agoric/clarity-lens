@@ -1,0 +1,14 @@
+Issue: Old scaledPriceAuthority vats must be terminated
+Link: https://github.com/Agoric/agoric-sdk/issues/11776
+
+Issue body:
+# What
+
+#11274 terminated v111 zcf-b1-4522b-stkATOM-USD_price_feed and its governor, but the scaledPriceAuthority vats mentioned in #9483 (and their governors) should also be terminated:
+* v46 scaledPriceAuthority-ATOM
+* v69 scaledPriceAuthority-stATOM
+* v99 scaledPriceAuthority-stOSMO
+* v105 scaledPriceAuthority-stTIA
+* v112 scaledPriceAuthority-stkATOM
+
+Comments:

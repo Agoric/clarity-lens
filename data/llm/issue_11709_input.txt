@@ -1,0 +1,11 @@
+Issue: [ymax]: OfferHandler to resolve CCTP
+Link: https://github.com/Agoric/agoric-sdk/issues/11709
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+Implement an offerHandler that will be used by the resolver to initiate offers. This handler should allow the resolver to notify the contract that the CCTP transfer to the remote account address was successful and the funds have been received.
+
+Once notified, the contract can proceed with deploying the funds to external protocols like Aave or Compound.
+
+Comments:

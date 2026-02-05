@@ -1,0 +1,18 @@
+Issue: Missing GMP Sender Address Verification Allows Transaction Spoofing
+Link: https://github.com/Agoric/agoric-sdk/issues/11891
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+The portfolio contract currently processes Axelar GMP (General Message Passing) transactions based solely on `memo` content without verifying the sender address. This creates a critical security vulnerability where malicious actors can forge GMP transactions by sending IBC transfers with crafted memos.
+
+## Critical Flow
+  1. User initiates portfolio creation on an EVM protocol (Aave, Compound, etc.)
+  2. Contract processes `receiveUpCall` from what it believes is Axelar. To parse the remote account created on EVM.
+  3. Contract extracts recipient address from GMP payload.
+  4. Contract initiates CCTP transfer to extracted address.
+  5. Funds sent to attacker-controlled address instead of legitimate remote EVM account.
+
+Comments:
+- @ rabi-siddique | 2025-09-08T11:15:38Z | https://github.com/Agoric/agoric-sdk/issues/11891#issuecomment-3265817273
+Reference: Axelar GMP guidance on establishing a path of trust recommends verifying the Axelar GMP account (and the IBC channel): https://docs.axelar.dev/dev/general-message-passing/cosmos-gmp/overview/#establishing-a-path-of-trust

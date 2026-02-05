@@ -1,0 +1,12 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11483",
+    "quote": "Wrap the `target` with another structure to exit early if the target is not found"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11483",
+    "quote": "Handle the unwrapping of the `target` and use `targetToApp.has('xxx')` to check for a registration in `prepareBridgeTargetKit.bridgeHandler.fromBridge`, `agoric-sdk/packages/vats/src/bridge-target.js`."
+  }
+]

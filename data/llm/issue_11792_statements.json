@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue #11792",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+    "quote": "remove all uses of `Buffer` and use `Uint8Array` instead"
+  },
+  {
+    "author": "Issue #11792",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+    "quote": "Remove all import {Buffer} from 'node:buffer' imports."
+  },
+  {
+    "author": "Issue #11792",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+    "quote": "Remove all occurrences of the Buffer global."
+  },
+  {
+    "author": "Issue #11792",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+    "quote": "Stop using Buffer-specific methods."
+  },
+  {
+    "author": "Issue #11792",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+    "quote": "Replace Buffer reading/writing methods, like [Buffer#readInt32BE()](https://nodejs.org/api/buffer.html#bufreadint32beoffset), with [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView)."
+  }
+]

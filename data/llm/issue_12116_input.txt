@@ -1,0 +1,19 @@
+Issue: test ymax-planner against the HEAD of A3p
+Link: https://github.com/Agoric/agoric-sdk/issues/12116
+
+Issue body:
+# What
+
+Test ymax-planner against the latest state of the a3p synthetic chain
+
+## Why
+
+So green CI means ymax-planner is safe to deploy into production
+
+## How
+
+Make sure a3p HEAD is up to date with ymax deployments on chain
+In a ymax-planner test spin up the chain and verify it works
+OR as part of `z:acceptance` spin up ymax-planner and test it
+
+Comments:

@@ -1,0 +1,33 @@
+Issue: ymax-planner: cleanup & refactor from PR #11752 (naming, axelar types, cctp config)
+Link: https://github.com/Agoric/agoric-sdk/issues/11831
+
+Issue body:
+### Tasks to Address  
+
+1. **Consistent Naming for Watchers**  
+   - Ensure all watcher files follow a consistent naming pattern.  
+   - Example: `gmp-status.ts` currently watches GMP transactions but should be renamed to `gmp-watcher.ts`.  
+   - Variable naming should also follow consistent conventions for acronyms:  
+     - `watchCCTP` → `watchCctp`  
+     - Apply similar rules for `EVM` and other acronyms.  
+
+2. **Source of Truth for Axelar Types**  
+   - Current GMP-related types were defined manually by inspecting API responses.  
+   - Confirm whether [`axelarnetwork/axelarjs`](https://github.com/axelarnetwork/axelarjs) provides these types.  
+   - If so, import and use them instead of maintaining our own definitions.  
+
+3. **Deduplicate Subscription Logic**  
+   - In `engine.ts`, subscription-handling code is repeated at places.  
+   - Consolidate/eliminate duplication to simplify maintenance.  
+
+4. **CCTP Watcher Token Validation**  
+   - Currently, the CCTP watcher only checks token amounts.  
+   - Extend logic to also validate the **token address** (e.g., ensure it’s the correct USDC contract).  
+
+5. **Expand CCTP Config for Multi-Chain Support**  
+   - The current CCTP configuration is overly specific to `ymax`.  
+   - Update the config to include relevant addresses for **all supported EVM chains** in the orchestration layer.  
+
+---
+
+Comments:

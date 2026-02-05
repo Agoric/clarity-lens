@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue title",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11842",
+    "quote": "ymax-planner should avoid conflicting plans when a new deposit comes in before transfer of old deposits"
+  }
+]

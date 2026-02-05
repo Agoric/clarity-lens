@@ -1,0 +1,17 @@
+[
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3084373400",
+    "quote": "I'd rather supply an API for iterating over blocks."
+  },
+  {
+    "author": "kriskowal",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3084842953",
+    "quote": "I agree we should deprecate it."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3085038705",
+    "quote": "An API that yields each block's info would at least give the caller something before blowing up."
+  }
+]

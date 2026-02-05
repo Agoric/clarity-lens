@@ -1,0 +1,18 @@
+Issue: [ymax] add contract addresses for ethereum contracts
+Link: https://github.com/Agoric/agoric-sdk/issues/11651
+
+Issue body:
+The goal is to fill out all the missing contracts in the `packages/portfolio-deploy/src/axelar-configs.js` file.
+
+this requires filling out these contracts for all required Eth chains for both mainnet and testnet:
+- aavePool address
+- compound pool address
+- usdc address
+- aave rewards controller address
+- compound rewards controller
+- factory contract
+- token messenger
+
+Comments:
+- @ LuqiPan | 2025-07-29T16:20:54Z | https://github.com/Agoric/agoric-sdk/issues/11651#issuecomment-3133217851
+Add contract addresses for beefy on 3 chains as well as part of this ticket

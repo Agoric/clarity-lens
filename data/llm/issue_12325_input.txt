@@ -1,0 +1,42 @@
+Issue: ymax-planner testing should not use a real clock
+Link: https://github.com/Agoric/agoric-sdk/issues/12325
+
+Issue body:
+## Describe the bug
+[cctp-watcher.test.ts](https://github.com/Agoric/agoric-sdk/blob/master/services/ymax-planner/test/cctp-watcher.test.ts) contains a test "handlePendingTx keeps tx pending on amount mismatch until timeout and then logs it" which uses the ambient `setTimeout` and expects it to control certain events within a short timeframe that is not always satisfied:
+```
+  cctp-watcher › handlePendingTx keeps tx pending on amount mismatch until timeout and then logs it
+
+  test/cctp-watcher.test.ts:162
+
+   161:                                     
+   162:   t.deepEqual(logMessages, [        
+   163:     `[${txId}] handling ${type} tx`,
+
+  Difference (- actual, + expected):
+
+    [
+      '[tx2] handling CCTP_TO_EVM tx',
+      '[tx2] Watching for ERC-20 transfers to: 0x8Cb4b25E77844fC0632aCa14f1f9B23bdd654EbF with amount: 1000000',
+      '[tx2] Transfer detected: token=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 from=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 to=0x8Cb4b25E77844fC0632aCa14f1f9B23bdd654EbF amount=100000 tx=0x123abc',
+      '[tx2] Amount mismatch. Expected: 1000000, Received: 100000',
+  +   '[tx2] ✗ No matching transfer found within 0.05 minutes',
+      '[tx2] Transfer detected: token=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 from=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 to=0x8Cb4b25E77844fC0632aCa14f1f9B23bdd654EbF amount=1000000 tx=0x123abc',
+      '[tx2] ✓ Amount matches! Expected: 1000000, Received: 1000000',
+      '[tx2] CCTP tx resolved',
+    ]
+
+  › file://test/cctp-watcher.test.ts:162:5
+
+  ─
+
+  1 test failed
+```
+
+## To Reproduce
+`yarn test` while the system is under load
+
+## Expected behavior
+Testing should instead use artificial timers etc. to operate in a controlled and deterministic fashion.
+
+Comments:

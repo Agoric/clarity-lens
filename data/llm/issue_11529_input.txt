@@ -1,0 +1,22 @@
+Issue: ymax: update portfolio-contract to use contract calls with tokens
+Link: https://github.com/Agoric/agoric-sdk/issues/11529
+
+Issue body:
+The current portfolio contract uses Axelar GMP `type 1` contract calls, which are contract invocations without token transfers. These work well in the local development environment.
+
+But during testnet testing, these `type 1` transactions consistently fail due to insufficient gas. To mitigate this, we updated the Axelar proxy contract on the EVM chain. But that change requires us to switch to `type 2` contract calls, which include both the contract call and token transfer.
+
+
+## What's the Difference?
+
+### Type 1 (Contract Call Only)
+- `memo.fee` is set equal to the amount in the IBC payload — this fee is meant to cover the gas cost.
+- This setup works locally but **fails on testnet**, likely due to stricter gas requirements or mismatched expectations.
+
+### Type 2 (Contract Call With Tokens)
+- We still send the **total amount** in the IBC payload (which includes the gas fee).
+- But now in `memo.fee`, we only specify the **exact amount needed for the outbound Axelar GMP gas payment** (Agoric ➝ EVM).
+- The **remaining tokens** are sent to our **EVM-side Axelar Proxy contract**.
+- The Proxy then uses those **remaining funds** to trigger the **inbound EVM ➝ Agoric call** (the second leg of the round-trip transaction).
+
+Comments:

@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue #11982",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11982",
+    "quote": "In `agoric-sdk/.github/workflows/multichain-e2e.yml` disable the condition by adding `false &&` as well as a comment about when to reenable:"
+  }
+]

@@ -1,0 +1,26 @@
+Issue: Security Hazard (not vulnerability): `@jessie-check` does not yet flag even trivial static mutable state.
+Link: https://github.com/Agoric/agoric-sdk/issues/11844
+
+Issue body:
+For example
+https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js#L1-L3
+passes with no warning, error, red squiggles, or any other diagnostic even though this top level `let` declaration is unannotated with any "ignore me" annotations.
+
+This one we now have a handle on and aim to preserve, with references to this issue and https://github.com/Agoric/agoric-sdk/issues/11845. However, the surprising (to me) silence of this case means we may have other unnoticed cases creating other hazards.
+
+Given Agoric's current on-chain threat model, these are unlikely to be exploitable, and so are only hazards, not vulnerabilities.
+
+We (at least @michaelfig and I) hope to eventually update `@jessie-check` so that it enforces the full Jessie static safety rules. When that happens, this code and code like it will break until something is done. Whether the upgraded `@jessie-check` can allow some sort of static "ignore-me" annotation remains to be seen. Ideally it would have the form of `@ts-ignore` and `@ts-expect-error`, so `@jessie-ignore` and `@jessie-expect-error`. But this is likely too hard to achieve in the Jessie parser.
+
+Attn @michaelfig
+
+Comments:
+- @ michaelfig | 2025-09-09T17:38:48Z | https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306
+> update `@jessie-check` so that it enforces the full Jessie static safety rules.
+
+Actually, `@jessie-check` should remain only advisory.  It will continue to leverage a full JS syntax-aware linter like ESLint, thereby permitting their "ignore-me" annotations without choking on syntax that is outside the Jessie subset.
+
+Highly strict parsing of only the Jessie subset with conformance to the Jessie static rules, with absolutely no "ignore-me" annotations, will be accomplished via the `@jessie.js/parse`-based Jessie implementation.  This will be enabled via the `'use jessie';` directive (much like `'use strict';`), which will unconditionally reject non-Jessie syntax and violated static rules.
+
+- @ erights | 2025-09-09T18:10:10Z | https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271775126
+I didn't know about `'use jessie';`. Sounds like a great plan. Ok if I reassign to you?

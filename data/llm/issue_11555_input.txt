@@ -1,0 +1,9 @@
+Issue: Support vat suspension for failed upgrades
+Link: https://github.com/Agoric/agoric-sdk/issues/11555
+
+Issue body:
+Forthcoming.
+
+Comments:
+- @ kriskowal | 2025-07-01T20:43:58Z | https://github.com/Agoric/agoric-sdk/issues/11555#issuecomment-3025445438
+Pardon, close duplicate of #8955

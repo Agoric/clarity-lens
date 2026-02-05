@@ -1,0 +1,43 @@
+Issue: IBC transfer ack Incorrectly treated Unsuccessful Orch Examples
+Link: https://github.com/Agoric/agoric-sdk/issues/11441
+
+Issue body:
+## Describe the bug
+Acknowledgement object returned by some chains, e.g., for a successful IBC transfer is treated as unsuccessful by the code in orchestration examples, with the following in the logs:
+```
+ICS20-1 transfer unsuccessful with ack result
+```
+
+## To Reproduce
+Steps to reproduce the behavior:
+1. Do a transfer to Osmosis swap address with XCS memo like below:
+```
+await sharedLocalAccount.transfer(
+        {
+          value: destAddr,
+          encoding: 'bech32',
+          chainId: /** @type {CosmosChainInfo} */ (osmosisChainInfo).chainId,
+        },
+        { denom, value: amt.value },
+        { memo },
+      );
+```
+2. The transfer to Osmosis, the swap on Osmosis, and followup ibc-transfer to destination chain succeeds and we see the final tokens in the destination account.
+3. However, we see a `SwingSet: ls: v44: Error#21: ICS20-1 transfer unsuccessful with ack result`, error in the logs.
+4. It attempts the transfer again and again, and eventually runs out of funds in the source account. At this point it complains that there are not enough funds in the source account and so on.
+
+## Expected behavior
+A clear and concise description of what you expected to happen.
+
+## Platform Environment
+ - what OS are you using? what version of Node.js?
+ - is there anything special/unusual about your platform?
+ - what version of the Agoric-SDK are you using? (run `git describe --tags --always`)
+
+## Additional context
+Add any other context about the problem here.
+
+## Screenshots
+If applicable, add screenshots to help explain your problem, especially for UI interactions.
+
+Comments:

@@ -1,0 +1,184 @@
+Issue: [ymax]: Execution Engine and Resolver Implementation
+Link: https://github.com/Agoric/agoric-sdk/issues/11711
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+Revamp the current implementation of the **Execution Engine (EE)** to:
+
+1. **Read pending CCTP transfers from vstorage**.
+2. **Determine the status** (success or failure) of each transfer.
+3. Once a transfer is resolved, **notify the Resolver**, which will then:
+4. **Submit an offer to the contract** to convey the status of the CCTP transfer.
+
+Comments:
+- @ rabi-siddique | 2025-08-06T13:49:12Z | https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3160260804
+Current implementation in #11631 
+```mermaid
+sequenceDiagram
+    participant User
+    participant MockCall as mock-contract-call.ts
+    participant VSMock as VStorageMock
+    participant JSONFile as vstorage-data.json
+    participant Listen as listen.ts
+    participant PListener as PortfolioListener
+    participant CCTPChecker as CCTPStatusChecker
+    participant EthRPC as Ethereum RPC
+    participant NobleChain as Noble CCTP
+
+    %% Process 1: Mock Contract Call
+    User->>MockCall: Run mock contract call
+    MockCall->>VSMock: createMockPortfolioWithPendingCCTP()
+    VSMock->>JSONFile: Save portfolio with pending transfer
+    JSONFile-->>VSMock: Saved
+    VSMock-->>MockCall: Portfolio created
+
+    MockCall->>NobleChain: depositForBurn()
+    NobleChain-->>MockCall: CCTP burn transaction
+    MockCall-->>User: Mock call completed
+
+    %% Process 2: Continuous Listener
+    User->>Listen: Start listener process
+    Listen->>PListener: start()
+
+    loop Monitor Portfolio (every 10s)
+        PListener->>VSMock: scanForNewTransfers()
+        VSMock->>JSONFile: Read portfolio data
+        JSONFile-->>VSMock: Portfolio data
+        VSMock-->>PListener: Found pending transfers
+
+        alt New transfer detected
+            PListener->>PListener: Start monitoring transfer
+            Note over PListener: monitorTransfer() runs in background
+
+            loop Monitor Transfer (20s interval, max 5m)
+                PListener->>CCTPChecker: checkTransferStatus(transfer, isFirstCheck)
+
+                alt First check - store initial balance
+                    CCTPChecker->>EthRPC: Get USDC balance
+                    EthRPC-->>CCTPChecker: Current balance (e.g., 16M)
+                    CCTPChecker->>CCTPChecker: Store initial balance
+                    CCTPChecker-->>PListener: isComplete: false
+                else Subsequent checks - check for increase
+                    CCTPChecker->>EthRPC: Get USDC balance
+                    EthRPC-->>CCTPChecker: Current balance (e.g., 17M)
+                    CCTPChecker->>CCTPChecker: Calculate increase (17M - 16M = 1M)
+                    CCTPChecker->>CCTPChecker: Check if increase >= expected (1M)
+
+                    alt Transfer complete
+                        CCTPChecker-->>PListener: isComplete: true, balance increase
+                        PListener->>VSMock: markTransferCompleted()
+                        VSMock->>JSONFile: Update transfer status to 'completed'
+                        JSONFile-->>VSMock: Updated
+                        VSMock-->>PListener: Transfer marked complete
+                        Note over PListener: Stop monitoring this transfer
+                    else Still pending
+                        CCTPChecker-->>PListener: isComplete: false
+                        Note over PListener: Continue monitoring
+                    end
+                end
+
+                alt Timeout reached (5 minutes)
+                    PListener->>PListener: Stop monitoring transfer
+                end
+            end
+        end
+    end
+
+    %% Cross-process communication via file
+    Note over VSMock,JSONFile: File-based persistence enables\ncross-process communication
+
+    %% Error handling
+    alt RPC Error
+        EthRPC-->>CCTPChecker: Network error
+        CCTPChecker-->>PListener: Error status
+        PListener->>PListener: Log error, continue monitoring
+    end
+
+```
+
+- @ frazarshad | 2025-08-07T11:37:09Z | https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3163729802
+@rabi-siddique the diagram seems to indicate that the Execution Engine is monitoring a net increase in usdc a remote account, rather than montioring for a CCTP transfer event. 
+Wouldnt it make sense to do the latter, given that anyone can just send usdc to our remote account and that would register as "An increase in USDC" giving a false positive for a completed CCTP transfer?
+
+- @ rabi-siddique | 2025-08-07T14:37:50Z | https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3164468765
+> [@rabi-siddique](https://github.com/rabi-siddique) the diagram seems to indicate that the Execution Engine is monitoring a net increase in usdc a remote account, rather than montioring for a CCTP transfer event. Wouldnt it make sense to do the latter, given that anyone can just send usdc to our remote account and that would register as "An increase in USDC" giving a false positive for a completed CCTP transfer?
+
+Yeah that approach is fragile. I just pushed a commit to switch over to listening for the `MintAndWithdraw` event instead - it seems to reliably fire on every CCTP transfer. It's the initial version, so definitely needs testing.
+
+- @ rabi-siddique | 2025-08-08T11:02:08Z | https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3167488749
+Updated diagram:
+```mermaid
+sequenceDiagram
+      participant Main as listen.ts
+      participant Watcher as makeAgoricChainStorageWatcher
+      participant VStorage as Agoric VStorage
+      participant EthMonitor as watchCCTPMint
+      participant EthProvider as JsonRpcProvider
+      participant TokenMessenger as CCTP TokenMessenger
+      participant MessageTransmitter as CCTP MessageTransmitter
+      participant VSUpdater as updateVStorage
+      participant OfferUtils as utils.ts
+
+      Main->>+Watcher: setupWatcherForPortfolio()
+      Main->>Watcher: makeAgoricChainStorageWatcher(api, chainId)
+
+      Watcher->>+VStorage: watchLatest([Kind.Data, published.vStoragePusher.portfolios.portfolio1])
+
+      loop Continuous Monitoring
+          VStorage-->>Watcher: data (pendingCCTPTransfers)
+          Watcher-->>Main: async callback with transfer data
+
+          Main->>Main: entries(pendingCCTPTransfers)
+
+          loop For each pending transfer
+              Main->>+EthMonitor: watchCCTPMint({chain, recipient, expectedAmount})
+
+              EthMonitor->>+EthProvider: new JsonRpcProvider(rpc)
+              EthMonitor->>EthProvider: on(filter) // Listen for MintAndWithdraw events
+
+              EthProvider-->>EthMonitor: Log event (MintAndWithdraw)
+              EthMonitor->>EthMonitor: mintIface.parseLog(log)
+              EthMonitor->>EthMonitor: Check mintRecipient & amount match
+
+              EthMonitor->>+EthProvider: getTransactionReceipt(log.transactionHash)
+              EthProvider-->>-EthMonitor: receipt
+
+              loop For each log in receipt
+                  EthMonitor->>EthMonitor: Check if log.address === messageTransmitter
+                  EthMonitor->>EthMonitor: msgIface.parseLog(txLog)
+                  EthMonitor->>EthMonitor: Check if parsedMsg.name === 'MessageReceived'
+              end
+
+              EthMonitor-->>-Main: true (if confirmed) / false (if timeout)
+
+              alt Transfer confirmed
+                  Main->>+VSUpdater: updateVStorage({vPath, vData with status: 'success'})
+                  VSUpdater->>+OfferUtils: prepareOffer({publicInvitationMaker: 'vPusherInvitation', instanceName: 'resolverMock'})
+                  OfferUtils->>OfferUtils: makeAgoricNames(fromBoard, vstorage)
+                  OfferUtils->>OfferUtils: Create offer with vPath and vData
+                  OfferUtils-->>-VSUpdater: marshalled offer
+
+                  VSUpdater->>+OfferUtils: makeOffer({offer, OFFER_FILE, CONTAINER_PATH, FROM_ADDRESS})
+                  OfferUtils->>OfferUtils: writeOfferToFile()
+                  OfferUtils->>OfferUtils: docker cp offer file to container
+                  OfferUtils->>OfferUtils: executeWalletAction() // agd tx swingset wallet-action
+                  OfferUtils-->>-VSUpdater: success
+                  VSUpdater-->>-Main: success
+
+                  Main->>Main: process.exit(0)
+              else Transfer not confirmed
+                  Main->>Main: process.exit(1)
+              end
+          end
+      end
+```
+
+- @ dckc | 2025-08-08T15:06:31Z | https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3168247445
+I was going to say "coordinate with @gibson042 on EE stuff" but the scope here seems to be just the resolver. I suggest taking EE out of the title and description.
+
+- @ dckc | 2025-08-08T15:08:38Z | https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3168254388
+> 4. **Submit an offer to the contract** to convey the status of the CCTP transfer.
+
+It will send a message to the contract, but it won't be an offer.
+Specifically: it will invoke the resolver exo.

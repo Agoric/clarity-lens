@@ -1,0 +1,18 @@
+Issue: Posthog Feedback Tool
+Link: https://github.com/Agoric/agoric-sdk/issues/11900
+
+Issue body:
+Connect Posthog to Ymax and confirm that Posthog feedback button is working.
+
+The feedback form is named "Beta 1 Feedback" in Posthog
+
+Comments:
+- @ samsiegart | 2025-10-16T09:02:44Z | https://github.com/Agoric/agoric-sdk/issues/11900#issuecomment-3409897458
+I see that the feedback tool is enabled in posthog, and I've seen it pop up for me on ymax.app, but it seems to be semi-random when it appears, or maybe doesn't appear more than once for the same user. So, I'm not sure how to validate this, I think we might need to test from a wider range of internal users.
+
+- @ samsiegart | 2025-10-22T01:51:56Z | https://github.com/Agoric/agoric-sdk/issues/11900#issuecomment-3430171842
+I do see it here so I'm going to close as complete:
+
+<img width="1512" height="841" alt="Image" src="https://github.com/user-attachments/assets/a4bdbe08-93ad-488b-a2e1-30b72d3a53f5" />
+
+<img width="554" height="420" alt="Image" src="https://github.com/user-attachments/assets/56e6a9d9-c015-4a8a-859a-dc6f4c50979c" />

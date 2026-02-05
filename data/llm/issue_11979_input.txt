@@ -1,0 +1,17 @@
+Issue: ymax-planner should differentiate planner and resolver logs
+Link: https://github.com/Agoric/agoric-sdk/issues/11979
+
+Issue body:
+## What is the Problem Being Solved?
+
+Right now, logs from planner and resolver are mixed together into the same output stream without any visual indication to separate them apart, making it harder to understand which log lines belong to which logical module
+
+## Description of the Design
+
+For example, prefix `[planner]` or `[resolver]` accordingly to each log line
+
+## Priortization
+
+This is a nice to have
+
+Comments:

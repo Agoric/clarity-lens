@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12011",
+    "quote": "Move most or all of type-guards.ts into portfolio-api, which does get published in each master push as `dev`."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12011",
+    "quote": "Also exported the `uusdn` denom (USDN.base in https://github.com/Agoric/agoric-sdk/pull/12075) so other packages can import that and be sure they're using the denom the contract is working with."
+  }
+]

@@ -1,0 +1,71 @@
+Issue: flake test-multichain-e2e / Orchestration Queries - Hermes / Multichain E2E (yarn test:queries)
+Link: https://github.com/Agoric/agoric-sdk/issues/11788
+
+Issue body:
+## Describe the bug
+Been hitting some flakes in the "test-multichain-e2e / Orchestration Queries - Hermes / Multichain E2E (yarn test:queries)" test.
+
+Tests seem to timeout without any reported errors
+
+## Additional context
+Not sure if it's cosmos 0.50 upgrade specific or not.
+
+product relevance: swaps on osmosis
+
+## Screenshots
+```
+✘ Timed out while running tests
+```
+
+Comments:
+- @ mhofman | 2025-08-21T18:39:19Z | https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3211692749
+https://github.com/Agoric/agoric-sdk/actions/runs/17130268985/job/48592370950
+
+- @ turadg | 2025-08-21T18:42:32Z | https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3211700619
+Possibly same cause as,
+- https://github.com/Agoric/agoric-sdk/issues/9934
+
+- @ mhofman | 2025-08-28T18:19:04Z | https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3234495999
+I'm not sure the issue is the same as sequence mismatch, at least I didn't see an indication to that effect in the log output.
+
+This test is currently not required so it's just causing noise.
+
+- @ turadg | 2025-08-28T20:05:18Z | https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3234785842
+Agreed, seems like something else. 
+
+I just ran into https://github.com/Agoric/agoric-sdk/actions/runs/17304932355/job/49125288724?pr=11839 due a timeout. 
+
+772e208ee5 tries bumping it from 300s to 400s
+
+- @ mujahidkay | 2025-09-08T16:37:14Z | https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3267101734
+Another flaky failure but a different error:
+```
+----- E2ET,12  paid out osmosis-makeAccountAndGetBalancesQuery-1757337699258
+  ✘ [fail]: account-balance-queries › Query Account Balances on osmosis Rejected promise returned by test
+    ℹ provisioning agoric smart wallet for agoric1dxc6sg3m6mmw5qmx2tu7xm5ltq9y4lh0f3yuaz
+    ℹ osmosis makeAccountAndGetBalancesQuery offer
+    ℹ REJECTED from ava test.serial() "Query Account Balances on osmosis": (Error#1)
+    ℹ Error#1: failed after 24 retries: osmosis-makeAccountAndGetBalancesQuery-1757337699258 offer result is in vstorage
+    ℹ   at retryUntilCondition (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/tools/sleep.ts:58:9)
+        at async exec (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/queries/account-balance-queries.test.ts:69:25)
+
+  ─
+
+  account-balance-queries › Query Account Balances on osmosis
+  Rejected promise returned by test. Reason:
+
+  Error {
+    message: 'failed after 24 retries: osmosis-makeAccountAndGetBalancesQuery-1757337699258 offer result is in vstorage',
+  }
+
+  Error: failed after 24 retries: osmosis-makeAccountAndGetBalancesQuery-1757337699258 offer result is in vstorage
+    at retryUntilCondition (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/tools/sleep.ts:58:9)
+    at async exec (file:///home/runner/work/agoric-sdk/agoric-sdk/agoric-sdk/multichain-testing/test/queries/account-balance-queries.test.ts:69:25)
+
+  ─
+
+  `--fail-fast` is on. At least 5 tests were skipped, as well as 1 test file.
+```
+
+- @ mhofman | 2025-09-11T18:11:06Z | https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3282121601
+Let's disable for now: #11922

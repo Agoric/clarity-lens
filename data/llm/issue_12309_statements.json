@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12309",
+    "quote": "Expanding those general types to include \"+agoric\" and \"-agoric\" by defining them using SupportedChain rather than AxelarChain and updating the contract accordingly (_probably including removal of LocalChainAccountRef \"+agoric\" from AssetPlaceRef_) would simplify the affected code."
+  }
+]

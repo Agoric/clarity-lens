@@ -1,0 +1,13 @@
+Issue: ymax contract should accept +agoric/-agoric in place of <Deposit>/<Cash>
+Link: https://github.com/Agoric/agoric-sdk/issues/12309
+
+Issue body:
+## What is the Problem Being Solved?
+
+The ymax contract expects to see `"src": <Deposit>` for steps that move funds into the system from an externally-controlled account on the agoric blockchain and `"dest": <Cash>` for steps that move funds out of the system to an externally-controlled account on the agoric blockchain, but these cases are analogous to the non-agoric `+${AxelarChain}` DepositFromChainRef and `-${AxelarChain}` WithdrawFromChainRef types added by #12307. The artificial separation results in the need for special cases in ymax-planner code and possibly elsewhere (e.g., YDS).
+
+## Description of the Design
+
+Expanding those general types to include "+agoric" and "-agoric" by defining them using SupportedChain rather than AxelarChain and updating the contract accordingly (_probably including removal of LocalChainAccountRef "+agoric" from AssetPlaceRef_) would simplify the affected code.
+
+Comments:

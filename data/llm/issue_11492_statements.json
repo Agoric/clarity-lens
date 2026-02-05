@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11492",
+    "quote": "this and any overlaps should be refactored to `init-chain-info.js` in the [orchestration package](https://github.com/Agoric/agoric-sdk/blob/master/packages/orchestration/src/proposals/init-chain-info.js)."
+  }
+]

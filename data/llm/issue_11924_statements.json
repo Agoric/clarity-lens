@@ -1,0 +1,37 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "Orchestration API methods (like `LCA.transfer<T>(...) => PromiseVow<T>`) that can send off-chain traffic will accept an optional `progressTracker` used to track activity updates when they happen."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "The core idea is to fulfill `ProgressReport`s as they unfold, so that a client can publish the updates it needs in a timely matter, even if the final result is slow to settle."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "For Orchestration, the conventional `activity` record contains `{ traffic: Array<MetaTrafficEntry>, }`"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "The portfolio flows create a fresh `progressTracker` for the `apply`, `makeAccount` (though not yet `bootstrap`) phases, and they use `reduceProgressReports` with a callback that converts `MetaTrafficEntry[]` to `pendingTxs` published in vstorage."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "The YDS is intended to retrieve the traffic metadata and query external APIs for each supported chain src/dst/non-pending seq transaction to determine the progress of that step."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "If the on-chain Orchestration operations cannot determine their `result`, (like `ICA.transfer(...)`, which tracks the endpoint and sequence number, but has no inexpensive way to detect when the acknowledgement reaches the remote chain), then a new storage node is added with an appropriate `TxType` to `pendingTxs.tx${N}`."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+    "quote": "The off-chain Resolver is intended to fulfil these `pendingTxs`."
+  }
+]

@@ -1,0 +1,15 @@
+Issue: attempt to calculate how much to withdraw from beefy on chain
+Link: https://github.com/Agoric/agoric-sdk/issues/12159
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+## How
+
+Comments:
+- @ frazarshad | 2025-11-04T11:13:12Z | https://github.com/Agoric/agoric-sdk/issues/12159#issuecomment-3485401568
+superseded by https://github.com/Agoric/agoric-private/issues/461

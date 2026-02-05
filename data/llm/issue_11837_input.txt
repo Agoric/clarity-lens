@@ -1,0 +1,15 @@
+Issue: ymax: handle timeout case in resolver
+Link: https://github.com/Agoric/agoric-sdk/issues/11837
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+https://github.com/Agoric/agoric-sdk/pull/11818#discussion_r2307297181
+In the `settleCctpTransaction` function of `resolver.exo.ts`, we still need to handle the case if status of the transaction is "timeout"
+
+This will require some discussion as to what to do next after a timeout occurs. should the transaction be considered failed or should we attempt to retry looking for the transaction completion
+
+Comments:
+- @ frazarshad | 2025-08-28T14:52:29Z | https://github.com/Agoric/agoric-sdk/issues/11837#issuecomment-3233824722
+Duplicate issue

@@ -1,0 +1,7 @@
+Issue: `makeTracer` starts both counters at `2`, likely accidentally.
+Link: https://github.com/Agoric/agoric-sdk/issues/11846
+
+Issue body:
+https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js#L3-L12 defines two counter variables: `debugInstance` is top level and `debugCount` is lexically nested. Both are initialized to `1`, and both are effectively pre-incremented before being rendered into log output. Thus, the log output only even sees these starting at `2`, which I doubt is intentional. Any of these that we keep, we should change to start their visible counting at `1`.
+
+Comments:

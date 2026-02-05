@@ -1,0 +1,27 @@
+Issue: ymax: GMP transaction resolution tracking via Axelar logs and Agoric txId linkage
+Link: https://github.com/Agoric/agoric-sdk/issues/11853
+
+Issue body:
+## Description
+In the current design, `registerTransaction` awaits a vow to be resolved by the resolver service once a CCTP/GMP transaction is complete. However, for pending GMP transactions, we lack a reliable way to confirm whether a given GMP call has completed on Axelar.
+
+Currently, we rely on the **AxelarScan API** for GMP transaction status. It allows filtering transactions using query params like:
+- `destinationChain`
+- `contractAddress`
+- `senderAddress`
+
+(Ref: [Axelar types.ts lines 57–72](https://github.com/axelarnetwork/axelarjs/blob/ebe73cd0f9069fc91d1d15e435be3bd5e9430fe2/packages/api/src/gmp/types.ts#L57C1-L72C3))
+
+While this filter narrows down results, it only gives us a **list of transactions**. From this list, we don’t know **which transaction corresponds to the one initiated from Agoric**.
+
+## Approach
+Fortunately, AxelarScan responses include **EVM contract logs**. We may be able to:
+1. Inspect logs of returned transactions.
+2. Update the **remote wallet contract** to emit an **identifier (ID)** upon successfully deploying funds.  
+   - This identifier should also be known to Agoric.  
+   - The `txId` seems like the best fit here.
+
+Currently, whenever a contract publishes pending transactions to `published.ymax0.pendingTxs`, it creates a child node (`tx1`, `tx2`, `tx3`, …).  
+By tying these txIds to the emitted ID from the remote wallet contract logs, we can reconcile pending GMP transactions with actual Axelar resolutions.
+
+Comments:

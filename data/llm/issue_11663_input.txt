@@ -1,0 +1,26 @@
+Issue: Asset Transfer before ICA Creation
+Link: https://github.com/Agoric/agoric-sdk/issues/11663
+
+Issue body:
+For the Aave and Compound protocols, openPortfolio with a position, assets are transferred to the Noble chain before a corresponding Interchain Account (ICA) was successfully created via Axelar.
+
+Details:
+
+The intended operational sequence should be:
+(1) ICA Account Creation via Axelar → (2) Asset Transfer to Noble
+However, the actual sequence executed was:
+(1) Asset Transfer to Noble → (2) ICA Account Creation 
+
+
+As a consequence, additional steps are now required to recover the funds from the Noble chain, introducing unnecessary operational overhead and maybe tx fee.
+
+
+CC: @frazarshad @rabi-siddique @dckc
+
+Comments:
+- @ dckc | 2025-07-26T01:51:24Z | https://github.com/Agoric/agoric-sdk/issues/11663#issuecomment-3120959496
+That the number of steps to recover is not minimal is clear.
+
+That changing the order as suggested is an over-all better design is less clear. It's not obvious to me how we'd code it up.
+
+I suggest re-phrasing this as a **Bug** about the recovery case taking extra work; then we can explore solutions.

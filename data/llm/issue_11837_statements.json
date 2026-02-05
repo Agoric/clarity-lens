@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11837",
+    "quote": "In the `settleCctpTransaction` function of `resolver.exo.ts`, we still need to handle the case if status of the transaction is \"timeout\""
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11837",
+    "quote": "This will require some discussion as to what to do next after a timeout occurs. should the transaction be considered failed or should we attempt to retry looking for the transaction completion"
+  }
+]

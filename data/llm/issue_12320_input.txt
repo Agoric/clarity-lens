@@ -1,0 +1,28 @@
+Issue: YC Side of EVM Handler
+Link: https://github.com/Agoric/agoric-sdk/issues/12320
+
+Issue body:
+# What
+Implement the YC side of the EVM wallet open‑portfolio flow: accept a signed Permit2, provision the EVM account via Factory.execute, and start the initial deposit flow. Add the flow entrypoint, supporting GMP helper(s), and tests.
+
+IOW, from [evm-wallet.md](https://github.com/Agoric/agoric-sdk/blob/dc-ymax-evm-wallet-design/packages/portfolio-contract/docs-design/evm-wallet.md) , the `YC` side of `EMH -> YC` message arrows
+
+# Why
+EVM onboarding is designed to be a single atomic operation (create wallet + move funds) driven by a signed permit. YC must orchestrate this path so EMH can hand off signed requests and users can open portfolios from EVM without a separate deposit step.
+
+see also:
+ - https://github.com/Agoric/agoric-private/issues/435  
+ - #12318 
+
+# How
+- Add `openPortfolioFromEVM` orchestration flow and a `publicFacet.openPortfolioFromEVM` wrapper that returns storagePath + evmHandler; flow returns `undefined`.
+- Use a provide‑pattern helper (Factory.execute with Permit2) to create the EVM account and move funds in one GMP call; reuse viem for decoding/typing and avoid eth‑sig‑util.
+- During plan execution, accept an “already queued” marker (from account creation) so the planner’s `+Base -> @Base` step is awaited rather than re‑executed; caller should report “deposit from +Base already done.”
+- Put Factory.execute ABI signature in `pos-gmp.ts` alongside other ABI entries.
+- Tests:
+  - Flows test for `openPortfolioFromEVM` asserting orch mocks/calls (including seat exit), with snapshots for the rest.
+  - Contract test as a user story (publicFacet path) with vstorage snapshot similar to existing planner deposit tests.
+
+More details are in [issue-123.md](https://gist.github.com/dckc/5904795e34165f212767e4b641c36a77#file-issue-123-md).
+
+Comments:

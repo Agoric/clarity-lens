@@ -1,0 +1,18 @@
+Issue: ymax: perform USDN -> USDC conversion
+Link: https://github.com/Agoric/agoric-sdk/issues/11467
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+Do the reverse of the one way transfer in this PR: https://github.com/Agoric/agoric-sdk/pull/11439
+## Why
+
+## How
+
+Comments:
+- @ dckc | 2025-06-18T20:23:10Z | https://github.com/Agoric/agoric-sdk/issues/11467#issuecomment-2985588287
+is this the same as withdraw?
+
+- @ dckc | 2025-07-17T16:38:14Z | https://github.com/Agoric/agoric-sdk/issues/11467#issuecomment-3084716413
+overtaken

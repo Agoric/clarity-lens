@@ -1,0 +1,9 @@
+Issue: ymax: research compound for eth
+Link: https://github.com/Agoric/agoric-sdk/issues/11464
+
+Issue body:
+Look into how Compound works and what we need to do in order to integrate it with the portfolio contract.
+
+Comments:
+- @ rabi-siddique | 2025-06-24T15:48:32Z | https://github.com/Agoric/agoric-sdk/issues/11464#issuecomment-3001026987
+@frazarshad was able to research on it and implement the integration in #11499

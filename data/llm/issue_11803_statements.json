@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11803",
+    "quote": "The Factory contract must emit subscription IDs in its events to enable proper transaction tracing and matching by the ymax planner."
+  }
+]

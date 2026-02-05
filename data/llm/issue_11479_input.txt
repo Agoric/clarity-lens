@@ -1,0 +1,22 @@
+Issue: Enable `vat-transfer.js` to inject synthetic transfer packets
+Link: https://github.com/Agoric/agoric-sdk/issues/11479
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+Implement `E(E(vatTransfer).getSyntheticTransferFacet()).synthesizeInboundTransfer(targetAddress, packet)`
+
+## Why
+
+Prepare for LocalOrchestrationAccounts to be able to synthetically call inbound packet handlers.
+
+## How
+
+1. Create a new method on `vat-transfer.js`'s root object called `getSyntheticTransferFacet`.
+2. Create a `synthesizeInboundTransfer(targetAddress, packet)` method on the returned facet.
+3. Implement the method to check if an inbound packet handler exists that corresponds to `targetAddress`, and if so, call that handler with the `packet` argument.
+4. Add unit tests to confirm that synthesized inbound transfers behave identically to `x/vtransfer`-initiated inbound transfers.
+
+Comments:

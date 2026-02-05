@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11763",
+    "quote": "Make client-utils import from cosmic-proto whatever is already defined there."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11763",
+    "quote": "When creating dependence between the packages, make sure the codegen idempotence check is still correct."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11763",
+    "quote": "Add a post-build step that transforms imports to use extant modules in cosmic-proto and delete the duplicate files."
+  }
+]

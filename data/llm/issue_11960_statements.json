@@ -1,0 +1,7 @@
+[
+  {
+    "author": "frazarshad",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11960#issuecomment-3311714075",
+    "quote": "This discrepancy does not exist for other chains, leading us to use `USDC A_TOKEN` addresses from this registry instead of `USDCn A_TOKEN` addresses"
+  }
+]

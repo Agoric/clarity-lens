@@ -1,0 +1,15 @@
+Issue: Support for `Base` and `Optimism` Missing from ymax Graph
+Link: https://github.com/Agoric/agoric-sdk/issues/12043
+
+Issue body:
+## Describe the bug
+Ymax contract and UI has support for chains Base and Optimism but when I try to open a position, I see the following error message in planner logs: `Error#92: NetworkSpec is missing required hubs for dynamic nodes: [ 'pool Aave_Optimism requires missing hub @Optimism' ] `
+
+## To Reproduce
+1. Open Aave Optimim Position in Ymax UI.
+2. Look at the planner logs.
+
+## Expected behavior
+Position should open successfully.
+
+Comments:

@@ -1,0 +1,18 @@
+Issue: `makeTracer`'s `optLog` recognition breaks on `undefined` or `null`
+Link: https://github.com/Agoric/agoric-sdk/issues/11847
+
+Issue body:
+https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js#L31
+
+With the above conditional, the tracer functions built by `makeTracer` accept an optional first argument that is an object with a truthy `.log` property. This could be tighter, such as `typeof optLog.log === 'function'`, enabling arguments that happen to have a `.log` data property with a truthy value to get passed through as just another logged argument. But that's not what this issue is about. If that argument does not pass whatever the test is, it should then be treated as any other argument, in the `else` branch of these conditionals.
+
+`undefined` and `null` are perfectly reasonable logger args to any other logger, and even these loggers after the first position. But
+```js
+undefined.log // throws
+null.log // throws
+typeof undefined.log // throws
+typeof null.log // throws
+```
+So any such acceptance test should instead be written using `optLog?.log`
+
+Comments:

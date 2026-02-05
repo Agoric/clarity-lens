@@ -1,0 +1,19 @@
+Issue: DRY client-utils with cosmic-proto
+Link: https://github.com/Agoric/agoric-sdk/issues/11763
+
+Issue body:
+# What
+
+Make client-utils import from cosmic-proto whatever is already defined there.
+
+When creating dependence between the packages, make sure the codegen idempotence check is still correct.
+
+## Why
+
+https://github.com/Agoric/agoric-sdk/pull/10409 added a codegen for RPC clients using the protobuf types. It used approximately the same Telescope command, with the addition of the RPC module output. Telescope does not have a feature to get some modules from an existing build so duplicating was expedient. It's not a severe problem because `client-utils` is never imported on-chain, but it would be best to DRY them out.
+
+## How
+
+Add a post-build step that transforms imports to use extant modules in cosmic-proto and delete the duplicate files. (Don't try to change Telescope as the requirement we have is relatively esoteric)
+
+Comments:

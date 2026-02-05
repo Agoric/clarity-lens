@@ -1,0 +1,7 @@
+Issue: ymax-planner should log errors rather than crashing
+Link: https://github.com/Agoric/agoric-sdk/issues/11840
+
+Issue body:
+In accord with https://github.com/Agoric/agoric-sdk/wiki/Logging .
+
+Comments:

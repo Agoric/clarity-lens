@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11711",
+    "quote": "Revamp the current implementation of the **Execution Engine (EE)** to:\n\n1. **Read pending CCTP transfers from vstorage**.\n2. **Determine the status** (success or failure) of each transfer.\n3. Once a transfer is resolved, **notify the Resolver**, which will then:\n4. **Submit an offer to the contract** to convey the status of the CCTP transfer."
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3164468765",
+    "quote": "I just pushed a commit to switch over to listening for the `MintAndWithdraw` event instead - it seems to reliably fire on every CCTP transfer."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3168247445",
+    "quote": "I suggest taking EE out of the title and description."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3168254388",
+    "quote": "it will invoke the resolver exo."
+  }
+]

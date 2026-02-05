@@ -1,0 +1,42 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "We fully allow relative imports of `.ts` files inside all `agoric-sdk` packages"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "Runtime import specifiers must use the fully qualified name of the file on disk, aka with a `.ts` extensions."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "package entry points must remain `.js` files, but these files can be simple `export * from './src/entry-point.ts`;`"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "`types-index.{js,d.ts}` files can be removed and their usages replaced by direct `export * from './src/types.ts`;`"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "All packages must have a build step to generate `.js` and `.d.ts` files (and their source maps) for publishing."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "This build step must rewrite relative imports of `.ts` files to `.js` (see [`rewriteRelativeImportExtensions`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#path-rewriting-for-relative-paths))."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "these files should be generated alongside the original source, and avoid any kind of `dist` folder and the `package.json` shenanigans that requires."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+    "quote": "The best would be to switch to the `nodenext` moduleResolution, and enable some eslint import rules, but that is mostly blocked by https://github.com/Agoric/agoric-sdk/issues/9005 and all our ambient type usages."
+  }
+]

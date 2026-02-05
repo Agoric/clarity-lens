@@ -1,0 +1,20 @@
+Issue: support CCTP transactions in RunUtils tests
+Link: https://github.com/Agoric/agoric-sdk/issues/11880
+
+Issue body:
+# What
+
+in the RunUtils tests of Ymax, supporting CCTP transactions was deferred. It's important integration work and we should some simple message mocks available.
+
+## Why
+
+The Ymax restart tests were meant to have transactions and if they had it would have caught
+- https://github.com/Agoric/agoric-sdk/issues/11786
+
+## How
+
+Make some context helpers for producing the correct bridge inbound messages.
+
+Some progress in https://github.com/Agoric/agoric-sdk/compare/ta/ccpt-mocks
+
+Comments:

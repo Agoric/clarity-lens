@@ -1,0 +1,8 @@
+Issue: ymax-planner initial vstorage scans are probably not pagination-compatible
+Link: https://github.com/Agoric/agoric-sdk/issues/12391
+
+Issue body:
+## Describe the bug
+Early in [`startEngine`](https://github.com/Agoric/agoric-sdk/blob/master/services/ymax-planner/src/engine.ts#L726-L735), ymax-planner attempts to read all child nodes of vstorage paths `published.${contractInstance}.pendingTxs` and `published.${contractInstance}.portfolios`. The latter in particular is expected to grow without bound, and when the list of children no longer fits in a single RPC response, it will be necessary to make followup requests for acquiring them all.
+
+Comments:

@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12131",
+    "quote": "The initial design, to automatically try to unwind, doesn't work enough of the time to merit the complexity."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12131",
+    "quote": "retry in 10min?"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12131",
+    "quote": "suggest the user rebalance?"
+  }
+]

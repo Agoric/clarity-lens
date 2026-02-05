@@ -1,0 +1,39 @@
+Issue: ymax portfolio deployment, integration testing (USDN)
+Link: https://github.com/Agoric/agoric-sdk/issues/11456
+
+Issue body:
+## What is the Problem Being Solved?
+
+To ship the contract, we need core-eval deployment code.
+
+## Description of the Design
+
+ - [x] `.core.js` and `.build.js` as in Fast USDC
+ - [x] publish `agoricNames.chain`, `agoricNames.chainConnection`
+
+### Security
+
+Careful auditing of bootstrap powers, as usual.
+
+### Scaling
+
+core-eval runs once, so scaling isn't much of a concern
+
+### Testing / Upgrade
+
+ - [x] #11488
+   - [x] swingset / runutils / bootstrap test
+
+note: restart test for durability moved to
+ - #11465
+
+Comments:
+- @ dckc | 2025-06-13T04:57:14Z | https://github.com/Agoric/agoric-sdk/issues/11456#issuecomment-2969034863
+WIP: [dc-ymx-deploy branch](https://github.com/Agoric/agoric-sdk/tree/dc-ymx-deploy); esp [portfolio-deploy package](https://github.com/Agoric/agoric-sdk/tree/dc-ymx-deploy/packages/portfolio-deploy)
+
+- @ dckc | 2025-06-18T20:04:05Z | https://github.com/Agoric/agoric-sdk/issues/11456#issuecomment-2985542485
+what I wrote in #11488 was:
+> so this doesn't close #11456
+
+- @ dckc | 2025-07-21T21:34:22Z | https://github.com/Agoric/agoric-sdk/issues/11456#issuecomment-3099205128
+for alpha-1, this is done as of #11581

@@ -1,0 +1,12 @@
+Issue: Use gas estimation API instead of hardcoded gas
+Link: https://github.com/Agoric/agoric-sdk/issues/12020
+
+Issue body:
+# What
+Use gas estimation API for estimation of EVM -> Agoric tx fees instead of using a harcoded value
+
+https://github.com/Agoric/agoric-sdk/blob/f17e3518c33df54cd81d46f0d0c28d35bbef8d28/packages/portfolio-contract/tools/plan-solve.ts#L423
+
+the gas-estiamtion.ts file has functionality to provide estimates for this param. we need to verify that it will be accurate for our usecases
+
+Comments:

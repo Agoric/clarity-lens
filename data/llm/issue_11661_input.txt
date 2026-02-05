@@ -1,0 +1,37 @@
+Issue: [ymax]: Factory contract should handle nonce
+Link: https://github.com/Agoric/agoric-sdk/issues/11661
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+
+## Description
+
+When performing **Agoric-to-EVM transactions**, the Agoric contract will include a `nonce` in the payload sent to the EVM chain.  
+The EVM-side contract must:
+
+- **Store the nonce** to prevent reuse and guard against **replay attacks**.
+- **Emit the nonce in an event** after successful creation of the remote EVM account.
+
+This enables the execution engine to later filter and identify the relevant event using the emitted nonce.
+
+---
+
+## Action Items
+
+- [ ] Update the EVM contract to persist and emit the `nonce`.
+- [ ] Update unit tests to cover this change.
+- [ ] Update integration tests accordingly.
+
+Comments:
+- @ LuqiPan | 2025-09-12T17:02:08Z | https://github.com/Agoric/agoric-sdk/issues/11661#issuecomment-3286105920
+@rabi-siddique is this issue done?
+
+- @ rabi-siddique | 2025-09-13T17:48:49Z | https://github.com/Agoric/agoric-sdk/issues/11661#issuecomment-3288676865
+@LuqiPan I think I created some relevant PRs for this change, but I don’t remember why we decided not to merge them. Also, this nonce seems specific to the makeAccount flow - is this something I should be looking into? I’ll need to check the current state of those PRs (merge conflicts, etc.) to be sure.
+
+- @ rabi-siddique | 2025-10-07T08:32:59Z | https://github.com/Agoric/agoric-sdk/issues/11661#issuecomment-3375781190
+Not relevant anyone. 
+
+The Axelar Gateway contract which serves as the entrypoint to the EVM side, has implementation to protect against replay attacks.
+The Factory contract doesn't need to emit nonce upon account creation, as we've decided to not trace that transaction via the planner.

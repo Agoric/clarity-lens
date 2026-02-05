@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11529",
+    "quote": "we updated the Axelar proxy contract on the EVM chain. But that change requires us to switch to `type 2` contract calls, which include both the contract call and token transfer."
+  }
+]

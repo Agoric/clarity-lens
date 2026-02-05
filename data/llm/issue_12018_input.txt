@@ -1,0 +1,129 @@
+Issue: Factory contract failures take too long to detect
+Link: https://github.com/Agoric/agoric-sdk/issues/12018
+
+Issue body:
+When a contract call on EVM chain fails, the off-chain resolver only marks it as failed after the full waiting period (30 minutes). This makes it impossible to distinguish between a true contract failure and a timeout.
+
+Currently, developers have to use external tools like [Tenderly](https://dashboard.tenderly.co/rabi/project/infrastructure)
+ to understand where or how the transaction failed, because the Factory contract itself doesn’t provide timely or clear feedback.
+
+## Impact
+- `Wasted time`: If a transaction fails in 2 minutes, the system still waits the remaining 18 minutes before reporting it.
+- `Harder debugging`: Developers must switch contexts into Tenderly to understand the failure, instead of seeing it directly in the block explorer logs.
+- `Poor visibility`: System cannot immediately tell whether their transaction failed or is still pending.
+
+## Proposed improvements
+
+- The Factory contract should emit events whenever a failure occurs.
+- These events should include failure messages that explain which contract call failed and why.
+
+Comments:
+- @ rabi-siddique | 2025-09-29T15:29:49Z | https://github.com/Agoric/agoric-sdk/issues/12018#issuecomment-3347660071
+TODO for @rabi-siddique 
+
+Add steps to reproduce this and relevant resolver logs
+
+- @ rabi-siddique | 2025-10-03T05:29:11Z | https://github.com/Agoric/agoric-sdk/issues/12018#issuecomment-3364314055
+Recently, we updated the Factory contract to emit events whenever a contract call fails:
+[Factory.sol (lines 72–76)](https://github.com/agoric-labs/agoric-to-axelar-local/blob/d38584526076f1cbd821a0f7aed25e6ed390456a/packages/axelar-local-dev-cosmos/src/__tests__/contracts/Factory.sol#L72C1-L76C1)
+
+Specifically, we added this line:
+```
+emit MulticallStatus(callMessage.id, false, calls.length);
+```
+
+Here, `false` indicates that the transaction was unsuccessful.
+
+However, when a transaction is reverted, none of the events are included in the logs because all emitted events are rolled back along with the state changes.
+
+For example, in this reverted transaction, no events appear in the logs:
+https://testnet.snowtrace.io/tx/0x1df09c9d1b2e178a9d0999fd22082d6bb1303f2c1c986c7e5832c292c4b69160?chainid=43113
+
+- @ rabi-siddique | 2025-10-03T05:40:49Z | https://github.com/Agoric/agoric-sdk/issues/12018#issuecomment-3364335634
+I found this script which helps you get the revert data for a transaction via it's transactionHas:
+```
+import 'dotenv/config';
+import { JsonRpcProvider, Interface, toQuantity } from 'ethers';
+
+const { ALCHEMY_API } = process.env;
+if (!ALCHEMY_API) throw new Error('Please set ALCHEMY_API in your .env');
+
+const provider = new JsonRpcProvider(
+  `https://avax-fuji.g.alchemy.com/v2/${ALCHEMY_API}`
+);
+const txHash =
+  '0x34c48004f688cb63b1de4e575081cc99269133786b6a505332ec264902a88560';
+
+// Your custom error from the contract
+const iface = new Interface([
+  'error ContractCallFailed(string messageId, uint256 step, string reason)',
+]);
+
+async function main() {
+  const tx = await provider.getTransaction(txHash);
+
+  // Simulate at the original block to reproduce the revert and capture revert data
+  try {
+    await provider.call(
+      {
+        to: tx.to,
+        data: tx.data,
+        from: tx.from,
+        value: tx.value, // usually 0 for contract calls
+      },
+      // use the historical state for accuracy
+      toQuantity(tx.blockNumber)
+    );
+
+    console.log('Call simulation unexpectedly succeeded (no revert).');
+  } catch (e) {
+    const revertData =
+      e?.data?.data ??
+      e?.data ??
+      e?.error?.data?.data ??
+      e?.error?.data ??
+      null;
+
+    if (!revertData) {
+      console.error('Could not find revert data. Full error:', e);
+      return;
+    }
+
+    try {
+      const decoded = iface.parseError(revertData);
+      // decoded.args: [messageId, step, reason]
+      const [messageId, step, reason] = decoded.args;
+
+      console.log('🔎 Decoded custom error:');
+      console.log(`  name     : ${decoded.name}`); // ContractCallFailed
+      console.log(`  messageId: ${messageId}`);
+      console.log(`  step     : ${step.toString()}`);
+      console.log(`  reason   : ${reason}`); // <- "Tx reverted rabi"
+    } catch (parseErr) {
+      console.error(
+        'Revert data present but not matching custom error signature.'
+      );
+      console.error('Raw revert data:', revertData);
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
+
+```
+
+It works by fetching the tx data and then simulating the contract call to get the revert data. It doesn't seem to work for live detection of tx reverts.
+
+- @ rabi-siddique | 2025-10-03T06:13:24Z | https://github.com/Agoric/agoric-sdk/issues/12018#issuecomment-3364398567
+I tried to monitor pending transactions in the mempool so we could predict a revert before the tx is confirmed.
+
+## What I tried
+- Set up a WebSocket subscription to Alchemy on Fuji (eth_subscribe newPendingTransactions).
+- Filtered for transactions where the to address matches our Wallet contract.
+- For each candidate tx, I simulated it against the "pending" state using `eth_call` to see if it would revert and decode our custom error.
+
+## What I observed
+- The subscription connected fine, but pending events weren’t showing up consistently.

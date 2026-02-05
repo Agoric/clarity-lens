@@ -1,0 +1,94 @@
+Issue: Investigate severed capabilities in wallet updates when using continuing invitations
+Link: https://github.com/Agoric/agoric-sdk/issues/12160
+
+Issue body:
+# What
+
+Switching the smart wallet to use a caching marshaller https://github.com/Agoric/agoric-sdk/pull/12085 made it more obvious in the fast-usdc chain-impact test (pending merge of  changes in [mhofman/chain-impact-ocw](https://github.com/Agoric/agoric-sdk/tree/mhofman/chain-impact-ocw)), that the smart wallet still invokes the board marshaller to lookup the boardId for an `InvitationHandle`, only to be returned a `null` boardId (severed).
+
+This happen when writing the following update structure to vstorage:
+```json
+{
+  "structure": {
+    "liveOffers": [
+      [
+        "submit-evidence-31",
+        {
+          "id": "submit-evidence-31",
+          "invitationSpec": {
+            "invitationArgs": [
+              {
+                "aux": {
+                  "forwardingChannel": "channel-21",
+                  "recipientAddress": "agoric10rchqqgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq06924zr6erev3urzutewpchsut80p6nxeekd3kqq9qlcqwgw"
+                },
+                "blockHash": "0x8d78d78d78d78d78d78d78d78d78d78d78d78d78d78d78d78d78d78d78d78d7",
+                "blockNumber": "+21037694",
+                "blockTimestamp": "+1577836831000",
+                "chainId": 42161,
+                "tx": {
+                  "amount": "+1088677334",
+                  "forwardingAddress": "noble1channel-21ewpchsut80p6nxeekd3kqq9qlcqwgw",
+                  "sender": "0xFEED1"
+                },
+                "txHash": "0x62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d62d"
+              }
+            ],
+            "invitationMakerName": "SubmitEvidence",
+            "previousOffer": "claim-oracle-invitation",
+            "source": "continuing"
+          },
+          "proposal": {}
+        }
+      ]
+    ],
+    "offerToPublicSubscriberPaths": [],
+    "offerToUsedInvitation": [
+      [
+        "claim-oracle-invitation",
+        {
+          "brand": "$0.Alleged: Zoe Invitation brand",
+          "value": [
+            {
+              "description": "oracle operator invitation",
+              "handle": "$1.Alleged: InvitationHandle",
+              "installation": "$2.Alleged: BundleIDInstallation",
+              "instance": "$3.Alleged: InstanceHandle"
+            }
+          ]
+        }
+      ]
+    ],
+    "purses": [
+      {
+        "balance": {
+          "brand": "$0",
+          "value": []
+        },
+        "brand": "$0"
+      }
+    ]
+  },
+  "slots": [
+    "board0074",
+    null,
+    "board04149",
+    "board02152"
+  ]
+}
+```
+
+## Why
+
+Minimize sharing of non published refs with the board, which cause gc strains.
+
+## How
+
+TBD
+
+Comments:
+- @ mhofman | 2025-10-24T22:43:03Z | https://github.com/Agoric/agoric-sdk/issues/12160#issuecomment-3445139614
+It seems this is in the `value` of a `SetAmount<InvitationDetails>`. I know the `description` and `instance` are used for invitation spec matching, but I'm not aware of what purpose the `handle` (or `installation`) fulfill.
+
+- @ mhofman | 2025-10-24T23:10:16Z | https://github.com/Agoric/agoric-sdk/issues/12160#issuecomment-3445182102
+Thinking that one approach may be to change `smartWallet.js` to have `publishCurrentState` (and possibly `updateBalance`) strip out unneeded fields of the amount when it encounters a `SetAmount<InvitationDetails>` before publishing. The invitation handle clearly shouldn't be published, I suspect there is no use to publish the installation either. However the optional `customDetails` may be useful for the vstorage client? Description and instance are needed for macthing queries.

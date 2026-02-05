@@ -1,0 +1,304 @@
+Issue: log_level not set to debug in multichain-testing with config.xcs-swap-anything.yaml
+Link: https://github.com/Agoric/agoric-sdk/issues/11484
+
+Issue body:
+## Describe the bug
+When building a multi-chain testing environment with the configuration file `config.xcs-swap-anything.yaml`, the Agoric validator node is expected to have its `log level` set to `debug`. 
+However, the log level remains at the default value `info`, indicating that the override is not working as intended.
+
+The configuration file uses a [script directive](https://github.com/Agoric/agoric-sdk/blob/master/multichain-testing/config.xcs-swap-anything.yaml#L23-L25) to override the default `updateConfig` script. The relevant logic in the [update-config.sh](https://github.com/Agoric/agoric-sdk/blob/master/multichain-testing/scripts/update-config.sh#L72-L77) checks if the CONFIG_FILE environment variable matches with `xcs-swap-anything` and sets the log_level to debug accordingly.
+
+Due to changes introduced in [PR #11411](https://github.com/Agoric/agoric-sdk/pull/11411), the CONFIG_FILE variable is now set via [custom environment variables](https://github.com/Agoric/agoric-sdk/blob/master/multichain-testing/config.xcs-swap-anything.yaml#L12-L14) in the config file.
+
+It appears that while CONFIG_FILE is correctly set for the `validator` container, it is not set for the `init-config` process, which is where update-config.sh runs.
+
+See #Additional context
+
+## To Reproduce
+Steps to reproduce the behavior:
+1. Checkout to `master` branch
+2. Go to `/agoric-sdk/multichain-testing`
+3. Run the following commands
+```sh
+make clean setup
+make start FILE=config.xcs-swap-anything.yaml
+```
+4. Observe agoric validator logs
+```sh
+kubectl logs agoriclocal-genesis-0 --container=validator --follow
+```
+5. Observe `config.toml` log_level
+```sh
+kubectl exec -it agoriclocal-genesis-0 -- /bin/bash
+echo $CONFIG_FILE
+cat /root/.agoric/config/config.toml 
+```
+
+## Expected behavior
+A clear and concise description of what you expected to happen.
+
+- Validator logs should show DEBUG level messages.
+- The log_level in config.toml should be set to debug, not info.
+
+## Platform Environment
+ - macOS Sequoia Version 15.5 (24F74)
+ - node v20.9.0
+ - fast-usdc-cctp-b1-221-ge26d66bb42
+
+## Additional context
+I verified that the environment variable CONFIG_FILE is indeed being set to the expected value.
+Additionally, I confirmed that the case condition implemented on update-config.sh works as expected, by executing the script after the agoriclocal-genesis-0 validator container is initiated.
+
+```sh
+root@agoriclocal-genesis-0:~# echo "$CONFIG_FILE" | od -c
+0000000   c   o   n   f   i   g   .   x   c   s   -   s   w   a   p   -
+0000020   a   n   y   t   h   i   n   g   .   y   a   m   l  \n
+0000036
+```
+
+Although, while exploring the Details of agoriclocal-genesis-0 pod, I noticed that the environment variable CONFIG_FILE is present for the `Container: validator` but not for the `Init Containers: init-config` , where the script update-config.sh is being executed.
+This seems to be the root cause of the configuration not being applied correctly.
+
+<details>
+
+<summary>See full details of agoriclocal-genesis-0 pod</summary>
+
+```sh
+jorgelopes@Jorges-MacBook-Pro agoric-sdk % kubectl describe pods agoriclocal-genesis-0 
+Name:             agoriclocal-genesis-0
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             agship-control-plane/172.18.0.2
+Start Time:       Fri, 13 Jun 2025 12:36:36 +0100
+Labels:           app.kubernetes.io/instance=agoric
+                  app.kubernetes.io/name=agoriclocal-genesis
+                  app.kubernetes.io/rawname=agoriclocal
+                  app.kubernetes.io/type=agoriclocal
+                  app.kubernetes.io/version=0.1.1
+                  apps.kubernetes.io/pod-index=0
+                  controller-revision-hash=agoriclocal-genesis-6f764bc59f
+                  statefulset.kubernetes.io/pod-name=agoriclocal-genesis-0
+Annotations:      quality: release
+                  role: api-gateway
+                  sla: high
+                  tier: gateway
+Status:           Running
+IP:               10.244.0.9
+IPs:
+  IP:           10.244.0.9
+Controlled By:  StatefulSet/agoriclocal-genesis
+Init Containers:
+  init-genesis:
+    Container ID:  containerd://82e80d5614cad0099213e87d5a89be64513be296ffd23b7440b2f8239af95377
+    Image:         ghcr.io/agoric/agoric-sdk:dev
+    Image ID:      ghcr.io/agoric/agoric-sdk@sha256:859b831f0dcd2fc163f0a978a04cb81be2ee104a37a29ea7080b7b78e6dfa71f
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      bash
+      -c
+      VAL_INDEX=${HOSTNAME##*-}
+      echo "Validator Index: $VAL_INDEX"
+      
+      if [ -f $CHAIN_DIR/config/genesis.json ]; then
+        echo "Genesis file exists, exiting init container"
+        exit 0
+      fi
+      
+      echo "Running setup genesis script..."
+      bash -e /scripts/create-genesis.sh
+      bash -e /scripts/update-genesis.sh
+      
+      echo "Create node id json file"
+      NODE_ID=$($CHAIN_BIN tendermint show-node-id)
+      echo '{"node_id":"'$NODE_ID'"}' > $CHAIN_DIR/config/node_id.json
+      
+      echo "Create consensus key json file"
+      $CHAIN_BIN tendermint show-validator > $CHAIN_DIR/config/consensus_key.json
+      cat $CHAIN_DIR/config/consensus_key.json
+      
+      echo "Add custom accounts and balances"
+      CHAIN_GENESIS_CMD=$($CHAIN_BIN 2>&1 | grep -q "genesis-related subcommands" && echo "genesis" || echo "")
+      
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Fri, 13 Jun 2025 12:37:47 +0100
+      Finished:     Fri, 13 Jun 2025 12:37:49 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  4Gi
+    Requests:
+      cpu:     1
+      memory:  4Gi
+    Environment:
+      DENOM:                    ubld
+      COINS:                    100000000000000ubld,100000000000000uist
+      CHAIN_BIN:                agd
+      CHAIN_DIR:                /root/.agoric
+      CODE_REPO:                https://github.com/Agoric/agoric-sdk
+      DAEMON_HOME:              /root/.agoric
+      DAEMON_NAME:              agd
+      CHAIN_ID:                 agoriclocal
+      TIME_IOTA_MS:             10
+      TIMEOUT_COMMIT:           800ms
+      TIMEOUT_PRECOMMIT:        400ms
+      TIMEOUT_PRECOMMIT_DELTA:  400ms
+      TIMEOUT_PREVOTE:          400ms
+      TIMEOUT_PREVOTE_DELTA:    400ms
+      TIMEOUT_PROPOSE:          400ms
+      TIMEOUT_PROPOSE_DELTA:    400ms
+      KEYS_CONFIG:              /configs/keys.json
+      FAUCET_ENABLED:           true
+      NUM_VALIDATORS:           1
+      NUM_RELAYERS:             3
+    Mounts:
+      /configs from addresses (rw)
+      /root/.agoric from node (rw)
+      /scripts from scripts (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8v58f (ro)
+  init-config:
+    Container ID:  containerd://e7ab204f5028a6546bf01c02ed745337f73004ffdcefb6e83cef9d1f17ad9f66
+    Image:         ghcr.io/agoric/agoric-sdk:dev
+    Image ID:      ghcr.io/agoric/agoric-sdk@sha256:859b831f0dcd2fc163f0a978a04cb81be2ee104a37a29ea7080b7b78e6dfa71f
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      bash
+      -c
+      VAL_INDEX=${HOSTNAME##*-}
+      echo "Validator Index: $VAL_INDEX"
+      
+      echo "Running setup config script..."
+      jq -s '.[0] * .[1]' $CHAIN_DIR/config/genesis.json /patch/genesis.json > $CHAIN_DIR/config/genesis.json.tmp && mv $CHAIN_DIR/config/genesis.json.tmp $CHAIN_DIR/config/genesis.json
+      bash -e /scripts/update-config.sh
+      
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Fri, 13 Jun 2025 12:37:50 +0100
+      Finished:     Fri, 13 Jun 2025 12:37:50 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  4Gi
+    Requests:
+      cpu:     1
+      memory:  4Gi
+    Environment:
+      DENOM:                    ubld
+      COINS:                    100000000000000ubld,100000000000000uist
+      CHAIN_BIN:                agd
+      CHAIN_DIR:                /root/.agoric
+      CODE_REPO:                https://github.com/Agoric/agoric-sdk
+      DAEMON_HOME:              /root/.agoric
+      DAEMON_NAME:              agd
+      CHAIN_ID:                 agoriclocal
+      TIME_IOTA_MS:             10
+      TIMEOUT_COMMIT:           800ms
+      TIMEOUT_PRECOMMIT:        400ms
+      TIMEOUT_PRECOMMIT_DELTA:  400ms
+      TIMEOUT_PREVOTE:          400ms
+      TIMEOUT_PREVOTE_DELTA:    400ms
+      TIMEOUT_PROPOSE:          400ms
+      TIMEOUT_PROPOSE_DELTA:    400ms
+      KEYS_CONFIG:              /configs/keys.json
+      METRICS:                  
+    Mounts:
+      /configs from addresses (rw)
+      /patch from patch (rw)
+      /root/.agoric from node (rw)
+      /scripts from scripts (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8v58f (ro)
+  init-faucet:
+    Container ID:  containerd://419623b18f30cdf4111fffb5ee215ed82e412c4ca86b8d7ef7d94b462dfa6e19
+    Image:         ghcr.io/hyperweb-io/starship/faucet:20250325-2207109
+    Image ID:      ghcr.io/hyperweb-io/starship/faucet@sha256:f32d50971ab6ec3f8c7ed5e0a6cab5844a669208b12cfd18fa9b616ee6383aba
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      bash
+      -c
+      # Install faucet binary from the image
+      cp /bin/faucet /faucet/faucet
+      chmod +x /faucet/faucet
+      
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Fri, 13 Jun 2025 12:38:02 +0100
+      Finished:     Fri, 13 Jun 2025 12:38:02 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  4Gi
+    Requests:
+      cpu:        1
+      memory:     4Gi
+    Environment:  <none>
+    Mounts:
+      /faucet from faucet (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8v58f (ro)
+Containers:
+  validator:
+    Container ID:  containerd://e2859297905cde018cb85ce402c4634791d764b41eb333f4975642f00c284e1e
+    Image:         ghcr.io/agoric/agoric-sdk:dev
+    Image ID:      ghcr.io/agoric/agoric-sdk@sha256:859b831f0dcd2fc163f0a978a04cb81be2ee104a37a29ea7080b7b78e6dfa71f
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      bash
+      -c
+      START_ARGS=""
+      $CHAIN_BIN start $START_ARGS
+      
+    State:          Running
+      Started:      Fri, 13 Jun 2025 12:38:03 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  4Gi
+    Requests:
+      cpu:      1
+      memory:   4Gi
+    Readiness:  exec [bash -e /scripts/chain-rpc-ready.sh http://localhost:26657] delay=10s timeout=15s period=10s #success=1 #failure=3
+    Environment:
+      DENOM:           ubld
+      COINS:           100000000000000ubld,100000000000000uist
+      CHAIN_BIN:       agd
+      CHAIN_DIR:       /root/.agoric
+      CODE_REPO:       https://github.com/Agoric/agoric-sdk
+      DAEMON_HOME:     /root/.agoric
+      DAEMON_NAME:     agd
+      CHAIN_ID:        agoriclocal
+      FAUCET_ENABLED:  true
+      SLOGFILE:        slog.slog
+      DEBUG:           SwingSet:vat,SwingSet:ls
+      CONFIG_FILE:     config.xcs-swap-anything.yaml
+    Mounts:
+      /configs from addresses (rw)
+      /root/.agoric from node (rw)
+      /scripts from scripts (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8v58f (ro)
+  exposer:
+    Container ID:  containerd://5fbc743f0e32545a0b520e21e9912b3578db30baafcdbf31eba16bddf910fb5e
+    Image:         ghcr.io/hyperweb-io/starship/exposer:20250205-544757d
+    Image ID:      ghcr.io/hyperweb-io/starship/exposer@sha256:6fabfd8d14053ef3e487fcb138c597aedae6fbc0ee8a26aa0ea9f6f18e39b588
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      exposer
+    State:          Running
+      Started:      Fri, 13 Jun 2025 12:38:03 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      mem
+[TRUNCATED]

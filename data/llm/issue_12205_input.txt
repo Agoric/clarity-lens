@@ -1,0 +1,17 @@
+Issue: Support invoke mechanism in existing smart wallets
+Link: https://github.com/Agoric/agoric-sdk/issues/12205
+
+Issue body:
+# What
+
+https://github.com/Agoric/agoric-sdk/pull/11746 introduced support for direct invocation of capabilities stored in the wallet store for new smart wallets. We want to extend this to existing smart wallets
+
+## Why
+
+Transition OCW to using invoke mechanism (https://github.com/Agoric/agoric-sdk/pull/12171)
+
+## How
+
+Add a weak map store keyed on smart wallet instance as a fallback when the smart wallet state doesn't have a store.
+
+Comments:

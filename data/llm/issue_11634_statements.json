@@ -1,0 +1,32 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+    "quote": "We'll add RPC handlers to the chain for accepting bundles in chunks, collecting them across a number of transaction within a window of blocks."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+    "quote": "The chain will forget chunks if they are not fully assembled within their deadline."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+    "quote": "We will adapt the web (cosgov) and CLI (agd, via agoric CLI shelling out to agd) to submit a bundle over multiple signed transactions."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+    "quote": "We must take care to forget chunks after their assembly deadline to avoid indefinite retention or denial of service."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+    "quote": "This will require a chain software upgrade to deploy."
+  },
+  {
+    "author": "toliaqat",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11634#issuecomment-3202113268",
+    "quote": "We should focus on one client (cosgov vs cli) and ship it first, and then add other clients later."
+  }
+]

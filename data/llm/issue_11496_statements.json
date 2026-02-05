@@ -1,0 +1,17 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11496",
+    "quote": "Remove usage of `Agd`, `makeAgd` and use `Chaind`, `makeChaind`"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11496",
+    "quote": "Make `runSerial` in agoric/internal and use it for serial promises."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11496",
+    "quote": "Get version from chain-rpc instead of stderr in `chaind-lib.js`"
+  }
+]

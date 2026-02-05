@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11860",
+    "quote": "Instead of creating a new listener for every pending transaction: Have one listener per supported chain."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11860",
+    "quote": "That listener would listen events on: The USDC contract for CCTP transfers. The Axelar gateway contract for GMP transactions."
+  }
+]

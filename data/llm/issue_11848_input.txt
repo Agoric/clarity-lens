@@ -1,0 +1,20 @@
+Issue: The `debugCount` from `makeTracer` is visual noise that should be removed.
+Link: https://github.com/Agoric/agoric-sdk/issues/11848
+
+Issue body:
+From https://github.com/Agoric/agoric-sdk/issues/11847
+
+> Any of these that we keep
+
+At https://github.com/Agoric/agoric-sdk/pull/11827 @dckc and @turadg have both expressed that they're fine with minor observable changes to the output of `makeTracer` so long as the core functionality is preserved. https://github.com/Agoric/agoric-sdk/issues/11847 changing the starting counts is observable but IMO acceptable. 
+
+Perhaps more controversial: My guess is that no one actually uses `debugCount` for anything. Further, when they see its value in log output, I would guess that everyone has trained themselves to just skip over it as visual noise. So I think getting rid of `debugCount` completely is also an acceptable observable change.
+
+Comments:
+- @ dckc | 2025-09-02T00:58:24Z | https://github.com/Agoric/agoric-sdk/issues/11848#issuecomment-3243483083
+I'm having a hard time making sense of "Remove debugCount from makeTracer" as a bug. It reads as a task, which raises a question of why -- which I prefer to see as answered by some bug or feature.
+
+I could imagine "debugCount is visual noise" as a bug. I'm not sure how we decide whether it is, though.
+
+- @ erights | 2025-09-02T16:46:45Z | https://github.com/Agoric/agoric-sdk/issues/11848#issuecomment-3246079793
+Done

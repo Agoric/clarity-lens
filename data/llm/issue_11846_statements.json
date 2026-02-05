@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11846",
+    "quote": "Any of these that we keep, we should change to start their visible counting at `1`."
+  }
+]

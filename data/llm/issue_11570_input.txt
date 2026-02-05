@@ -1,0 +1,36 @@
+Issue: prune obsolete `rebalanceFromTransfer` flow
+Link: https://github.com/Agoric/agoric-sdk/issues/11570
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+Introduce a new flow and wire it up to an address hook mapped to the porfolioKit's local chain account (LCA).
+
+## Why
+
+Portfolio owners (and generous donors) should be able to deposit funds to the contract for the portfolio to rebalance as configured by the owner.
+
+## How
+
+Provide a stubbed-out `rebalanceFromTransfer` flow and add it to the `tap.receiveUpcall` implementation on the portfolioKit.  Implement test mocks and write a test for the new functionality.
+
+The test can fail until the core rebalance functionality can be separated from the Zoe offer interface to the portfolio.
+
+Comments:
+- @ dckc | 2025-08-27T20:43:44Z | https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3229689019
+Aug 1 discussion:
+
+dckc: can all the rebalanceFromTransfer stuff go away?
+
+mfig: It can, with care.  The parseInboundTransfer logic needs to be preserved even if it is separated from the rebalanceFromTransfer flow.
+
+- @ dckc | 2025-09-03T19:06:16Z | https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3250432321
+@michaelfig writes:
+
+The current code uses `query(QueryDenomHash): PromiseOrVow<QueryDenomHashResponse>` which rejects on query errors.  By changing that to use `queryMany([QueryDenomHash]): PromiseOrVow<[{ error?: string, result?: QueryDenomHashResponse }]>`, an upgraded `local-orchestration-account.js` can parse the error strings without any rejections.
+
+- @ dckc | 2025-09-03T19:06:59Z | https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3250434974
+see also:
+ - https://github.com/Agoric/agoric-private/issues/365

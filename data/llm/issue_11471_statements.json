@@ -1,0 +1,7 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11471",
+    "quote": "Portfolio contract should be able to deploy funds to AAVE and Compound by making use of Axelar GMP."
+  }
+]

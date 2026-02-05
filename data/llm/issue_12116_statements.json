@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12116",
+    "quote": "Make sure a3p HEAD is up to date with ymax deployments on chain"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12116",
+    "quote": "In a ymax-planner test spin up the chain and verify it works"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12116",
+    "quote": "OR as part of `z:acceptance` spin up ymax-planner and test it"
+  }
+]

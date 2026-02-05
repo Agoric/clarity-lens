@@ -1,0 +1,13 @@
+Issue: typedoc missing package exports
+Link: https://github.com/Agoric/agoric-sdk/issues/11762
+
+Issue body:
+## Describe the bug
+Somewhere along the way https://agoric-sdk.pages.dev/ lost most package exports. I think the default strategy of some version of Typedoc was to use the `main` export of the package. Those packages only show their README contents now. Packages with an explicit `typedoc.json` and `entryPoints` property are showing correctly. (E.g. notifer)
+
+## Proposed solution
+
+- Bump Typedoc to latest
+- Opt into a strategy that finds package exports (so we don't have to make a typedoc.json for every package, something that can be forgotten)
+
+Comments:

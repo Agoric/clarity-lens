@@ -1,0 +1,22 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+    "quote": "Move away from `better-sqlite3` and towards the experimental `node:sqlite` API."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+    "quote": "Ultimately remove a 3rd party dependency that requires a native toolchain"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+    "quote": "Update swing-store and related tools."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+    "quote": "Leverage https://github.com/photostructure/node-sqlite to avoid the experimental flag requirement."
+  }
+]

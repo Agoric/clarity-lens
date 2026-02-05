@@ -1,0 +1,47 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+    "quote": "GMP should be its own abstraction layer that exposes a GMP-style call which resolves only when the end-to-end operation is acknowledged, not merely when the IBC packet is relayed."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+    "quote": "Implement a GMP invocation that: Sends the message over the current transport (Axelar today; Hyperlane or others in future). Holds a promise that resolves only on ack delivered by a resolver service."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+    "quote": "Maintain a pending-vows table keyed by message/trace ID."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+    "quote": "On ack from the resolver, resolve the corresponding vow."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+    "quote": "Callers use the GMP API; they do not call lca.transfer() directly for multi-step flows."
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+    "quote": "Instead of creating a listener per pending transaction/account, we can run a single subscription to AxelarGateway events and match by messageId:"
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+    "quote": "Subscribe once to AxelarGateway execution events."
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+    "quote": "For each event, extract messageId and outcome (success/failure)."
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+    "quote": "If messageId \u2208 our pending set, resolve/reject the corresponding vow and remove it from the table."
+  }
+]

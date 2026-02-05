@@ -1,0 +1,45 @@
+Issue: Multichain `test:staking` bundle is too large to upload
+Link: https://github.com/Agoric/agoric-sdk/issues/11981
+
+Issue body:
+## Describe the bug
+The auto-
+
+## To Reproduce
+Steps to reproduce the behavior:
+Check out code based on #11980.
+
+1. Run CI on the code
+2. Click on 'Multichain-e2e (yarn test:staking)
+3. Scroll down to `Run @agoric/multichain-testing E2E tests`
+
+OR
+
+1. Go to agoric-sdk/multichain-testing
+2. Run `make stop start`
+3. Run `yarn test:staking`
+
+4. See error: `Error: error in json rpc client, with http response metadata: (Status: 400 Bad Request, Protocol HTTP/1.1). RPC error -32600 - Invalid Request: error reading request body: http: request body too large`
+
+##  Expected behavior
+No error.
+
+## Platform Environment
+ - Github Actions CI and macOS, Node.js version 22.
+ - is there anything special/unusual about your platform? nothing really
+ - what version of the Agoric-SDK are you using? (run `git describe --tags --always`)
+
+## Additional context
+The bundle causing this problem is over 2MB in size:
+
+```
+$ ls -l ~/.agoric/cache/b1-4fe11e143f9952b29f4f0c112e4ea599fdc79ef56e7d3ba3852f5a97203f26c026a12fa7f223528220fd13ff9c59927843ac0a293b24a55645b3c3a35499223b.json
+-rw-r--r--  1 michael  staff  2399049 Sep 24 11:23 /Users/michael/.agoric/cache/b1-4fe11e143f9952b29f4f0c112e4ea599fdc79ef56e7d3ba3852f5a97203f26c026a12fa7f223528220fd13ff9c59927843ac0a293b24a55645b3c3a35499223b.json
+$
+```
+
+## Screenshots
+
+<img width="1505" height="845" alt="Image" src="https://github.com/user-attachments/assets/bc8dc774-f746-41a5-a3ea-eb9224575d39" />
+
+Comments:

@@ -1,0 +1,12 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11484",
+    "quote": "the CONFIG_FILE variable is now set via custom environment variables in the config file."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11484",
+    "quote": "the CONFIG_FILE variable should be set for the `init-config` process, which is where update-config.sh runs."
+  }
+]

@@ -1,0 +1,27 @@
+Issue: Disable multichain-testing `yarn test:staking` temporarily
+Link: https://github.com/Agoric/agoric-sdk/issues/11982
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+Disable multichain-test `yarn test:staking` in CI until the parent issue (#11981) is fixed.
+
+## Why
+
+This code isn't yet used in production, and won't be a quick fix.
+
+## How
+
+In `agoric-sdk/.github/workflows/multichain-e2e.yml` disable the condition by adding `false &&` as well as a comment about when to reenable:
+
+```yaml
+  orchestration-staking-hermes:
+    name: Orchestration Staking - Hermes
+    # TODO: Reenable when #11981 is fixed.
+    if: |
+      false && (
+```
+
+Comments:

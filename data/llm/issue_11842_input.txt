@@ -1,0 +1,7 @@
+Issue: ymax-planner should avoid conflicting plans when a new deposit comes in before transfer of old deposits
+Link: https://github.com/Agoric/agoric-sdk/issues/11842
+
+Issue body:
+https://github.com/Agoric/agoric-sdk/pull/11806#discussion_r2298881969
+
+Comments:

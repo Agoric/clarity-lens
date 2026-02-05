@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+    "quote": "The subscription handling code uses a procedural switch statement pattern that should be refactored to use proper object-oriented design."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+    "quote": "CCTPMonitor - handles CCTP subscriptions and ERC-20 transfer watching"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+    "quote": "GMPMonitor - handles GMP subscriptions and Axelar status polling"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+    "quote": "Common SubscriptionMonitor interface with watch() method"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+    "quote": "Registry pattern to map subscription types to monitor instances"
+  }
+]

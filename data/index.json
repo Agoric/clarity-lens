@@ -1,0 +1,1408 @@
+{
+  "generated_at": "2026-02-05T16:36:43.113111+00:00",
+  "issues": [
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12391",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12391/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12391",
+      "number": 12391,
+      "title": "ymax-planner initial vstorage scans are probably not pagination-compatible"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12381",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12381/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12381",
+      "number": 12381,
+      "title": "Make the repo agent friendly"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12358",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12358/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12358",
+      "number": 12358,
+      "title": "Address unresolved comments on #12330"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12346",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12346/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12346",
+      "number": 12346,
+      "title": "adopt monorepo conditions=typescript pattern"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12325",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12325/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12325",
+      "number": 12325,
+      "title": "ymax-planner testing should not use a real clock"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12322",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12322/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12322",
+      "number": 12322,
+      "title": "ymax-tool must be able to send an invitation for the EVM wallet handler"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12320",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12320/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12320",
+      "number": 12320,
+      "title": "YC Side of EVM Handler"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12315",
+      "number": 12315,
+      "title": "Async-flow option to fail upgrade if replay panic"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12309",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12309/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12309",
+      "number": 12309,
+      "title": "ymax contract should accept +agoric/-agoric in place of <Deposit>/<Cash>"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12303",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12303/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12303",
+      "number": 12303,
+      "title": "flaky jobs slack notification: Include associated PR link in Slack notification"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12292",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12292/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12292",
+      "number": 12292,
+      "title": "Expose `bankKeeper.SetDenomMetaData` to on-chain governance"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12256",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12256/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12256",
+      "number": 12256,
+      "title": "Intermittent Axelar GMP failure"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12243",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12243/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12243",
+      "number": 12243,
+      "title": "Fix broken test golang/cosmos/x/swingset/keeper/msg_server_test.go TestCoreEval"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12226",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12226/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12226",
+      "number": 12226,
+      "title": "Date.now() Error in Zoe Invitation Creation"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12215",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12215/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12215",
+      "number": 12215,
+      "title": "Add CI check for headroom on ymax bundles"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12205",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12205/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12205",
+      "number": 12205,
+      "title": "Support invoke mechanism in existing smart wallets"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12203",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12203/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12203",
+      "number": 12203,
+      "title": "avoid duplicate `@import` JSDoc for same specifier"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12196",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12196/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12196",
+      "number": 12196,
+      "title": "Embrace relative imports of `.ts`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12194",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12194/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12194",
+      "number": 12194,
+      "title": "Switch to `node:sqlite` instead of `better-sqlite3`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12193",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12193/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12193",
+      "number": 12193,
+      "title": "Prevent `install-bundle` from failing the RPC size limit"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12187",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12187/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12187",
+      "number": 12187,
+      "title": "graphql-codegen patches should eventually be removed"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12186",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12186/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12186",
+      "number": 12186,
+      "title": "package \"orchestration\" src/utils/address.js should fully conform with CAIP-10"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12163",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12163/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12163",
+      "number": 12163,
+      "title": "replace types-index.d.ts with conditional exports"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12161",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12161/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12161",
+      "number": 12161,
+      "title": "SwingSet demo does not run"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12160",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12160/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12160",
+      "number": 12160,
+      "title": "Investigate severed capabilities in wallet updates when using continuing invitations"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12159",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12159/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12159",
+      "number": 12159,
+      "title": "attempt to calculate how much to withdraw from beefy on chain"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12148",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12148/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12148",
+      "number": 12148,
+      "title": "A failure to make one of a set of EVM accounts wedges"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12142",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12142/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12142",
+      "number": 12142,
+      "title": "Build YMax bundle in CI"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12141",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12141/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12141",
+      "number": 12141,
+      "title": "update portfolio-contract offers to return/publish reserved keys immediately"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12140",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12140/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12140",
+      "number": 12140,
+      "title": "Concurrent Steps within a Flow to Maximize Speed of User Experience"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12138",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12138/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12138",
+      "number": 12138,
+      "title": "Chain halt: `defineDurableKind` not called for tags [asyncFlow]"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12136",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12136/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12136",
+      "number": 12136,
+      "title": "Github workflow to create an Endo bundle for publishing to the chain"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12134",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12134/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12134",
+      "number": 12134,
+      "title": "Change Logic on When UI Displays Success Screen After User Submits Transaction"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12131",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12131/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12131",
+      "number": 12131,
+      "title": "respond to errors in ymax flows"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12126",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12126/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12126",
+      "number": 12126,
+      "title": "Planner hangs after network disconnect"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12116",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12116/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12116",
+      "number": 12116,
+      "title": "test ymax-planner against the HEAD of A3p"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12114",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12114/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12114",
+      "number": 12114,
+      "title": "create+deposit user flow regressed due to single-flow"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12111",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12111/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12111",
+      "number": 12111,
+      "title": "perf test wrapped marshaller"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12109",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12109/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12109",
+      "number": 12109,
+      "title": "withOrchestration should provide wrapped marshaller to contract"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12108",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12108/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12108",
+      "number": 12108,
+      "title": "Upgrade smart-wallet to pick up board optimization"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12090",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12090/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12090",
+      "number": 12090,
+      "title": "Make the Resolver settle `portfolio-contract` `TxType.IBC_FROM_REMOTE` transactions"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12079",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12079/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12079",
+      "number": 12079,
+      "title": "make LegibleCapData available outside the SDK"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12077",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12077/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12077",
+      "number": 12077,
+      "title": "CCTP live watcher failed intermittently while lookback succeeded"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12068",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12068/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12068",
+      "number": 12068,
+      "title": "`endo-branch` no longer works"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12053",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12053/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12053",
+      "number": 12053,
+      "title": "Ymax Create Portfolio UI - Fixes Needed"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12048",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12048/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12048",
+      "number": 12048,
+      "title": "deployed EVM contracts hard to debug: not verified"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12046",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12046/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12046",
+      "number": 12046,
+      "title": "Zoe leaves zygote vat running when contract start fails"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12043",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12043/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12043",
+      "number": 12043,
+      "title": "Support for `Base` and `Optimism` Missing from ymax Graph"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12032",
+      "number": 12032,
+      "title": "UI compat with u22 (cosmos 0.50)"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12021",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12021/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12021",
+      "number": 12021,
+      "title": "Use different gas limits for different operations"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12020",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12020/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12020",
+      "number": 12020,
+      "title": "Use gas estimation API instead of hardcoded gas"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12018",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12018/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12018",
+      "number": 12018,
+      "title": "Factory contract failures take too long to detect"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12011",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12011/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12011",
+      "number": 12011,
+      "title": "move external API of portfolio-contract into portfolio-api"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12002",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12002/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12002",
+      "number": 12002,
+      "title": "resolver fails to resolve pending transaction if it completes after planner startup"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11994",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11994/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11994",
+      "number": 11994,
+      "title": "Implement and plumb IcaAccount['executeEncodedTxWithMeta']"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11993",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11993/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11993",
+      "number": 11993,
+      "title": "Consider eliding comments by default from bundles"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11987",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11987/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11987",
+      "number": 11987,
+      "title": "ymax contract coordinates withdraws between UI and planner"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11983",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11983/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11983",
+      "number": 11983,
+      "title": "Reenable multichain-testing `yarn test:staking`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11982",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11982/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11982",
+      "number": 11982,
+      "title": "Disable multichain-testing `yarn test:staking` temporarily"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11981",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11981/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11981",
+      "number": 11981,
+      "title": "Multichain `test:staking` bundle is too large to upload"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11979",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11979/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11979",
+      "number": 11979,
+      "title": "ymax-planner should differentiate planner and resolver logs"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11976",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11976/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11976",
+      "number": 11976,
+      "title": "ymax-planner should have some indication of what version of code it's running in the logs"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11966",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11966/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11966",
+      "number": 11966,
+      "title": "optimize ymax resolver submissions using invokeEntry rather than zoe offers"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11960",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11960/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11960",
+      "number": 11960,
+      "title": "Double check the denom for Aave"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11958",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11958/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11958",
+      "number": 11958,
+      "title": "ymax-planner: resolver shows `account sequence mismatch` error when resolving multiple transactions at once"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11957",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11957/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11957",
+      "number": 11957,
+      "title": "Connect Wallet"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11954",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11954/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11954",
+      "number": 11954,
+      "title": "Changes to package \"client-utils\" are not visible without compilation"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11948",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11948/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11948",
+      "number": 11948,
+      "title": "Make immutable install the default"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11945",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11945/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11945",
+      "number": 11945,
+      "title": "ymax-planner: optimize blockchain scanning by sharing state across transactions"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11933",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11933/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11933",
+      "number": 11933,
+      "title": "Deploy Ymax Factory Contracts on Supported EVM Chains"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11924",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11924/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11924",
+      "number": 11924,
+      "title": "Track network traffic in portfolio-contract vstorage"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11923",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11923/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11923",
+      "number": 11923,
+      "title": "expose IBC sequence from OrchAccount.transfer() result"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11911",
+      "number": 11911,
+      "title": "Restore docker image didn't change check"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11908",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11908/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11908",
+      "number": 11908,
+      "title": "incorporate figma design"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11905",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11905/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11905",
+      "number": 11905,
+      "title": "Resolver won't Resolve Tx from the Past"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11901",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11901/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11901",
+      "number": 11901,
+      "title": "Implement UI differences from figma"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11900",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11900/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11900",
+      "number": 11900,
+      "title": "Posthog Feedback Tool"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11899",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11899/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11899",
+      "number": 11899,
+      "title": "Add Posthog Feature Flag to Hide Optimizations from Dashboard"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11898",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11898/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11898",
+      "number": 11898,
+      "title": "spike: posthog events"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11896",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11896/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11896",
+      "number": 11896,
+      "title": "`pack and install xsnap` test fails on version bumps"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11891",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11891/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11891",
+      "number": 11891,
+      "title": "Missing GMP Sender Address Verification Allows Transaction Spoofing"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11886",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11886/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11886",
+      "number": 11886,
+      "title": "local-chain-account: `parseInboundTransferWatcher` fails even when no error"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11880",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11880/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11880",
+      "number": 11880,
+      "title": "support CCTP transactions in RunUtils tests"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11878",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11878/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11878",
+      "number": 11878,
+      "title": "ymax-planner: optimize noble-watcher to use block-based watching instead of polling"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11874",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11874/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11874",
+      "number": 11874,
+      "title": "ymax-planner needs testing against mocked external services"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11862",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11862/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11862",
+      "number": 11862,
+      "title": "ymax-planner should provide withdraw step from Eth -> Agoric (using NFA)"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11861",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11861/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11861",
+      "number": 11861,
+      "title": "ymax:  capture additional tx metadata during resolution"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11860",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11860/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11860",
+      "number": 11860,
+      "title": "ymax-planner: optimize transaction watcher for high-volume scenarios"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11853",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11853/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11853",
+      "number": 11853,
+      "title": "ymax: GMP transaction resolution tracking via Axelar logs and Agoric txId linkage"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11851",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11851/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11851",
+      "number": 11851,
+      "title": "Security Hazard (not vulnerability): `makeTracer` returns unfrozen tracers."
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11850",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11850/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11850",
+      "number": 11850,
+      "title": "Is `makeTracer`'s `'verbose'` option based on an obsolete ava assumption?"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11849",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11849/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11849",
+      "number": 11849,
+      "title": "Add a `trace.sub(prefixStep, subEnable = enable)` method for logging prefix paths."
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11848",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11848/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11848",
+      "number": 11848,
+      "title": "The `debugCount` from `makeTracer` is visual noise that should be removed."
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11847",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11847/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11847",
+      "number": 11847,
+      "title": "`makeTracer`'s `optLog` recognition breaks on `undefined` or `null`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11846",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11846/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11846",
+      "number": 11846,
+      "title": "`makeTracer` starts both counters at `2`, likely accidentally."
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11845",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11845/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11845",
+      "number": 11845,
+      "title": "Security Hazard (not vulnerability): `makeTracer` breaches isolation"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11844",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11844/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11844",
+      "number": 11844,
+      "title": "Security Hazard (not vulnerability): `@jessie-check` does not yet flag even trivial static mutable state."
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11842",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11842/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11842",
+      "number": 11842,
+      "title": "ymax-planner should avoid conflicting plans when a new deposit comes in before transfer of old deposits"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11840",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11840/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11840",
+      "number": 11840,
+      "title": "ymax-planner should log errors rather than crashing"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11837",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11837/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11837",
+      "number": 11837,
+      "title": "ymax: handle timeout case in resolver"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11834",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11834/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11834",
+      "number": 11834,
+      "title": "Could we use `defineCausalConsoleFromLogger` instead to build an XS causal console?"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11831",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11831/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11831",
+      "number": 11831,
+      "title": "ymax-planner: cleanup & refactor from PR #11752 (naming, axelar types, cctp config)"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11828",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11828/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11828",
+      "number": 11828,
+      "title": "Add GMP abstraction layer over transfer with end-to-end ack semantics"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11824",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11824/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11824",
+      "number": 11824,
+      "title": "Revert `agoric publish` CLI to shell out to `agd` for keychain management"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11823",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11823/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11823",
+      "number": 11823,
+      "title": "Command line support for publishing large bundles in chunks"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11822",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11822/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11822",
+      "number": 11822,
+      "title": "Cosgov support for sending chunked bundles and signing multiple transactions"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11821",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11821/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11821",
+      "number": 11821,
+      "title": "Chain support for receiving chunked bundles"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11817",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11817/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11817",
+      "number": 11817,
+      "title": "ymax-planner: ensure resolver correctly derives previousOfferId from invitationMakers"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11813",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11813/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11813",
+      "number": 11813,
+      "title": "CI should catch outdated codegen code"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11805",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11805/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11805",
+      "number": 11805,
+      "title": "portfolio shape change needed by engine - policyVersion"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11804",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11804/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11804",
+      "number": 11804,
+      "title": "Ymax CCTP tx Settlement can't Register Mutliple tx with same ID"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11803",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11803/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11803",
+      "number": 11803,
+      "title": "ymax-planner: Factory contract should emit subscriptionId"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11802",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11802/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11802",
+      "number": 11802,
+      "title": "ymax-planner: race conditions in subscription tracking"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11801",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11801/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11801",
+      "number": 11801,
+      "title": "ymax-planner:  refactor subscription handling from procedural switch to object-oriented design"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11800",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11800/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11800",
+      "number": 11800,
+      "title": "ymax-planner: add timeout and retry handling for pending transactions"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11792",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11792/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11792",
+      "number": 11792,
+      "title": "replace Buffer with Uint8Array"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11791",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11791/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11791",
+      "number": 11791,
+      "title": "Prune published cctp transactions node once they are successful"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11789",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11789/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11789",
+      "number": 11789,
+      "title": "yarn run flake node_modules state file in test-all-packages"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11788",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11788/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11788",
+      "number": 11788,
+      "title": "flake test-multichain-e2e / Orchestration Queries - Hermes / Multichain E2E (yarn test:queries)"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11787",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11787/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11787",
+      "number": 11787,
+      "title": "Devnet Deployment for ETH L1 support"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11786",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11786/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11786",
+      "number": 11786,
+      "title": "ymax resolver loses state across incarnations"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11782",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11782/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11782",
+      "number": 11782,
+      "title": "ensure planner steps are consistent with policy"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11781",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11781/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11781",
+      "number": 11781,
+      "title": "ymax contract pays for BLD gas/postage"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11780",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11780/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11780",
+      "number": 11780,
+      "title": "adopt Hyperweb packages"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11779",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11779/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11779",
+      "number": 11779,
+      "title": "CCTP transfer does not work. noble -> Avalanache Fuji"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11776",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11776/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11776",
+      "number": 11776,
+      "title": "Old scaledPriceAuthority vats must be terminated"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11775",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11775/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11775",
+      "number": 11775,
+      "title": "Remaining old price_feed vats must be terminated"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11774",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11774/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11774",
+      "number": 11774,
+      "title": "CI workflow \"test-docker-build\" should export a swing-store artifact"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11769",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11769/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11769",
+      "number": 11769,
+      "title": "deploy 2 yMax Planners in production"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11763",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11763/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11763",
+      "number": 11763,
+      "title": "DRY client-utils with cosmic-proto"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11762",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11762/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11762",
+      "number": 11762,
+      "title": "typedoc missing package exports"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11761",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11761/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11761",
+      "number": 11761,
+      "title": "Issue a cosmos event any time we queue an action for swingset"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11758",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11758/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11758",
+      "number": 11758,
+      "title": "ymax-planner cleanup notes"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11727",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11727/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11727",
+      "number": 11727,
+      "title": "remove unnecessary packages"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11717",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11717/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11717",
+      "number": 11717,
+      "title": "\u2728Set up Copilot instructions"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11715",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11715/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11715",
+      "number": 11715,
+      "title": "convert ESLint configs to flat"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11711",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11711/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11711",
+      "number": 11711,
+      "title": "[ymax]: Execution Engine and Resolver Implementation"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11710",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11710/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11710",
+      "number": 11710,
+      "title": "[ymax]: publish pending CCTP transfers data to vstorage"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11709",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11709/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11709",
+      "number": 11709,
+      "title": "[ymax]: OfferHandler to resolve CCTP"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11702",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11702/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11702",
+      "number": 11702,
+      "title": "adopt Node 24 and drop Node 20"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11693",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11693/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11693",
+      "number": 11693,
+      "title": "Add Testnet Gas Receiver Address for Axelar Integration"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11692",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11692/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11692",
+      "number": 11692,
+      "title": "ymax makes a round trip to board for each vstorage update"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11664",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11664/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11664",
+      "number": 11664,
+      "title": "`lerna-8` hangs forever on macOS"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11663",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11663/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11663",
+      "number": 11663,
+      "title": "Asset Transfer before ICA Creation"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11661",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11661/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11661",
+      "number": 11661,
+      "title": "[ymax]: Factory contract should handle nonce"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11651",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11651/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11651",
+      "number": 11651,
+      "title": "[ymax] add contract addresses for ethereum contracts"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11647",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11647/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11647",
+      "number": 11647,
+      "title": "[ymax] use events + offchain rather than txs to get info from EVM back to Agoric"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11646",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11646/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11646",
+      "number": 11646,
+      "title": "[ymax]: Axelar GMP: Transactions show success on Axelarscan but contract calls not executed"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11643",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11643/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11643",
+      "number": 11643,
+      "title": "[ymax] claim rewards on Aave and Compound"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11642",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11642/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11642",
+      "number": 11642,
+      "title": "kernel panic with transcript archive and vat termination"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11641",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11641/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11641",
+      "number": 11641,
+      "title": "[ymax] support for beefy"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11639",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11639/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11639",
+      "number": 11639,
+      "title": "Allow arbitrary EVM contract calls via offerArgs"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11638",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11638/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11638",
+      "number": 11638,
+      "title": "remove the need to patch node-fetch"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11636",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11636/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11636",
+      "number": 11636,
+      "title": "move fast-usdc-deploy package test into its own job"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11634",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11634/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11634",
+      "number": 11634,
+      "title": "Mitigate RPC size limit for publishing bundles"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11614",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11614/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11614",
+      "number": 11614,
+      "title": "Vstorage client utility misreports values in non-chronological order"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11613",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11613/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11613",
+      "number": 11613,
+      "title": "getting depositFacet in advance of provisioning requires excess authority"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11605",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11605/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11605",
+      "number": 11605,
+      "title": "Once 7/15 sync is done, fix golden error tests broken by `qp`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11601",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11601/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11601",
+      "number": 11601,
+      "title": "Proposed next generation vstorage client utils"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11600",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11600/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11600",
+      "number": 11600,
+      "title": "Running a chain node requires undocumented `corepack enable`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11598",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11598/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11598",
+      "number": 11598,
+      "title": "NPM packages broken since adopting workspace protocol"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11592",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11592/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11592",
+      "number": 11592,
+      "title": "Eventually replace agoric-sdk's hex.js with the one in endo #2871"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11589",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11589/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11589",
+      "number": 11589,
+      "title": "Improve Remote EVM Setup: Gas Funding and Management"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11587",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11587/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11587",
+      "number": 11587,
+      "title": "`ymax` Deployment Error: Unknown environment"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11585",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11585/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11585",
+      "number": 11585,
+      "title": "Add integration tests for `portfolio-contract` in CI workflows"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11570",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11570/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11570",
+      "number": 11570,
+      "title": "prune obsolete `rebalanceFromTransfer` flow"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11557",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11557/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11557",
+      "number": 11557,
+      "title": "Validate first \u201clatest\u201d xsnap binary with mainnet replay"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11556",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11556/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11556",
+      "number": 11556,
+      "title": "Add binary/executable version multiplexing to @agoric/xsnap"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11555",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11555/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11555",
+      "number": 11555,
+      "title": "Support vat suspension for failed upgrades"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11554",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11554/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11554",
+      "number": 11554,
+      "title": "Classify extant vats as legacy vs latest (whether they can upgrade)"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11550",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11550/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11550",
+      "number": 11550,
+      "title": "ymax: multichian-test is failing."
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11546",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11546/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11546",
+      "number": 11546,
+      "title": "failure to provide account corrupts portfolio exo state"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11536",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11536/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11536",
+      "number": 11536,
+      "title": "error in swap / lock for USDN with ICA: ABCI code: 2: error handling packet"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11530",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11530/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11530",
+      "number": 11530,
+      "title": "ymax: setup axelar-local-dev to work with portfolio contract"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11529",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11529/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11529",
+      "number": 11529,
+      "title": "ymax: update portfolio-contract to use contract calls with tokens"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11513",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11513/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11513",
+      "number": 11513,
+      "title": "create working noble pool in multichain-testing"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11501",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11501/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11501",
+      "number": 11501,
+      "title": "ymax: which token to use for Axelar Gas"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11496",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11496/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11496",
+      "number": 11496,
+      "title": "Utility Refactoring of ibc-transfers.ts multichain-e2e test"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11492",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11492/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11492",
+      "number": 11492,
+      "title": "Should Refactor Overlap b/w `init-chain-info.js` & `chain-info.core.js`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11485",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11485/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11485",
+      "number": 11485,
+      "title": "Flake Detection and Reporting"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11484",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11484/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11484",
+      "number": 11484,
+      "title": "log_level not set to debug in multichain-testing with config.xcs-swap-anything.yaml"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11483",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11483/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11483",
+      "number": 11483,
+      "title": "Optionally don't reject if the `vtransferBridgeManager` is called with an unregistered `obj.target`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11482",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11482/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11482",
+      "number": 11482,
+      "title": "Integrate `localchain.js` with `vtransferBridgeManager`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11481",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11481/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11481",
+      "number": 11481,
+      "title": "Support Address Hooks in `LocalChainAccount` execution of `MsgSend`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11479",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11479/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11479",
+      "number": 11479,
+      "title": "Enable `vat-transfer.js` to inject synthetic transfer packets"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11478",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11478/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11478",
+      "number": 11478,
+      "title": "ymax: FastUSDC must support advancing funds to Address Hooks"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11471",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11471/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11471",
+      "number": 11471,
+      "title": "ymax: integrate axelar gmp implementation with portfolio contract"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11468",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11468/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11468",
+      "number": 11468,
+      "title": "ymax: gas estimation for cctp + axelar"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11467",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11467/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11467",
+      "number": 11467,
+      "title": "ymax: perform USDN -> USDC conversion"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11466",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11466/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11466",
+      "number": 11466,
+      "title": "ymax: testcases for vstorage snapshots"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11465",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11465/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11465",
+      "number": 11465,
+      "title": "ymax: testcases for contract upgradability"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11464",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11464/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11464",
+      "number": 11464,
+      "title": "ymax: research compound for eth"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11463",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11463/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11463",
+      "number": 11463,
+      "title": "ymax: setup local testing environment for cctp + axelar"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11462",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11462/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11462",
+      "number": 11462,
+      "title": "ymax: send messages using axelar"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11461",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11461/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11461",
+      "number": 11461,
+      "title": "ymax: transfer tokens using CCTP"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11456",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11456/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11456",
+      "number": 11456,
+      "title": "ymax portfolio deployment, integration testing (USDN)"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11455",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11455/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11455",
+      "number": 11455,
+      "title": "ymax: Pools SHOULD include Aave, Compound"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11453",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11453/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11453",
+      "number": 11453,
+      "title": "Design smart wallet call pipe mechanism without continuing invitation"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11450",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11450/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11450",
+      "number": 11450,
+      "title": "Multichain `swap-on-osmosis` fails to configure contracts on newer `osmod`"
+    },
+    {
+      "api_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11441",
+      "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11441/comments",
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11441",
+      "number": 11441,
+      "title": "IBC transfer ack Incorrectly treated Unsuccessful Orch Examples"
+    }
+  ],
+  "max_issues": 200,
+  "repo": "agoric/agoric-sdk",
+  "state": "all"
+}

@@ -1,0 +1,32 @@
+Issue: adopt monorepo conditions=typescript pattern
+Link: https://github.com/Agoric/agoric-sdk/issues/12346
+
+Issue body:
+# What
+
+Use Node import `conditions` to pick .ts sources instead of .js build output
+
+(Similar: https://github.com/Agoric/agoric-sdk/pull/12164)
+
+## Why
+
+This repo has .ts files that need to be built to .js for publishing but we don't want to require that build step just for importing into other packages locally.
+
+We jump through some hoops right now,
+- https://github.com/Agoric/agoric-sdk/pull/12345
+
+
+## How
+
+https://github.com/nodejs/amaro?tab=readme-ov-file#monorepo-usage
+
+Once we have `conditions` support in Endo, we can use them for non-build imports,
+- https://github.com/endojs/endo/issues/2897
+
+We might be on Node 24 by then, in which case we can use Node's native stripping. If not, https://github.com/nodejs/amaro
+
+Comments:
+- @ mhofman | 2026-01-23T18:18:42Z | https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390
+As I mentioned, I am not a fan of needing any environment configuration. Any solution should work with a clean install of Node.js / corepack enable. If we can maintain this I'm ok with conditions but I fail to see how that would work right now. I also believe that this is not needed as Node strip types will happily import `.ts` files in the same workspace (not under `node_modules`)
+
+The only hoop is that we should disallow cross package (non relative) runtime `.ts` imports (`import type` are acceptable) to satisfy publishing requirements. That means that the entrypoints (declared in `exports` or not), should be `.js`, which can themselves be importing from relative `.ts` files.

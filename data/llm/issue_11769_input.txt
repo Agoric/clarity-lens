@@ -1,0 +1,26 @@
+Issue: deploy 2 yMax Planners in production
+Link: https://github.com/Agoric/agoric-sdk/issues/11769
+
+Issue body:
+# What
+
+Set up a production deployment of ymax-planner
+
+## Why
+
+Of course it needs a production deployment. Let's figure it out well enough ahead of time to have CI align with it.
+
+## How
+
+Testing instance looks at `ymax0` and the ymaxControl contract
+Release instance will look at `ymax` paths and the staker governed instance
+
+more details in run book
+
+Comments:
+- @ dckc | 2025-10-08T15:51:31Z | https://github.com/Agoric/agoric-sdk/issues/11769#issuecomment-3382209595
+ymax1 planner is deployed. It submitted plans such as
+
+ - [published.ymax1.portfolios.portfolio1.flows.flow2.steps](https://vstorage.agoric.net/?path=published.ymax1.portfolios.portfolio1.flows.flow2.steps&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined)
+
+Block: [21946530](https://followmain.explorer.agoric.net/agoric/block/21946530)

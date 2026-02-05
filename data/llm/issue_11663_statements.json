@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11663",
+    "quote": "The intended operational sequence should be: (1) ICA Account Creation via Axelar \u2192 (2) Asset Transfer to Noble"
+  }
+]

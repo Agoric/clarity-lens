@@ -1,0 +1,7 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11761",
+    "quote": "Emit a cosmos event with the action context (blockHeight, txHash, msgIdx) that can be used to query swingset logs when doing a `PushAction`"
+  }
+]

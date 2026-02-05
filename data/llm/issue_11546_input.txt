@@ -1,0 +1,63 @@
+Issue: failure to provide account corrupts portfolio exo state
+Link: https://github.com/Agoric/agoric-sdk/issues/11546
+
+Issue body:
+## What is the Problem Being Solved?
+
+The `manager facet` of `PortfolioKit` has `reserveAccount` and `resolveAccount` and maintains mapstores of `accounts` and `pendingAccounts`. When a caller calls `reserveAccount(chain)`, there are several cases:
+
+ 1. First occurrence for this chain: return `undefined` after `pendingAccounts.init(chain, newVowKit)`.
+     - the caller is responsible to make account info and call `resolveAccount(...)`
+ 2. Account creation is in progress: return `pendingAccounts.get(chain).vow`
+ 3. Account created: return a vow for the account info; i.e. `asVow(async () => accounts.get(chain))`
+ and gets a vow resolver that they must pass to `resolveAccount`.
+
+In the first case, if the caller fails to call `resolveAccount(...)`, things get stuck in "account creation in progress" mode.
+
+_unfinished work from #11545_
+
+## Steps to Reproduce
+
+1. deploy contract without adding BLD to the contractAccount / funding acount
+2. trader opens a portfolio with targetAllocation all in Aave on some EVM chain
+3. trader makes a deposit (i.e. start a deposit-triggered distribution)
+4. planner submits steps which fail to make an EVM account due to insufficient funds
+5. trader tries another deposit
+6. planner submits steps that hang without even attempting to make an EVM account
+
+## Description of the Design
+
+Add a `manager.releaseAccount(chain, reason)` method that does `accountsPending.delete(chain)` and `publishStatus()`. Each `reserveAccount(c)` caller should treat the continuation as a critical section: use `try { ...make info... ; resolveAccount(info) } catch (reason) { releaseAccount(chain, reason) }`.
+
+## Testing considerations
+
+ - [ ] exo test: unit tests for `releaseAccount(...)`
+ - [ ] flow tests
+   - [ ] EVM account: simulate the steps to reproduce by adding a failure mode to `send` in the account mock.
+   - [ ] Cosmos ICA: add a failure mode to `makeAccount` in the chain mock.
+ - [ ] contract test: find orchestration tests for `orchAccount.send()` failure and use that mechanism to simulate (**stretch goal**)
+
+Comments:
+- @ dckc | 2025-06-30T13:17:44Z | https://github.com/Agoric/agoric-sdk/issues/11546#issuecomment-3019124024
+@michaelfig notes...
+
+> we could return Promise<X | undefined> as well as the catch to signal the next in line to try again.
+
+- @ dckc | 2025-09-17T15:23:55Z | https://github.com/Agoric/agoric-sdk/issues/11546#issuecomment-3303519008
+## Bug surfaced in testing
+
+Due to an earlier error during creation of an account on **Arbitrum**...
+
+```
+2025-09-12T04:41:37.385Z SwingSet: ls: v282: RemoteError(error:liveSlots:v136#70020)#2: spendable balance  is smaller than 15000000ubld: insufficient funds
+```
+
+... [flow7 of portfolio0](https://vstorage.agoric.net/?path=published.ymax0.portfolios.portfolio0.flows.flow7&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined) ran aground at...
+
+```
+2025-09-17T04:02:01.174Z SwingSet: vat: v282: ----- PortExo,12  accountsPending.has Arbitrum
+```
+
+Block: [21599675](https://followmain.explorer.agoric.net/agoric/block/21599675) is where **flow7** was last updated in vstorage.
+
+It has [tx/CEEA07...](https://followmain.explorer.agoric.net/agoric/tx/CEEA07EB01FFAFA80CC81F970BAEB7C022931FF200CB9F3354E2058ED0A1231D)

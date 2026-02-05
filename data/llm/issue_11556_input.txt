@@ -1,0 +1,9 @@
+Issue: Add binary/executable version multiplexing to @agoric/xsnap
+Link: https://github.com/Agoric/agoric-sdk/issues/11556
+
+Issue body:
+Background: The next (latest) version of xsnap may not be able to adopt snapshots from the current (legacy) version of xsnap based on Moddable 3.9.2, and we do not expect it to. But, not all extant vats can be restarted or upgraded from durable storage. So, we will need xsnap to support two binary versions. The legacy train will maintain continuity of snapshot compatibility should we ever need to upgrade the xsnap worker binary. The latest train will not be obligated to maintain continuity of snapshot compatibility, and will require all vats using it to either restart from durable state or be suspended. #10905 
+
+To that end, we will create a new category of SwingSet worker based on a version of xsnap that gives the holder a choice of whether to use the legacy or latest version. Xsnap will retain binaries for both generated from separate submodules.
+
+Comments:

@@ -1,0 +1,16 @@
+Issue: Prune published cctp transactions node once they are successful
+Link: https://github.com/Agoric/agoric-sdk/issues/11791
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+Every time a new tx is published to `agoricNames.ymax0.pendingTxs` in #11714, it stays there even after the tx is successful. What we want to do is instead prune this node from `agoricNames.ymax0.pendingTxs`
+
+## Why
+Minimize use of chain storage
+
+## How
+https://github.com/Agoric/agoric-sdk/blob/a07a77db1c4ace5757a48eb358ba32573316cc14/packages/portfolio-deploy/src/vstorage-prune.core.js#L48
+
+Comments:

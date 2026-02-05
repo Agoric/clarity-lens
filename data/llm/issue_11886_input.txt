@@ -1,0 +1,28 @@
+Issue: local-chain-account: `parseInboundTransferWatcher` fails even when no error
+Link: https://github.com/Agoric/agoric-sdk/issues/11886
+
+Issue body:
+## Describe the bug
+Our team observed  even on `parseInboundTransfer` input that has a successful denom traces.
+
+## To Reproduce
+Steps to reproduce the behavior:
+1. Invoke `localchain.parseInboundTransfer(packet)` for a transfer packet inbound from a remote chain.
+2. See an error log like `v298: Error#30: IBC denom trace query failed: `
+3. Note that the log has no error message following the `query failed:` portion.
+
+## Expected behavior
+If there is no error message, the input should be treated as successful.
+
+## Platform Environment
+ - what OS are you using? macOS, what version of Node.js? 22.x
+ - is there anything special/unusual about your platform? not really
+ - what version of the Agoric-SDK are you using? (run `git describe --tags --always`) ymax-v0.1.4-alpha-115-gdd6603b038
+
+## Additional context
+Looks like the error message is actually either `undefined` or `''`.
+
+## Screenshots
+n/a
+
+Comments:

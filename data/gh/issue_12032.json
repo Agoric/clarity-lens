@@ -1,0 +1,120 @@
+{
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "MEMBER",
+  "body": "## Describe the bug\n\nAfter submitting a tx through a UI (cosgov, ymax, etc), the UI sometimes show a toast error \n> Invalid string. Length must be a multiple of 4\n\n## To Reproduce\nSubmit tx on any network running u22, with a UI like cosgov\n\n## Expected behavior\nNo toast error\n\n## Additional context\nThe error doesn't seem fatal, most likely in the response parsing\n\nOn possibility is that u22 started producing trimmed base64 strings (possibly in responses), and some UI code is choking on it.\n\n## Screenshot\n\n<img width=\"360\" height=\"94\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d7588e77-ec18-4853-aad1-6c5c37b6e89e\" />",
+  "closed_at": null,
+  "closed_by": null,
+  "comments": 1,
+  "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032/comments",
+  "created_at": "2025-09-30T17:41:41Z",
+  "events_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032/events",
+  "html_url": "https://github.com/Agoric/agoric-sdk/issues/12032",
+  "id": 3470439194,
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "blocking": 0,
+    "total_blocked_by": 0,
+    "total_blocking": 0
+  },
+  "labels": [
+    {
+      "color": "45F313",
+      "default": false,
+      "description": "",
+      "id": 2605921239,
+      "name": "UI",
+      "node_id": "MDU6TGFiZWwyNjA1OTIxMjM5",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/UI"
+    },
+    {
+      "color": "0052cc",
+      "default": false,
+      "description": "",
+      "id": 2729216998,
+      "name": "Dapp & UI Support",
+      "node_id": "MDU6TGFiZWwyNzI5MjE2OTk4",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/Dapp%20&%20UI%20Support"
+    },
+    {
+      "color": "EE8590",
+      "default": false,
+      "description": "",
+      "id": 2775712805,
+      "name": "technical-debt",
+      "node_id": "MDU6TGFiZWwyNzc1NzEyODA1",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/technical-debt"
+    },
+    {
+      "color": "0052cc",
+      "default": false,
+      "description": "developer experience",
+      "id": 2776241896,
+      "name": "devex",
+      "node_id": "MDU6TGFiZWwyNzc2MjQxODk2",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/devex"
+    }
+  ],
+  "labels_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032/labels{/name}",
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDODQ3eAs7O2rMa",
+  "number": 12032,
+  "performed_via_github_app": null,
+  "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032/reactions"
+  },
+  "repository_url": "https://api.github.com/repos/Agoric/agoric-sdk",
+  "state": "open",
+  "state_reason": null,
+  "sub_issues_summary": {
+    "completed": 0,
+    "percent_completed": 0,
+    "total": 0
+  },
+  "timeline_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032/timeline",
+  "title": "UI compat with u22 (cosmos 0.50)",
+  "type": {
+    "color": "red",
+    "created_at": "2024-01-30T12:31:02Z",
+    "description": "An unexpected problem or behavior",
+    "id": 5925147,
+    "is_enabled": true,
+    "name": "Bug",
+    "node_id": "IT_kwDOAZmTrM4AWmkb",
+    "updated_at": "2024-07-26T11:35:33Z"
+  },
+  "updated_at": "2025-10-29T17:14:01Z",
+  "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12032",
+  "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/86499?v=4",
+    "events_url": "https://api.github.com/users/mhofman/events{/privacy}",
+    "followers_url": "https://api.github.com/users/mhofman/followers",
+    "following_url": "https://api.github.com/users/mhofman/following{/other_user}",
+    "gists_url": "https://api.github.com/users/mhofman/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/mhofman",
+    "id": 86499,
+    "login": "mhofman",
+    "node_id": "MDQ6VXNlcjg2NDk5",
+    "organizations_url": "https://api.github.com/users/mhofman/orgs",
+    "received_events_url": "https://api.github.com/users/mhofman/received_events",
+    "repos_url": "https://api.github.com/users/mhofman/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/mhofman/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/mhofman/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/mhofman",
+    "user_view_type": "public"
+  }
+}

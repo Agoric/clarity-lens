@@ -1,0 +1,27 @@
+Issue: Allow arbitrary EVM contract calls via offerArgs
+Link: https://github.com/Agoric/agoric-sdk/issues/11639
+
+Issue body:
+## Tasks required for arbitrary EVM contract calls via offerArgs
+
+- [ ] **Update portfolio contract flows logic**  
+  Embed the logic to support arbitrary EVM contract calls via `offerArgs` in the relevant portfolio contract flows.
+
+- [ ] **Write unit, contract tests**  
+  Add necessary tests to ensure the new functionality works as expected.
+
+- [ ] **Update EVM payload schema**
+  - [ ] In the `portfolio-contract`
+  - [ ] In the Factory contract present at: [`agoric-labs/agoric-to-axelar-local`](https://github.com/agoric-labs/agoric-to-axelar-local)
+  - Schema should allow passing parameters to indicate:
+    - Whether to create a remote EVM account
+    - Or invoke a contract on the EVM chain  
+  _Note: Currently, the Factory contract only supports creating accounts; invoking contracts is handled by the EVM smart wallet._
+
+- [ ] **Add integration test**
+  - Use [`agoric-labs/agoric-to-axelar-local`](https://github.com/agoric-labs/agoric-to-axelar-local)
+  - Choose a contract for testing that **does not depend** on Noble or CCTP relayer setup. - e.g. manually deposit to the contract's EVM account and go from there
+
+Comments:
+- @ rabi-siddique | 2025-10-15T14:57:05Z | https://github.com/Agoric/agoric-sdk/issues/11639#issuecomment-3406880833
+Not a requirement anymore

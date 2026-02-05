@@ -1,0 +1,47 @@
+[
+  {
+    "author_association": "MEMBER",
+    "body": "YDS will no longer try to handle transactions/offers that don't result in a flow key. (It had been accomodating makeOpenPortfolioInvitation without a deposit, but apparently that was only needed for testing. The product spec is that users have to deposit funds to get a portfolio.)\n\nYDS can answer about a transaction (\"received\") immediately (order of 100ms) upon POST but the flowKey will be empty until it gets the offerResult (by polllng). The contract now publishes the flowKey in the offerResult for all but makeOpenPortfolioInvitation. But in that case the flow is always `flow1` now that we require a portfolio to make a deposit.",
+    "created_at": "2025-11-05T16:54:30Z",
+    "html_url": "https://github.com/Agoric/agoric-sdk/issues/12134#issuecomment-3492302880",
+    "id": 3492302880,
+    "issue_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12134",
+    "node_id": "IC_kwDODQ3eAs7QKFAg",
+    "performed_via_github_app": null,
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3492302880/reactions"
+    },
+    "updated_at": "2025-11-05T16:54:30Z",
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3492302880",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/21505?v=4",
+      "events_url": "https://api.github.com/users/turadg/events{/privacy}",
+      "followers_url": "https://api.github.com/users/turadg/followers",
+      "following_url": "https://api.github.com/users/turadg/following{/other_user}",
+      "gists_url": "https://api.github.com/users/turadg/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/turadg",
+      "id": 21505,
+      "login": "turadg",
+      "node_id": "MDQ6VXNlcjIxNTA1",
+      "organizations_url": "https://api.github.com/users/turadg/orgs",
+      "received_events_url": "https://api.github.com/users/turadg/received_events",
+      "repos_url": "https://api.github.com/users/turadg/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/turadg/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/turadg/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/turadg",
+      "user_view_type": "public"
+    }
+  }
+]

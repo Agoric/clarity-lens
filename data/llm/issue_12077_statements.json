@@ -1,0 +1,12 @@
+[
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3381263594",
+    "quote": "Perhaps we should use Alchemy SDK"
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3405813399",
+    "quote": "Use `WebSocketProvider` for all chains - eliminates both the filter subscription uncertainty and polling gap risks."
+  }
+]

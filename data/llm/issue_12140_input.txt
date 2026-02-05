@@ -1,0 +1,22 @@
+Issue: Concurrent Steps within a Flow to Maximize Speed of User Experience
+Link: https://github.com/Agoric/agoric-sdk/issues/12140
+
+Issue body:
+Ymax  currently takes steps serially, but in the future, to speed up how quickly a user's request is fulfilled, we should move to doing steps concurrently where possible (other than for steps with dependencies).
+
+Comments:
+- @ dckc | 2025-10-21T14:40:03Z | https://github.com/Agoric/agoric-sdk/issues/12140#issuecomment-3427049406
+This needs support in the contract too.
+
+- @ dckc | 2026-01-02T22:30:54Z | https://github.com/Agoric/agoric-sdk/issues/12140#issuecomment-3706353187
+It seems to be working... [vstorage](https://vstorage.agoric.net/?path=published.ymax0.portfolios.portfolio12.flows.flow5&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=) shows https://main0.ymax.app/portfolios/portfolio12/flows/flow5 doing 3 CCTP transfers concurrently:
+
+<img width="234" height="343" alt="Image" src="https://github.com/user-attachments/assets/b94ed1c4-ed76-45c8-b451-51582d63196c" />
+
+The UI could be updated to say so:
+
+<img width="1202" height="495" alt="Image" src="https://github.com/user-attachments/assets/da8ace09-e068-4964-b559-23647294d021" />
+
+p.s.
+
+<img width="997" height="562" alt="Image" src="https://github.com/user-attachments/assets/19bd6e31-3c5a-447b-8a03-5b3af77d5757" />

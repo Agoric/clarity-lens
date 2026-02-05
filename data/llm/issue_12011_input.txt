@@ -1,0 +1,20 @@
+Issue: move external API of portfolio-contract into portfolio-api
+Link: https://github.com/Agoric/agoric-sdk/issues/12011
+
+Issue body:
+# What
+
+Make data that external apps (e.g. YDS) depend upon (e.g. [instrument keys](https://github.com/Agoric/agoric-sdk/blob/master/packages/portfolio-contract/src/type-guards.ts#L141-L182)) available in NPM
+
+
+## Why
+
+It's share truth about how to construct requests
+
+## How
+
+Move most or all of type-guards.ts into portfolio-api, which does get published in each master push as `dev`.
+
+Also exported the `uusdn` denom (USDN.base in https://github.com/Agoric/agoric-sdk/pull/12075) so other packages can import that and be sure they're using the denom the contract is working with.
+
+Comments:

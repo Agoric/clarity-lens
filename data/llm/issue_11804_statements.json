@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue author",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11804",
+    "quote": "disallowing multiple pending txs to a given chain with a given amount could potentially be an intended feature IMO"
+  }
+]

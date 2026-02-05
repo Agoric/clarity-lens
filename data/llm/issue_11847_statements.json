@@ -1,0 +1,7 @@
+[
+  {
+    "author": "issue author",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11847",
+    "quote": "So any such acceptance test should instead be written using `optLog?.log`"
+  }
+]

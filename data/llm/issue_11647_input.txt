@@ -1,0 +1,202 @@
+Issue: [ymax] use events + offchain rather than txs to get info from EVM back to Agoric
+Link: https://github.com/Agoric/agoric-sdk/issues/11647
+
+Issue body:
+
+
+Comments:
+- @ dckc | 2025-07-23T16:34:45Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3109356030
+Please, in order to support query from the eth side, add a nonce / seq to the data we send to the proxy contract
+(@rabi-siddique agrees)
+
+the next nonce should be in portfolio exo state
+
+@dtribble to collect from partners info around best practices in this area
+
+- @ dckc | 2025-07-23T16:35:09Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3109357010
+@LuqiPan requests a sequence diagram
+@rabi-siddique agrees to provide it
+
+- @ rabi-siddique | 2025-07-24T07:51:28Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3112438560
+Diagram for current implementation in #11631:
+```mermaid
+sequenceDiagram
+    title Get Remote Account Address Off-chain
+
+    participant User
+    participant ExecutionEngine
+    participant Agoric
+    participant Axelar
+    participant EVMChain
+    participant AxelarQueryAPI
+
+    User->>ExecutionEngine: createRemoteEVMAccount({ destinationEVMChain: 'Avalanche', amount: 2_000_000_0 })
+    Note left of ExecutionEngine: `amount` specifies the gas amount in ubld
+
+    ExecutionEngine->>Agoric: signAndBroadcast() IBC tx<br>(memo includes contract call info to AXELAR_GMP)
+    Agoric-->>ExecutionEngine: returns <b>txHash</b>
+
+    ExecutionEngine->>AxelarQueryAPI: getWalletAddress({ txHash })
+
+    loop every 20s for 4 minutes
+        ExecutionEngine->>AxelarQueryAPI: POST /gmp/searchGMP <br>Body: { txHash }
+        AxelarQueryAPI-->>ExecutionEngine: returns AxelarEventsResponse
+
+        alt data[0].executed exists
+            Note over ExecutionEngine: Search for log with topic<br> SmartWalletCreated(address,string,string,string)
+
+            alt Log found
+                ExecutionEngine-->>User: return walletAddress
+            end
+        end
+    end
+
+```
+
+- @ rabi-siddique | 2025-07-24T14:32:42Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113709466
+I'm exploring this flow where `YmaxContract` manages the nonce, publishes to vstorage, and `ExecutionEngine` watches both vstorage and EVM events:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant YmaxContract
+    participant VStorage
+    participant Axelar
+    participant ProxyContract
+    participant AxelarQueryAPI
+    participant ExecutionEngine
+
+    User->>YmaxContract: openPortfolio(seat, offerArgs)
+    Note right of YmaxContract: Grab nonce from exo<br>sender = LCA address<br> startTime = time when tx was made
+
+    YmaxContract->>VStorage: publish { nonce, sender, status: "pending", startTime }
+    YmaxContract->>Axelar: send IBC/GMP message (nonce + sender) to ProxyContract
+
+    ExecutionEngine->>VStorage: poll published.agoricNames.ymax.pendingAccounts
+    ExecutionEngine->>ExecutionEngine: extract nonce, sender, startTime
+
+    Axelar->>ProxyContract: deliver call to create wallet
+    ProxyContract->>ProxyContract: create remote wallet
+    ProxyContract->>ProxyContract: emit event (nonce + sender + wallet address)
+
+    loop Poll until matching tx found (nonce + sender)
+        ExecutionEngine->>AxelarQueryAPI: query executed txs (startTime → now)
+        AxelarQueryAPI-->>ExecutionEngine: return GMP tx logs
+        ExecutionEngine->>ExecutionEngine: match event using nonce + sender
+    end
+
+    Note over ExecutionEngine,YmaxContract: Resolve makeAccount promise with walletAddress (mechanism TBD)
+    YmaxContract->>VStorage: update pendingAccount { nonce, sender, status: "resolved", walletAddress }
+
+```
+
+For the most part, the flow is clear to me - particularly how the nonce is managed, how the offer is made, and how the `ExecutionEngine` tracks the event via `AxelarQueryAPI`.
+
+The only open question I'm still exploring is how to securely resolve the makeAccount promise from the ExecutionEngine once the wallet address is available. Open to ideas here.
+
+@LuqiPan @dckc @michaelfig  If the rest of this flow looks good, I can go ahead and start implementing the parts that are already clear.
+
+- @ rabi-siddique | 2025-07-24T14:44:18Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975
+@LuqiPan @dckc @michaelfig 
+
+### Proposed Flow
+
+1. The user submits an offer by calling `openPortfolio(seat, offerArgs)` on the `YmaxContract`.
+
+2. **Nonce & timestamp management**  
+   The `YmaxContract`:
+   - Generates a new `nonce` (via internal `exo` state).
+   - Captures `startTime` (timestamp when the transaction is made). Not sure if we can get the timestamp in the contract. But maybe we get it from the client via the `offerArgs`.
+
+3. **Publishing to vstorage**  
+   The contract publishes a record to vstorage at:  
+   `published.agoricNames.ymax.pendingAccounts`  
+   The record includes:
+   - `nonce`
+   - `sender:agoricLCA` 
+   - `status: "pending"`
+   - `startTime`
+
+4. The contract sends an GMP message to the `ProxyContract` on the EVM chain with the `nonce` and the `sender`.
+
+5. **ExecutionEngine picks up task**  
+   The `ExecutionEngine`:
+   - Polls the vstorage path
+   - Extracts `nonce`, `sender` and `startTime`
+   - Begins tracking events from that `startTime` onward
+
+6. **EVM wallet creation**  
+The Axelar GMP delivers the call to `ProxyContract`, which:
+   - Creates the wallet
+   - Emits an event: `SmartWalletCreated(nonce, sender, walletAddress)`
+
+7. **Polling for executed events**  
+   The `ExecutionEngine`:
+   - Uses `AxelarQueryAPI` to query for executed transactions between `startTime` and `now`
+   - Matches any events using the `nonce` and `sender`. Could use other query parameters provided by API i.e. `destinationChain`, `address`, `source` etc. 
+
+8. **Resolving the promise**  
+   Once a match is found, the `ExecutionEngine` resolves the `makeAccount` promise in the `YmaxContract`  
+   **(Still figuring out how this part should work — open question)**
+
+9. **Final vstorage update**  
+   The contract updates the same vstorage record with:
+   - `status: "resolved"`
+   - `walletAddress`
+
+---
+
+### Current Status
+
+I'm clear on all of the above steps **except** step 8 — how to securely resolve the on-chain promise from `ExecutionEngine` once the wallet address is known.
+
+- @ rabi-siddique | 2025-07-24T15:32:37Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113934172
+If we're not using nonce for tracing, we can use the following query parameters with the Axelar Query API to retrieve EVM-related information off-chain:
+
+```ts
+type EventType = 'ContractCall' | 'ContractCallWithToken';
+
+type StatusType =
+  | 'called'
+  | 'confirming'
+  | 'express_executed'
+  | 'approving'
+  | 'approved'
+  | 'executing'
+  | 'executed'
+  | 'error'
+  | 'waiting_for_route_message'
+  | 'waiting_for_ibc'
+  | 'insufficient_fee';
+
+type AxelarQueryParams = {
+  txHash?: string;
+  txLogIndex?: number;
+  messageId?: string;
+  event?: EventType;
+  commandId?: string;
+  sourceChain?: string;
+  sourceAddress?: string;
+  destinationChain?: string;
+  contractAddress?: string;
+  asset?: string; // use denom or symbol
+  symbol?: string;
+  status?: StatusType;
+  fromTime?: number; // unixtime
+  toTime?: number; // unixtime
+  from?: number; // default: 0
+  size?: number; // default: 25
+};
+
+```
+
+Previously I've been using `txHash` for get remote EVM addresses off-chain in #11631. But that's discarded because we can't have the `txHash` when making a portfolio using the ymax contract. But maybe use other query parameters to get the right info the EVM side. You can experiment with Axelar Query API over here: [AxelarScan GMP Explorer](https://docs.axelarscan.io/gmp#searchGMP).
+
+- @ dckc | 2025-07-24T16:30:56Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3114111632
+a nonce makes sense; why do we want startTime?
+
+- @ dckc | 2025-07-24T16:33:33Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3114118907
+a consumer of the nonce via vstorage can look at the block when the nonce was written to vstorage and get an authentic time from that
+
+- @ dckc | 2025-07-24T17:24:01Z | https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3114262252
+@dckc and @michaelfig to work on submission mechanism for a bit

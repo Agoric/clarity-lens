@@ -1,0 +1,15 @@
+Issue: ymax: setup local testing environment for cctp + axelar
+Link: https://github.com/Agoric/agoric-sdk/issues/11463
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+## How
+
+Comments:
+- @ LuqiPan | 2025-09-12T17:01:01Z | https://github.com/Agoric/agoric-sdk/issues/11463#issuecomment-3286099547
+@frazarshad is this completed?

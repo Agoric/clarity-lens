@@ -1,0 +1,12 @@
+[
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225181333",
+    "quote": "Something to try: update Yarn to latest (4.9.4)"
+  },
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225596165",
+    "quote": "Wondering if specifying a `**/yarn.lock` glob for `cache-dependency-path` option to `setup-node` would work"
+  }
+]

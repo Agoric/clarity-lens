@@ -1,0 +1,36 @@
+Issue: Resolver won't Resolve Tx from the Past
+Link: https://github.com/Agoric/agoric-sdk/issues/11905
+
+Issue body:
+## What is the Problem Being Solved?
+
+When ymax resolver starts it starts looking at the txs from now onwards so if there are pending txs arriving at `T-1` it won't attempt to resolve them. Perhaps in the current design there is no way of looking at txs arriving in the past.
+
+
+<!-- Remember to discuss these aspects when relevant:
+
+### Security
+
+### Scaling
+
+### Testing
+
+### Upgrade
+-->
+
+<!-- To capture any important details for planning and prioritization:
+
+## Priortization
+-->
+
+Comments:
+- @ rabi-siddique | 2025-09-09T09:18:16Z | https://github.com/Agoric/agoric-sdk/issues/11905#issuecomment-3269696524
+The resolver attempts to resolve them, but times out because it only listens to live logs, not historical ones.
+We may need a way for it to resolve historical logs as well.
+
+- @ LuqiPan | 2025-09-09T16:36:04Z | https://github.com/Agoric/agoric-sdk/issues/11905#issuecomment-3271473220
+We need to solve the lookback for:
+
+- [ ] Axelar GMP txns
+- [ ] CCTP(token transfer) to EVM chains
+- [ ] CCTP(token transfer) to Noble chains

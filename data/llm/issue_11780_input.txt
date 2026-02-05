@@ -1,0 +1,22 @@
+Issue: adopt Hyperweb packages
+Link: https://github.com/Agoric/agoric-sdk/issues/11780
+
+Issue body:
+# What
+
+Use packages from Hyperweb back
+
+## Why
+
+better funded support
+
+## How
+
+Migrate to interchainjs for signing
+https://docs.hyperweb.io/interchain-js/advanced/migration-from-cosmjs
+
+Migrate to `@hyperweb/telescope` with `useInterchainJs: true, env: 'v-next'`
+
+Look into what `cosmic-proto` and `client-utils` exports can be replaced with interchainjs exports
+
+Comments:

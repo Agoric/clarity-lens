@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12141",
+    "quote": "In the offer handler that executes a flow and returns a flow key as the result, return immediately."
+  },
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12141#issuecomment-3457412064",
+    "quote": "We'll expand the scope of this to include updating offerToPublicSubscriberPaths immediately too."
+  },
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12141#issuecomment-3457412064",
+    "quote": "Change it to immediate so the UI can update with the reserved portfolio ID asap."
+  }
+]

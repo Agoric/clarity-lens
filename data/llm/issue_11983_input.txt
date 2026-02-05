@@ -1,0 +1,26 @@
+Issue: Reenable multichain-testing `yarn test:staking`
+Link: https://github.com/Agoric/agoric-sdk/issues/11983
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+When the parent issue (#11981) is solved, reenable the `yarn test:staking` part of multichain-testing CI.
+
+## Why
+
+To restore better coverage of Orchestration features.
+
+## How
+
+Change `agoric-sdk/.github/workflows/multichain-e2e` back to its original form.
+
+```yaml
+  orchestration-staking-hermes:
+    name: Orchestration Staking - Hermes
+    if: |
+      (
+```
+
+Comments:

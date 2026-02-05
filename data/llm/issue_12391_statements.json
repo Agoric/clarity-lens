@@ -1,0 +1,7 @@
+[
+  {
+    "author": "issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12391",
+    "quote": "when the list of children no longer fits in a single RPC response, it will be necessary to make followup requests for acquiring them all."
+  }
+]

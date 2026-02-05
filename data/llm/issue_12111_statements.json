@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12111",
+    "quote": "Compare against baseline `wrapRemoteMarshallerDirectSend`"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12111",
+    "quote": "Compare cache using Map instead of WeakMap"
+  }
+]

@@ -1,0 +1,32 @@
+Issue: Flake Detection and Reporting
+Link: https://github.com/Agoric/agoric-sdk/issues/11485
+
+Issue body:
+## What is the Problem Being Solved?
+Detect and report flakes to Slack for tests running on master or on PRs.
+
+## Description of the Design
+
+We currently don't have any way to automatically detect and report flakes, and we have been manually assessing and figuring out when a flake occurs. Automatic reporting will help raise visibility for all flakes - but especially for the most frequent occurring ones. This will help us prioritize and fix the most common ones.
+
+Not final but one way could be by comparing different workflow runs on the same commit SHA. Technically, the _conclusion_ for all workflows on the same commit should have the same status. Of course, there might be better ways to address this so treat this section as a WIP, where any more ideas are most welcome.
+
+
+### Security
+None
+
+### Scaling
+None
+
+### Testing
+In the long run helps reduce overall CI time
+
+### Upgrade
+None
+
+Comments:
+- @ turadg | 2025-09-02T17:46:11Z | https://github.com/Agoric/agoric-sdk/issues/11485#issuecomment-3246256264
+let's try https://docs.mergify.com/ci-insights/flaky-test-detection/
+
+- @ mhofman | 2025-09-18T18:08:56Z | https://github.com/Agoric/agoric-sdk/issues/11485#issuecomment-3308895935
+For whoever gets to work on this, we have the https://github.com/Agoric/mergify-experiements repo that has jobs that can simulate flaky jobs based on PR description. (the mergify and jobs may have drifted from agoric-sdk though, but likely not in a significant way)

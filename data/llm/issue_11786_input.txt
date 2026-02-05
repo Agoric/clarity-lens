@@ -1,0 +1,25 @@
+Issue: ymax resolver loses state across incarnations
+Link: https://github.com/Agoric/agoric-sdk/issues/11786
+
+Issue body:
+## Describe the bug
+
+we call the maker function every time
+
+## To Reproduce
+
+1. mark a tx pending
+2. upgrade
+3. resolve the tx
+4. contract goes "huh? what's that?
+
+## Expected behavior
+
+contract uses `makeOnce` to to not lose state
+
+## Additional context
+ - #11465 
+ - #11713
+ - https://github.com/Agoric/agoric-sdk/pull/11714/files#diff-f289feda479bb78ea6c1b76cc446e541d389ba837d099238ba3e8760b78e67acR245
+
+Comments:

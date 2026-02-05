@@ -1,0 +1,12 @@
+[
+  {
+    "author": "kumavis",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445360526",
+    "quote": "config.devices should be an object with named devices rather than an array"
+  },
+  {
+    "author": "kumavis",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445360526",
+    "quote": "deviceEndowments should be passed as a separate parameter to buildVatController"
+  }
+]

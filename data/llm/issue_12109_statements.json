@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue #12109",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+    "quote": "the `marshaller` provided in args to orchestration contracts when using `withOrchestration` should be a wrapped marshaller instead of the original remote board marshaller"
+  },
+  {
+    "author": "Issue #12109",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+    "quote": "Adapt the types of `withOrchestration`"
+  },
+  {
+    "author": "Issue #12109",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+    "quote": "Pass the wrapped marshaller created in `withOrchestration` when calling the contract function"
+  },
+  {
+    "author": "Issue #12109",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+    "quote": "update existing orchestration contracts to no longer do their own wrapping"
+  },
+  {
+    "author": "Issue #12109",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+    "quote": "update tests"
+  }
+]

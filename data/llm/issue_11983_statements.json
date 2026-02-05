@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11983",
+    "quote": "When the parent issue (#11981) is solved, reenable the `yarn test:staking` part of multichain-testing CI."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11983",
+    "quote": "Change `agoric-sdk/.github/workflows/multichain-e2e` back to its original form."
+  }
+]

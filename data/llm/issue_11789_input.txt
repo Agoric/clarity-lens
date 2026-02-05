@@ -1,0 +1,64 @@
+Issue: yarn run flake node_modules state file in test-all-packages
+Link: https://github.com/Agoric/agoric-sdk/issues/11789
+
+Issue body:
+## Describe the bug
+Been seeing this flake in various test-all-packages jobs. Somehow `yarn test` fails with an error about node_modules state file missing.
+
+## Screenshots
+```
+Usage Error: Couldn't find the node_modules state file - running an install might help (findPackageLocation)
+```
+
+Comments:
+- @ mhofman | 2025-08-21T18:44:46Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3211705935
+Most recent case: https://github.com/Agoric/agoric-sdk/actions/runs/17132600368/job/48600984430?pr=11783
+
+- @ mhofman | 2025-08-25T23:59:53Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3222087636
+https://github.com/Agoric/agoric-sdk/actions/runs/17223729825/job/48864460670?pr=11811
+
+- @ mhofman | 2025-08-26T00:03:58Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3222096046
+Wondering if there's some issue with setup-node caching: [actions/setup-node#834](https://www.github.com/actions/setup-node/issues/834)
+
+- @ mhofman | 2025-08-26T01:52:08Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3222275716
+https://github.com/Agoric/agoric-sdk/actions/runs/17224313868/job/48866238852?pr=11378
+
+- @ mhofman | 2025-08-26T18:00:07Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225177955
+https://github.com/actions/setup-node/issues/887
+
+- @ turadg | 2025-08-26T18:01:19Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225181333
+Problem is with `restore-node` with Node 20:
+```
+> /opt/hostedtoolcache/node/20.19.4/x64/bin/yarn config get cacheFolder
+
+#
+# Fatal error in , line 0
+# Check failed: ReadSingleBytecodeData( source_.Get(), SlotAccessorForHandle<IsolateT>(&ret, isolate())) == 1.
+#
+#
+#
+#FailureMessage Object: 0x7fffc5c8a000
+----- Native stack trace -----
+
+/home/runner/.yarn/berry/cache
+ 1: 0xd452a1  [node]
+ 2: 0x219a291 V8_Fatal(char const*, ...) [node]
+ 3: 0x157f171  [node]
+ 4: 0x157e496 v8::internal::Deserializer<v8::internal::Isolate>::ReadObject(v8::internal::SnapshotSpace) [node]
+ 5: 0x157e849 int v8::internal::Deserializer<v8::internal::Isolate>::ReadSingleBytecodeData<v8::internal::SlotAccessorForHandle<v8::internal::Isolate> >(unsigned char, v8::internal::SlotAccessorForHandle<v8::internal::Isolate>) [node]
+ 6: 0x157f14f v8::internal::Deserializer<v8::internal::Isolate>::ReadObject() [node]
+ 7: 0x157e496 v8::internal::Deserializer<v8::internal::Isolate>::ReadObject(v8::internal::SnapshotSpace) [node]
+ 8: 0x157e849 int v8::internal::Deserializer<v8::internal::Isolate>::ReadSingleBytecodeData<v8::internal::SlotAccessorForHandle<v8::internal::Isolate> >(unsigned char, v8::internal::SlotAccessorForHandle<v8::internal::Isolate>) [node]
+
+Error: Could not get yarn cache folder path for /home/runner/work/agoric-sdk/agoric-sdk/a3p-integration
+```
+
+Observed with Node 20.19.4 + Yarn 4.9.1. We have to continue to test on Node 20, of which the latest version is 20.19.4.
+
+Something to try: update Yarn to latest (4.9.4)
+
+- @ mhofman | 2025-08-26T20:14:27Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225596165
+Wondering if specifying a `**/yarn.lock` glob for `cache-dependency-path` option to `setup-node` would work
+
+- @ mhofman | 2025-08-27T00:47:12Z | https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3226300166
+https://github.com/Agoric/agoric-sdk/actions/runs/17254006584/job/48962452350?pr=11826

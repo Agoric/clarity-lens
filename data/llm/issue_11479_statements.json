@@ -1,0 +1,22 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+    "quote": "Create a new method on `vat-transfer.js`'s root object called `getSyntheticTransferFacet`."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+    "quote": "Create a `synthesizeInboundTransfer(targetAddress, packet)` method on the returned facet."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+    "quote": "Implement the method to check if an inbound packet handler exists that corresponds to `targetAddress`, and if so, call that handler with the `packet` argument."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+    "quote": "Add unit tests to confirm that synthesized inbound transfers behave identically to `x/vtransfer`-initiated inbound transfers."
+  }
+]

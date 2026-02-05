@@ -1,0 +1,17 @@
+Issue: Chain support for receiving chunked bundles
+Link: https://github.com/Agoric/agoric-sdk/issues/11821
+
+Issue body:
+Support Cosmic Swingset message types for submitting bundles in chunks that are assembled by agd and passed to the Swingset controller as a single bundle. Account for deadline in both time and block height.
+
+Refs: https://github.com/Agoric/agoric-sdk/pull/11202
+
+Comments:
+- @ dckc | 2026-01-26T13:49:51Z | https://github.com/Agoric/agoric-sdk/issues/11821#issuecomment-3799718719
+diagnosing ymax stuff with minified bundles is getting painful.
+
+```
+2026-01-26T13:34:50.403Z SwingSet: xsnap: v290: TypeError#1: W$: cannot coerce undefined to object
+```
+
+cc @LuqiPan

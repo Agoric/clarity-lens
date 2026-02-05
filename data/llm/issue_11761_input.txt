@@ -1,0 +1,13 @@
+Issue: Issue a cosmos event any time we queue an action for swingset
+Link: https://github.com/Agoric/agoric-sdk/issues/11761
+
+Issue body:
+## What is the Problem Being Solved?
+
+Get better observability of when a cosmos tx will result in swingset execution.
+
+## Description of the Design
+
+Emit a cosmos event with the action context (blockHeight, txHash, msgIdx) that can be used to query swingset logs when doing a `PushAction`
+
+Comments:

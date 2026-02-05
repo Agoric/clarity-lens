@@ -1,0 +1,47 @@
+[
+  {
+    "author_association": "MEMBER",
+    "body": "I am not a fan of more conditional export magic.\n\nIn a recent offline conversation, I suggested that:\n\n- We fully allow relative imports of `.ts` files inside all `agoric-sdk` packages\n  - Runtime import specifiers must use the fully qualified name of the file on disk, aka with a `.ts` extensions.\n  - Since this applies only to relative paths, package entry points must remain `.js` files, but these files can be simple `export * from './src/entry-point.ts';`\n    - This means that `types-index.{js,d.ts}` files can be removed and their usages replaced by direct `export * from './src/types.ts';`\n    - This helps satisfy the Node.js semantics of no `.ts` in `node_modules` for when we publish, without having to transform `package.json` or use conditions\n- All packages must have a build step to generate `.js` and `.d.ts` files (and their source maps) for publishing. This build step must rewrite relative imports of `.ts` files to `.js` (see [`rewriteRelativeImportExtensions`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#path-rewriting-for-relative-paths)).\n  - I still believe these files should be generated alongside the original source, and avoid any kind of `dist` folder and the `package.json` shenanigans that requires.\n- For development time this works without build step because cross repo packages are not considered under `node_modules`, so Node.js will happily load and strip types from `.ts` files.\n\nThe biggest blocker at this point is the inability to lint for these import specifier constraints. The best would be to switch to the `nodenext` moduleResolution, and enable some eslint import rules, but that is mostly blocked by https://github.com/Agoric/agoric-sdk/issues/9005 and all our ambient type usages.\n\nI made an initial attempt at enforcing import rules in https://github.com/Agoric/agoric-sdk/pull/12149, but into these ambient type issues, and the fact we rely on the tsc compiler for import linting.\n\nEdit: filed as its own issue: https://github.com/Agoric/agoric-sdk/issues/12196",
+    "created_at": "2025-11-07T20:35:24Z",
+    "html_url": "https://github.com/Agoric/agoric-sdk/issues/12163#issuecomment-3504816172",
+    "id": 3504816172,
+    "issue_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12163",
+    "node_id": "IC_kwDODQ3eAs7Q50As",
+    "performed_via_github_app": null,
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3504816172/reactions"
+    },
+    "updated_at": "2025-11-07T21:42:36Z",
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3504816172",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/86499?v=4",
+      "events_url": "https://api.github.com/users/mhofman/events{/privacy}",
+      "followers_url": "https://api.github.com/users/mhofman/followers",
+      "following_url": "https://api.github.com/users/mhofman/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mhofman/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/mhofman",
+      "id": 86499,
+      "login": "mhofman",
+      "node_id": "MDQ6VXNlcjg2NDk5",
+      "organizations_url": "https://api.github.com/users/mhofman/orgs",
+      "received_events_url": "https://api.github.com/users/mhofman/received_events",
+      "repos_url": "https://api.github.com/users/mhofman/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/mhofman/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mhofman/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/mhofman",
+      "user_view_type": "public"
+    }
+  }
+]

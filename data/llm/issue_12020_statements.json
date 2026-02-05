@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12020",
+    "quote": "Use gas estimation API for estimation of EVM -> Agoric tx fees instead of using a harcoded value"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12020",
+    "quote": "we need to verify that it will be accurate for our usecases"
+  }
+]

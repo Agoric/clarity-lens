@@ -1,0 +1,20 @@
+Issue: convert ESLint configs to flat
+Link: https://github.com/Agoric/agoric-sdk/issues/11715
+
+Issue body:
+# What
+
+Convert these files to ESLint v9 flat config format
+
+- ./eslint.config.mjs
+- packages/eslint-config/eslint-config.cjs
+
+## Why
+
+Compatibility with PNPM
+
+## How
+
+https://eslint.org/docs/latest/use/configure/migration-guide
+
+Comments:

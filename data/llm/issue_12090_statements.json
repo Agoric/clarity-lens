@@ -1,0 +1,12 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12090",
+    "quote": "#12045 introduces a new `TxType.IBC_FROM_REMOTE` type in `pendingTxs`, and those should be tracked off-chain via the resolver."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12090",
+    "quote": "There is not enough on-chain information to know when they have completed, since the traffic was initiated on a non-Agoric chain."
+  }
+]

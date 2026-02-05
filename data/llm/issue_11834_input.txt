@@ -1,0 +1,9 @@
+Issue: Could we use `defineCausalConsoleFromLogger` instead to build an XS causal console?
+Link: https://github.com/Agoric/agoric-sdk/issues/11834
+
+Issue body:
+https://github.com/Agoric/agoric-sdk/blob/0899572e0c42db2f54c2f87e222cbab067002893/packages/xsnap-lockdown/lib/console-shim.js#L31-L32
+
+Could we use `defineCausalConsoleFromLogger` instead to build an XS causal console?
+
+Comments:

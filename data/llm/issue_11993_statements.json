@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue #11993",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11993",
+    "quote": "Elide comments `elideComments: true` option for `bundleSource` by default, especially for any code bundled by the chain software (core proposals, kernel bundles, etc.)"
+  },
+  {
+    "author": "Issue #11993",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11993",
+    "quote": "Plumb a option into every call to `bundleSource` or change the default to true in `bundleSource` itself."
+  }
+]

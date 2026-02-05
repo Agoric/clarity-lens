@@ -1,0 +1,13 @@
+Issue: Security Hazard (not vulnerability): `makeTracer` returns unfrozen tracers.
+Link: https://github.com/Agoric/agoric-sdk/issues/11851
+
+Issue body:
+https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js#L16-L17
+
+`makeTracer` itself is exported properly hardened. However, as should by the example above, the tracer functions it returns are not even frozen. They should be hardened.
+
+***Omit needless mutability!***
+
+Given Agoric's current on-chain threat model, this is unlikely to be exploitable, and so is only a hazard, not a vulnerability.
+
+Comments:

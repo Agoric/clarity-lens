@@ -1,0 +1,45 @@
+Issue: Mitigate RPC size limit for publishing bundles
+Link: https://github.com/Agoric/agoric-sdk/issues/11634
+
+Issue body:
+## What is the Problem Being Solved?
+
+Currently, bundles cannot be published to Agoric chains if the resulting RPC exceeds a certain limit. We can overcome these limits with chain software upgrades, but for core eval upgrades, we need to be able to submit larger bundles via CLI and cosgov.
+
+## Description of the Design
+
+We’ll add RPC handlers to the chain for accepting bundles in chunks, collecting them across a number of transaction within a window of blocks. The chain will forget chunks if they are not fully assembled within their deadline.
+
+We will adapt the web (cosgov) and CLI (agd, via agoric CLI shelling out to agd) to submit a bundle over multiple signed transactions.
+
+### Security and Scaling
+
+We must take care to forget chunks after their assembly deadline to avoid indefinite retention or denial of service.
+
+### Testing
+
+TBD
+
+### Upgrade
+
+This will require a chain software upgrade to deploy. There are no considerations for compatibility.
+
+## Priortization
+
+To be included in the next chain software release proposal, u22.
+
+Comments:
+- @ toliaqat | 2025-08-19T20:24:20Z | https://github.com/Agoric/agoric-sdk/issues/11634#issuecomment-3202113268
+@kriskowal can you please add comments to address the following?
+
+1) How can we enforce a max limit on bundles with chunking? It is essential to prevent users from abusing the system. A huge bundle could cause performance degradation at paging in/paging out of vats.
+
+3) What will be the user experience of signing multiple chunks of a bundle?
+
+2) We should focus on one client (cosgov vs cli) and ship it first, and then add other clients later. Please check with Dan or Luqi which client they prefer to use.
+
+- @ toliaqat | 2025-08-19T20:25:13Z | https://github.com/Agoric/agoric-sdk/issues/11634#issuecomment-3202115486
+Can you breakdown this project into smaller chunks and create sub-tasks so that we can track progress easily?
+
+- @ turadg | 2026-01-28T18:11:23Z | https://github.com/Agoric/agoric-sdk/issues/11634#issuecomment-3812982037
+re:prioritization, while the minification workaround means this isn't blocking deploys, the minification makes debugging on chain a lot harder. (per @dckc )

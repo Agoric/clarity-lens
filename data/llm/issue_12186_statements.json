@@ -1,0 +1,7 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12186",
+    "quote": "parseAccountId should fully conform with CAIP-10"
+  }
+]

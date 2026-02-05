@@ -1,0 +1,8 @@
+Issue: Eventually replace agoric-sdk's hex.js with the one in endo #2871
+Link: https://github.com/Agoric/agoric-sdk/issues/11592
+
+Issue body:
+https://github.com/endojs/endo/pull/2871 need the functionality and implementation strategies from 
+https://github.com/Agoric/agoric-sdk/blob/master/packages/internal/src/hex.js . So rather than pointlessly duplicate, https://github.com/endojs/endo/pull/2871 takes the first migration step: duplicating all the functionality in a way that is a practical substitute for all the APIs exposed by https://github.com/Agoric/agoric-sdk/blob/master/packages/internal/src/hex.js . This issue is just to remember to take the next steps: to delete https://github.com/Agoric/agoric-sdk/blob/master/packages/internal/src/hex.js and migrate all its importers to import instead from `@endo/pass-style`.
+
+Comments:

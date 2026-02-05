@@ -1,0 +1,9 @@
+Issue: Fix broken test golang/cosmos/x/swingset/keeper/msg_server_test.go TestCoreEval
+Link: https://github.com/Agoric/agoric-sdk/issues/12243
+
+Issue body:
+The test suite named TestCoreEval (or SkipFailingTestCoreEval) was left uncovered for the lack of a a TestMsgServer to instantiate and run the core eval test suite. When activated, the test was found to be currently broken. https://github.com/Agoric/agoric-sdk/pull/12211
+
+Unit test coverage for core eval should be restored.
+
+Comments:

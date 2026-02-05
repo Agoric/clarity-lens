@@ -1,0 +1,13 @@
+Issue: Is `makeTracer`'s `'verbose'` option based on an obsolete ava assumption?
+Link: https://github.com/Agoric/agoric-sdk/issues/11850
+
+Issue body:
+https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js#L19-L25
+
+@dtribble 's explanation of the `enable = 'verbose'` case above is to ensure that even if a logger object is provided as the first argument (see https://github.com/Agoric/agoric-sdk/issues/11847 and https://github.com/Agoric/agoric-sdk/issues/11845 ), the log output always appears whether ses-ava or raw ava thinks an error/failure/rejection or something happened or not. The possibly obsolete ava assumption here is that `t.log` itself does not log if there is no error. This used to be true of raw ava, but AFAIK no longer. Or if that configuration is available somehow, I don't know how to enable it. (I would like to! I miss it)
+
+So in fact, the `enable = 'verbose'` option does differ from the `enable = true` in one observable way. When, say, a ses-ava or raw ava `t` is passed in, the verbose option will still skip it, but it will send the rest of the arguments to `console.info` rather than `t.log`. The true option will send the rest of the arguments to `t.log`. If the output always appears regardless, when should we prefer it be sent to `console.info` rather than `t.log`?
+
+Comments:
+- @ erights | 2025-09-13T22:50:45Z | https://github.com/Agoric/agoric-sdk/issues/11850#issuecomment-3288924204
+Btw, ses-ava is in a position to restore the obsolete assumption -- to provide some kind of config option to suppress normal output via `t.log` when the test is successful.

@@ -1,0 +1,12 @@
+Issue: Cosgov support for sending chunked bundles and signing multiple transactions
+Link: https://github.com/Agoric/agoric-sdk/issues/11822
+
+Issue body:
+Implement a Cosgov workflow for submitting large bundles to the chain in multiple chunks with individual transactions through the Keplr wallet.
+
+Comments:
+- @ turadg | 2026-02-02T18:28:31Z | https://github.com/Agoric/agoric-sdk/issues/11822#issuecomment-3836939406
+Implemented and deployed,
+- https://github.com/DCFoundation/cosmos-proposal-builder/pull/70/
+
+Let's keep this open until we can integration test it with the finished/landed on-chain support.

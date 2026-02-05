@@ -1,0 +1,17 @@
+[
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070750674",
+    "quote": "We shouldn't need Lerna in order to publish packages."
+  },
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070750674",
+    "quote": "the quickest fix for this issue is I think to use `lerna version` to bump versions and then `yarn pack` to get resolve the workspace dependencies."
+  },
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3071830769",
+    "quote": "We likely should fix before we start publishing packages with `=` [constraints](https://yarnpkg.com/features/workspaces#cross-references)."
+  }
+]

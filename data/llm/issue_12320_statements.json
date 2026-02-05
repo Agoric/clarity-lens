@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue #12320",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+    "quote": "Add `openPortfolioFromEVM` orchestration flow and a `publicFacet.openPortfolioFromEVM` wrapper that returns storagePath + evmHandler; flow returns `undefined`."
+  },
+  {
+    "author": "Issue #12320",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+    "quote": "Use a provide\u2011pattern helper (Factory.execute with Permit2) to create the EVM account and move funds in one GMP call; reuse viem for decoding/typing and avoid eth\u2011sig\u2011util."
+  },
+  {
+    "author": "Issue #12320",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+    "quote": "During plan execution, accept an \"already queued\" marker (from account creation) so the planner's `+Base -> @Base` step is awaited rather than re\u2011executed; caller should report \"deposit from +Base already done.\""
+  },
+  {
+    "author": "Issue #12320",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+    "quote": "Put Factory.execute ABI signature in `pos-gmp.ts` alongside other ABI entries."
+  }
+]

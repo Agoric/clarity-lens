@@ -1,0 +1,17 @@
+Issue: ymax: transfer tokens using CCTP
+Link: https://github.com/Agoric/agoric-sdk/issues/11461
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+## How
+
+Comments:
+- @ dckc | 2025-06-18T20:30:05Z | https://github.com/Agoric/agoric-sdk/issues/11461#issuecomment-2985603015
+This seems to be working as of...
+
+ - #11477

@@ -1,0 +1,7 @@
+Issue: Classify extant vats as legacy vs latest (whether they can upgrade)
+Link: https://github.com/Agoric/agoric-sdk/issues/11554
+
+Issue body:
+In order to make use of a new version of xsnap #10905, we will need to identify vats that can resume from durable storage, either to upgrade or restart. For example, a vat that has previously been restarted or upgraded should qualify. Other vats will have to be identified by inspection and verification.
+
+Comments:

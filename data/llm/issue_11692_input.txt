@@ -1,0 +1,14 @@
+Issue: ymax makes a round trip to board for each vstorage update
+Link: https://github.com/Agoric/agoric-sdk/issues/11692
+
+Issue body:
+see also
+ - #10744
+
+Comments:
+- @ dckc | 2025-08-01T15:40:01Z | https://github.com/Agoric/agoric-sdk/issues/11692#issuecomment-3144994834
+see also
+ - #10744
+
+- @ mhofman | 2025-10-28T20:40:15Z | https://github.com/Agoric/agoric-sdk/issues/11692#issuecomment-3458395866
+Done in #12085

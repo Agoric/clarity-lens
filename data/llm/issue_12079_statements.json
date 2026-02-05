@@ -1,0 +1,17 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12079",
+    "quote": "Move it to `@agoric/client-utils`."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12079",
+    "quote": "That package has a build step already so write it with `.ts` syntax."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12079",
+    "quote": "Consider also extending the regular `CapData` type to have a second type parameter (after `slot` type) for the type of what you get after decoding."
+  }
+]

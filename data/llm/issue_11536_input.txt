@@ -1,0 +1,287 @@
+Issue: error in swap / lock for USDN with ICA: ABCI code: 2: error handling packet
+Link: https://github.com/Agoric/agoric-sdk/issues/11536
+
+Issue body:
+The contract sends 2 messages: `/noble.swap.v1.MsgSwap` and `/noble.dollar.vaults.v1.MsgLock`:
+
+```js
+[
+    { signer: 'noble1reheu4ym85k9gktyf9vzhzt0zvqym9txwejsj4vaxdrw98wm4emsddarrd', amount: { denom: 'uusdc', amount: '1200000'
+        }, routes: [
+            { poolId: 0n, denomTo: 'uusdn'
+            }
+        ], min: { denom: 'uusdn', amount: '1188000'
+        }
+    },
+    { signer: 'noble1reheu4ym85k9gktyf9vzhzt0zvqym9txwejsj4vaxdrw98wm4emsddarrd', vault: 1, amount: '1188000'
+    }
+]
+```
+
+I haven't managed to get any response other than an error:
+
+```
+2025-06-24T09:24:54.671Z SwingSet: vat: v176: ----- PortF.13  13 executing [ { signer: 'noble1reheu4ym85k9gktyf9vzhzt0zvqym9txwejsj4vaxdrw98wm4emsddarrd', amount: { denom: 'uusdc', amount: '1200000' }, routes: [ { poolId: 0n, denomTo: 'uusdn' } ], min: { denom: 'uusdn', amount: '1188000' } }, { signer: 'noble1reheu4ym85k9gktyf9vzhzt0zvqym9txwejsj4vaxdrw98wm4emsddarrd', vault: 1, amount: '1188000' } ]
+2025-06-24T09:25:05.575Z SwingSet: ls: v176: RemoteError(error:liveSlots:v31#71032)#10: ABCI code: 2: error handling packet: see events for details
+```
+
+^ [logs](https://monitor.agoric.net/explore?schemaVersion=1&panes=%7B%2262l%22:%7B%22datasource%22:%22P470A85C5170C7A1D%22,%22queries%22:%5B%7B%22queryText%22:%22resource.labels.container_name%3D%5C%22log-slog%5C%22%20resource.labels.namespace_name%3D%5C%22devnet%5C%22%20resource.labels.cluster_name%3D%5C%22instagoric%5C%22%22,%22refId%22:%22A%22,%22datasource%22:%7B%22type%22:%22googlecloud-logging-datasource%22,%22uid%22:%22P470A85C5170C7A1D%22%7D,%22projectId%22:%22simulationlab%22%7D%5D,%22range%22:%7B%22from%22:%22now-1h%22,%22to%22:%22now%22%7D%7D%7D&orgId=1) from [agoricdev-25](https://devnet.agoric.net/), talking with `grand-1`.
+
+cc @amessbee @dtribble
+
+Comments:
+- @ dckc | 2025-06-25T15:18:50Z | https://github.com/Agoric/agoric-sdk/issues/11536#issuecomment-3005176282
+hypothesis: v1 no longer works, now that v2 is deployed.
+But I'm able to do v1 swaps / locks without an ICA. (IOU tx hash)
+
+- @ dckc | 2025-06-25T16:37:11Z | https://github.com/Agoric/agoric-sdk/issues/11536#issuecomment-3005428282
+the same messages work without an ICA
+
+```console
+~/projects/agoric-sdk/multichain-testing
+10:29 connolly@bldbox$ SWAP=1200000 NET=testnet ./scripts/noble-usdn-lab.ts
+balances before [
+  {
+    denom: 'ibc/B004A9200E85CD5B6B6D8FB6ADCD1288F36969E926A1D4418ABD2AEDFC52F43E',
+    amount: '5000'
+  },
+  { denom: 'uusdc', amount: '5085004' },
+  { denom: 'uusdn', amount: '2098805' }
+]
+[10:29:38.914] [0] $ nobled tx swap swap 1200000uusdc '{"pool_id":0,"denom_to":"uusdn"}' 1188000uusdn --from trader1 --node 'https://noble-testnet-rpc.polkachu.com:443' --chain-id grand-1 --keyring-backend test --fees 25000uusdc --gas auto --gas-adjustment 1.4 --yes -o json
+[10:29:39.851] [0] ✔ (done in 937ms)
+balances after (TODO: wait until this changes) [
+  {
+    denom: 'ibc/B004A9200E85CD5B6B6D8FB6ADCD1288F36969E926A1D4418ABD2AEDFC52F43E',
+    amount: '5000'
+  },
+  { denom: 'uusdc', amount: '5085004' },
+  { denom: 'uusdn', amount: '2098805' }
+]
+{
+  txhash: '06B12A83B6044BBD011AB48074F0B035728F6459D660153DB60B444F14A8CB28',
+  url: 'https://www.mintscan.io/noble-testnet/tx/06B12A83B6044BBD011AB48074F0B035728F6459D660153DB60B444F14A8CB28'
+}
+~/projects/agoric-sdk/multichain-testing
+10:29 connolly@bldbox$ LOCK=1880000 NET=testnet ./scripts/noble-usdn-lab.ts
+balances before [
+  {
+    denom: 'ibc/B004A9200E85CD5B6B6D8FB6ADCD1288F36969E926A1D4418ABD2AEDFC52F43E',
+    amount: '5000'
+  },
+  { denom: 'uusdc', amount: '3860004' },
+  { denom: 'uusdn', amount: '3298504' }
+]
+[10:29:55.549] [0] $ nobled tx dollar vaults lock staked 1880000 --from trader1 --node 'https://noble-testnet-rpc.polkachu.com:443' --chain-id grand-1 --keyring-backend test --fees 25000uusdc --gas auto --gas-adjustment 1.4 --yes -o json
+[10:29:56.287] [0] ✔ (done in 738ms)
+[10:29:56.287] [1] $ sleep 6
+[10:30:02.290] [1] ✔ (done in 6s)
+balances after (TODO: wait until this changes) [
+  {
+    denom: 'ibc/B004A9200E85CD5B6B6D8FB6ADCD1288F36969E926A1D4418ABD2AEDFC52F43E',
+    amount: '5000'
+  },
+  { denom: 'uusdc', amount: '3835004' },
+  { denom: 'uusdn', amount: '1418504' }
+]
+{
+  txhash: '9545F76EF2AADFE89EBDB09AEDED93355CEF8FCB72055D4E12E5F43EC9B1825E',
+  url: 'https://www.mintscan.io/noble-testnet/tx/9545F76EF2AADFE89EBDB09AEDED93355CEF8FCB72055D4E12E5F43EC9B1825E'
+}
+```
+
+- @ dckc | 2025-06-25T17:18:51Z | https://github.com/Agoric/agoric-sdk/issues/11536#issuecomment-3005570968
+without an ICA, we can do swap+lock in [one tx](https://www.mintscan.io/noble-testnet/tx/62CB026FEDEC559F56F2A4F39C8D4E96C281E1046246606BF293FBE622E4A8DF?height=32868169).
+
+<details><summary>swap + lock</summary>
+
+```
+~/projects/agoric-sdk/multichain-testing
+12:11 connolly@bldbox$ SWAPLOCK=1200000 NET=testnet ./scripts/noble-usdn-lab.ts
+swap, lock noble18qlqfelxhe7tszqqprm2eqdpzt9s6ry025y3j5 [
+  {
+    signer: 'noble18qlqfelxhe7tszqqprm2eqdpzt9s6ry025y3j5',
+    amount: { denom: 'uusdc', amount: '1200000' },
+    routes: [ [Object] ],
+    min: { denom: 'uusdn', amount: '1188000' }
+  },
+  {
+    signer: 'noble18qlqfelxhe7tszqqprm2eqdpzt9s6ry025y3j5',
+    vault: 1,
+    amount: '1188000'
+  }
+] { amount: [ { denom: 'uusdc', amount: '2000000' } ], gas: '20000000' }
+[
+  {
+    typeUrl: '/noble.swap.v1.MsgSwap',
+    value: 'Cixub2JsZTE4cWxxZmVseGhlN3RzenFxcHJtMmVxZHB6dDlzNnJ5MDI1eTNqNRIQCgV1dXNkYxIHMTIwMDAwMBoHEgV1dXNkbiIQCgV1dXNkbhIHMTE4ODAwMA=='
+  },
+  {
+    typeUrl: '/noble.dollar.vaults.v1.MsgLock',
+    value: 'Cixub2JsZTE4cWxxZmVseGhlN3RzenFxcHJtMmVxZHB6dDlzNnJ5MDI1eTNqNRABGgcxMTg4MDAw'
+  }
+]
+{
+  code: 0,
+  height: 32868169,
+  txIndex: 0,
+  events: [
+    { type: 'coin_spent', attributes: [Array] },
+    { type: 'coin_received', attributes: [Array] },
+    { type: 'transfer', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'tx', attributes: [Array] },
+    { type: 'tx', attributes: [Array] },
+    { type: 'tx', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'coin_spent', attributes: [Array] },
+    { type: 'coin_received', attributes: [Array] },
+    { type: 'transfer', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'coin_spent', attributes: [Array] },
+    { type: 'coin_received', attributes: [Array] },
+    { type: 'transfer', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'coin_spent', attributes: [Array] },
+    { type: 'coin_received', attributes: [Array] },
+    { type: 'transfer', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'coin_spent', attributes: [Array] },
+    { type: 'coin_received', attributes: [Array] },
+    { type: 'transfer', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'noble.swap.v1.Swapped', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    { type: 'coin_spent', attributes: [Array] },
+    { type: 'coin_received', attributes: [Array] },
+    { type: 'transfer', attributes: [Array] },
+    { type: 'message', attributes: [Array] },
+    {
+      type: 'noble.dollar.vaults.v1.PositionLocked',
+      attributes: [Array]
+    }
+  ],
+  rawLog: '',
+  transactionHash: '62CB026FEDEC559F56F2A4F39C8D4E96C281E1046246606BF293FBE622E4A8DF',
+  msgResponses: [
+    { typeUrl: '/noble.swap.v1.MsgSwapResponse', value: [Uint8Array] },
+    {
+      typeUrl: '/noble.dollar.vaults.v1.MsgLockResponse',
+      value: Uint8Array(0) []
+    }
+  ],
+  gasUsed: 242635n,
+  gasWanted: 20000000n
+}
+```
+</details>
+
+- @ dckc | 2025-07-01T14:59:14Z | https://github.com/Agoric/agoric-sdk/issues/11536#issuecomment-3024412881
+## IBC Sends from the Noble ICA now work; swap/lock still fails
+
+The Noble testnet didn't allow any ICAs to do any messages:
+
+```console
+$ nobled q interchain-accounts host params --node $tnode                                                 
+allow_messages: []
+host_enabled: true
+```
+
+now it does:
+
+```console
+$ nobled q interchain-accounts host params --node $tnode                                                                                                                                          
+allow_messages:
+- '*'
+host_enabled: true 
+```
+
+<details><summary>How To</summary>
+
+I worked this out in a local `multichain-testing` noble setup:
+
+Put this in, say, `msg.json`:
+
+```json
+{
+  "body": {
+    "messages": [
+      {
+        "@type": "/ibc.applications.interchain_accounts.host.v1.MsgUpdateParams",
+        "signer": "noble13am065qmk680w86wya4u9refhnssqwcvgs0sfk",
+        "params": {
+          "host_enabled": true,
+          "allow_messages": ["*"]
+        }
+      }
+    ],
+    "memo": "",
+    "timeout_height": "0",
+    "extension_options": [],
+    "non_critical_extension_options": []
+  },
+  "auth_info": {
+    "signer_infos": [],
+    "fee": {
+      "amount": [],
+      "gas_limit": "200000",
+      "payer": "",
+      "granter": ""
+    },
+    "tip": null
+  },
+  "signatures": []
+}
+```
+
+Then use `authority execute`:
+
+```console
+# nobled tx authority execute msg.json --from noble1qjtcxl86z0zua2egcsz4ncff2gzlcndz22lqv2 --chain-id noblelocal --keyring-backend=test --gas auto --gas-adjustment 1.4 -b sync -y
+gas estimate: 48874
+{"height":"0","txhash":"392519AE2367BC7190C790E495EEBBECA4DD260770E610F0643448D59A45C375","codespace":"","code":0,"data":"","raw_log":"","logs":[],"info":"","gas_wanted":"0","gas_used":"0","tx":null,"timestamp":"","events":[]}
+```
+
+Now we see:
+
+```console
+# nobled q interchain-accounts host params
+{"host_enabled":true,"allow_messages":["*"]}
+```
+
+</details>
+
+- @ michaelfig | 2025-07-01T22:52:05Z | https://github.com/Agoric/agoric-sdk/issues/11536#issuecomment-3025791020
+Success!
+
+```
+$ agoric follow -Fl :published.ymax0.portfolios.portfolio2
+{
+  accountIdByChain: {
+    agoric: "cosmos:agoriclocal:agoric10s7w3cktem449ev7wd28fyhcxnczaezmjec6k0nvsrpmu2anzu8qlu73an",
+    noble: "cosmos:noblelocal:noble16nd65e8ddewck5qwsewwrjy7weu3q38etjpylhn0t9c7t2jd6zsqzpshry",
+  },
+  flowCount: 1,
+  positionCount: 1,
+}
+```
+
+We had two issues that both needed to be solved before the position could be created.
+
+1. Our tests were attempting to swap on Noble at parity:
+```json
+        {
+          "key": "ibccallbackerror-error",
+          "value": "failed to execute interchain account transaction: 1009999uusdn is less then min amount 1010000uusdn",
+          "index": true
+        },
+```
+
+2. We were attempting to lock less than 1 USDN:
+```json
+       {
+          "key": "ibccallbackerror-error",
+          "value": "failed to execute interchain account transaction: must lock at least 1000000uusdn: invalid amount",
+          "index": true
+        },
+```

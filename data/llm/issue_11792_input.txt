@@ -1,0 +1,20 @@
+Issue: replace Buffer with Uint8Array
+Link: https://github.com/Agoric/agoric-sdk/issues/11792
+
+Issue body:
+# What
+
+remove all uses of `Buffer` and use `Uint8Array` instead
+
+## Why
+
+https://sindresorhus.com/blog/goodbye-nodejs-buffer
+
+## How
+
+- Remove all import {Buffer} from 'node:buffer' imports.
+- Remove all occurrences of the Buffer global.
+- Stop using Buffer-specific methods.
+- Replace Buffer reading/writing methods, like [Buffer#readInt32BE()](https://nodejs.org/api/buffer.html#bufreadint32beoffset), with [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView).
+
+Comments:

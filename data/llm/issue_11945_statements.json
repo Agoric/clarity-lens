@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11945",
+    "quote": "Consider implementing one of the following optimizations: Batching: Group transactions with similar timestamps and scan once"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11945",
+    "quote": "Consider implementing one of the following optimizations: Caching: Cache scan results and reuse for transactions with overlapping time windows"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11945",
+    "quote": "Consider implementing one of the following optimizations: Shared State: Maintain a shared scanning context across transaction processing"
+  }
+]

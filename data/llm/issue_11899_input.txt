@@ -1,0 +1,7 @@
+Issue: Add Posthog Feature Flag to Hide Optimizations from Dashboard
+Link: https://github.com/Agoric/agoric-sdk/issues/11899
+
+Issue body:
+Add a feature flag controlled via Posthog that will allow us to hide the "Optimizations" section from the Dashboard.
+
+Comments:

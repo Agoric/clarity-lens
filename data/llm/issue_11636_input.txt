@@ -1,0 +1,17 @@
+Issue: move fast-usdc-deploy package test into its own job
+Link: https://github.com/Agoric/agoric-sdk/issues/11636
+
+Issue body:
+# What
+
+Move the [fast-usdc-deploy package](https://github.com/Agoric/agoric-sdk/blob/32523267b8144d8f64c0a7ea90672495ba6d6fb7/packages/fast-usdc-deploy/package.json#L2) into its on job in CI. It's currently part of test-quick2.
+
+## Why
+
+It's not quick. It takes 21min ([recent run](https://github.com/Agoric/agoric-sdk/actions/runs/16431276791/job/46433241168?pr=11611)).
+
+## How
+
+Add a new job to the test-all-packages workflow for the one package (as `test-cosmic-swingset` does) and remove it from quick2.
+
+Comments:

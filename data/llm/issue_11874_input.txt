@@ -1,0 +1,15 @@
+Issue: ymax-planner needs testing against mocked external services
+Link: https://github.com/Agoric/agoric-sdk/issues/11874
+
+Issue body:
+This is important to cover scenarios such as:
+* block height skew due to RPC node load balancing
+* response pagination
+* warning/error console output in response to unexpected scenarios
+* proper handling of already-in-flight flows at startup
+* response to new portfolios/deposits/requests
+* etc.
+
+Comments:
+- @ dckc | 2025-09-03T18:43:37Z | https://github.com/Agoric/agoric-sdk/issues/11874#issuecomment-3250358690
+I'd prefer to see this work organized under relevant features / bugs.

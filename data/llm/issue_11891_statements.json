@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11891",
+    "quote": "The portfolio contract currently processes Axelar GMP (General Message Passing) transactions based solely on `memo` content without verifying the sender address."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11891",
+    "quote": "Contract processes `receiveUpCall` from what it believes is Axelar."
+  }
+]

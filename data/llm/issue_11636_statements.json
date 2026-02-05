@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11636",
+    "quote": "Move the fast-usdc-deploy package into its on job in CI."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11636",
+    "quote": "Add a new job to the test-all-packages workflow for the one package (as `test-cosmic-swingset` does) and remove it from quick2."
+  }
+]

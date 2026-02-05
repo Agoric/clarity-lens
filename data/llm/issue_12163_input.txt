@@ -1,0 +1,165 @@
+Issue: replace types-index.d.ts with conditional exports
+Link: https://github.com/Agoric/agoric-sdk/issues/12163
+
+Issue body:
+🧭 Summary
+
+We want to modernize the SDK’s TypeScript development flow to take advantage of Node 24’s built-in TypeScript erasure and conditional exports.
+
+Currently:
+	•	We avoid inter-package .ts imports to maintain Node compatibility.
+	•	We use a manual types-index.d.ts file to stitch together type declarations for .ts files that aren’t part of published packages.
+	•	AVA runs under plain Node without --conditions=development, so tests resolve to dist builds (or fail when no dist exists).
+
+This issue proposes removing the manual types-index.d.ts kludge and configuring our development/test environment so .ts source files can contain values and be imported directly — with no local build step.
+
+⸻
+
+✅ Goals
+	1.	Allow .ts files with values across the repo (no more .js/.d.ts pairs for internal modules).
+	2.	Run AVA tests directly on .ts sources using Node’s native TS erasure.
+	3.	Publish packages with .js + .d.ts artifacts only.
+	4.	Eliminate the need for types-index.d.ts.
+
+⸻
+
+⚙️ Implementation Plan
+
+1. Configure conditional exports in package.json
+
+Each published package should export both dev and dist paths:
+
+{
+  "exports": {
+    ".": {
+      "import": {
+        "development": "./src/index.ts",
+        "default": "./dist/index.js"
+      },
+      "types": "./dist/index.d.ts"
+    },
+    "./*": {
+      "import": {
+        "development": "./src/*.ts",
+        "default": "./dist/*.js"
+      }
+    }
+  },
+  "types": "./dist/index.d.ts"
+}
+
+This ensures:
+	•	During local dev, Node (with --conditions=development) resolves .ts sources.
+	•	For published builds, default resolves to the compiled .js.
+
+⸻
+
+2. Update AVA configuration
+
+Add the nodeArguments entry in the root package.json or ava.config.mjs:
+
+{
+  "ava": {
+    "nodeArguments": ["--conditions=development"]
+  }
+}
+
+This makes every test run under the "development" condition so imports resolve from src/*.ts.
+
+Optionally add a sanity test:
+
+import test from 'ava';
+import { conditions } from 'node:module';
+
+test('uses development condition', t => {
+  t.true(conditions.has('development'));
+});
+
+
+⸻
+
+3. Retire types-index.d.ts
+	•	Remove types-index.d.ts and any manual imports of it in test or build scripts.
+	•	Replace its role with proper per-package tsconfig.json files that reference each other using TypeScript project references for type visibility.
+Example:
+
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true
+  },
+  "references": [{ "path": "../another-package" }]
+}
+
+
+	•	Editors and CI type-checking will use those references for cross-package typing; no global aggregation file needed.
+
+⸻
+
+4. Build on publish only
+
+Update npm scripts for any packages published to npm:
+
+{
+  "scripts": {
+    "prepack": "tsc -b --emitDeclarationOnly && tsc -b",
+    "postpack": "rm -rf dist"
+  }
+}
+
+Internal dev and test remain zero-build; publish step emits .js + .d.ts.
+
+⸻
+
+5. Update contributor documentation
+
+Add a short section in CONTRIBUTING.md:
+
+Development mode:
+Node 24 natively strips TypeScript syntax.
+All dev/test commands run with --conditions=development, so packages resolve from src/*.ts.
+No build step is required during development.
+
+⸻
+
+🧩 Acceptance Criteria
+	•	All tests pass using .ts sources without a build.
+	•	AVA launches Node with --conditions=development.
+	•	No package imports types-index.d.ts.
+	•	Packages compile cleanly with tsc -b --emitDeclarationOnly.
+	•	Published packages contain .js and .d.ts only.
+	•	Documentation reflects the new workflow.
+
+⸻
+
+💡 Rationale
+
+This modernizes the SDK for Node’s native TypeScript pipeline:
+	•	Removes the last global type-stitching hack.
+	•	Keeps local iteration instant — no dist rebuilds.
+	•	Makes dev/test and build/publish environments cleanly separable via Node’s conditional exports.
+
+The result: a cleaner, faster, and future-proof TypeScript workflow fully aligned with Node 24’s capabilities and Endo’s conditional resolution model.
+
+Comments:
+- @ mhofman | 2025-11-07T20:35:24Z | https://github.com/Agoric/agoric-sdk/issues/12163#issuecomment-3504816172
+I am not a fan of more conditional export magic.
+
+In a recent offline conversation, I suggested that:
+
+- We fully allow relative imports of `.ts` files inside all `agoric-sdk` packages
+  - Runtime import specifiers must use the fully qualified name of the file on disk, aka with a `.ts` extensions.
+  - Since this applies only to relative paths, package entry points must remain `.js` files, but these files can be simple `export * from './src/entry-point.ts';`
+    - This means that `types-index.{js,d.ts}` files can be removed and their usages replaced by direct `export * from './src/types.ts';`
+    - This helps satisfy the Node.js semantics of no `.ts` in `node_modules` for when we publish, without having to transform `package.json` or use conditions
+- All packages must have a build step to generate `.js` and `.d.ts` files (and their source maps) for publishing. This build step must rewrite relative imports of `.ts` files to `.js` (see [`rewriteRelativeImportExtensions`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#path-rewriting-for-relative-paths)).
+  - I still believe these files should be generated alongside the original source, and avoid any kind of `dist` folder and the `package.json` shenanigans that requires.
+- For development time this works without build step because cross repo packages are not considered under `node_modules`, so Node.js will happily load and strip types from `.ts` files.
+
+The biggest blocker at this point is the inability to lint for these import specifier constraints. The best would be to switch to the `nodenext` moduleResolution, and enable some eslint import rules, but that is mostly blocked by https://github.com/Agoric/agoric-sdk/issues/9005 and all our ambient type usages.
+
+I made an initial attempt at enforcing import rules in https://github.com/Agoric/agoric-sdk/pull/12149, but into these ambient type issues, and the fact we rely on the tsc compiler for import linting.
+
+Edit: filed as its own issue: https://github.com/Agoric/agoric-sdk/issues/12196

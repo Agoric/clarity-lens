@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11643",
+    "quote": "The user should be able to pass a flag while withdrawing that tells the remote account to claim rewards before withdrawing."
+  }
+]

@@ -1,0 +1,17 @@
+Issue: package "orchestration" src/utils/address.js should fully conform with CAIP-10
+Link: https://github.com/Agoric/agoric-sdk/issues/12186
+
+Issue body:
+# What
+[`parseAccountId`](https://github.com/Agoric/agoric-sdk/blob/34667cf25cb11a90d348f72750af6e50d632a22d/packages/orchestration/src/utils/address.js#L165) requires just 3 colon-separated parts, but [CAIP-10](https://chainagnostic.org/CAIPs/caip-10) is much stricter:
+```
+account_id:        chain_id + ":" + account_address
+chain_id:          [-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32} (See [CAIP-2][])
+account_address:   [-.%a-zA-Z0-9]{1,128}
+```
+
+For an already worked example, see https://github.com/Agoric/agoric-sdk/pull/12185/commits/34667cf25cb11a90d348f72750af6e50d632a22d (written before packages/orchestration/src/utils/address.js was pointed out to me).
+
+Note that this will likely require updating test examples to be compliant.
+
+Comments:

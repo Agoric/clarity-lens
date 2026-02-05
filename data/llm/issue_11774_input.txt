@@ -1,0 +1,9 @@
+Issue: CI workflow "test-docker-build" should export a swing-store artifact
+Link: https://github.com/Agoric/agoric-sdk/issues/11774
+
+Issue body:
+#10446 added an a3p-integration slogfile export, which has been valuable. But as noted in #11773, we would similarly benefit from  a swing-store export. Note that implementing this will likely require changes in [@agoric/synthetic-chain](https://github.com/Agoric/agoric-3-proposals/tree/main/packages/synthetic-chain), because a3p-integration `yarn test` maps to `yarn synthetic-chain test`, which currently ends with [removing the Docker image](https://github.com/Agoric/agoric-3-proposals/blob/e9a710fec16c44305248f9355525f5ce52b68be6/packages/synthetic-chain/src/cli/cli.ts#L187) from which the swing-store would be extracted.
+
+agoric-3-proposals issue: https://github.com/Agoric/agoric-3-proposals/issues/264
+
+Comments:

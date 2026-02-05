@@ -1,0 +1,11 @@
+Issue: ymax:  capture additional tx metadata during resolution
+Link: https://github.com/Agoric/agoric-sdk/issues/11861
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+Currently, the transaction resolver only captures basic resolution data (txId and status) when settling pending transactions. We should capture additional metadata from the execution to improve debugging, and analytics.
+
+Comments:
+- @ dckc | 2025-09-19T21:50:27Z | https://github.com/Agoric/agoric-sdk/issues/11861#issuecomment-3313946726
+how can we tell when we're done with this? what additional metadata? improve how much?

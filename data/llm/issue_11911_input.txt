@@ -1,0 +1,17 @@
+Issue: Restore docker image didn't change check
+Link: https://github.com/Agoric/agoric-sdk/issues/11911
+
+Issue body:
+# What
+
+Restore the docker image check that was disabled in https://github.com/Agoric/agoric-sdk/pull/11892/commits/094edf13acdbeec81de102d35b05e088b613cf5d (https://github.com/Agoric/agoric-sdk/pull/11892)
+
+## Why
+
+We want to make sure that agoric-sdk docker images are stable regardless of the current dirty state of the local repo. Aka the build artifact should only come from inside the docker image.
+
+## How
+
+Figure out why this test started failing all the sudden. Experiments in https://github.com/Agoric/agoric-sdk/pull/11889 and the build logs show that all layers of the docker build are exactly the same / cached, but somehow the image id (digest hash) is different. No changes in agoric-sdk caused this, suggesting something changed in the docker tools of the build environment.
+
+Comments:

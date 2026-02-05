@@ -1,0 +1,21 @@
+Issue: Running a chain node requires undocumented `corepack enable`
+Link: https://github.com/Agoric/agoric-sdk/issues/11600
+
+Issue body:
+## Describe the bug
+During upgrade-21 we ran into a lot of issues with the SDK now relying on yarn 4 as managed by corepack.
+
+This was introduced in https://github.com/Agoric/agoric-sdk/pull/9945, but np documentation was updated in that PR
+
+## To Reproduce
+Follow Readme or release notes to run a mainnet follower.
+
+Observe issues like `yarn: command not found` or `error This project's package.json defines "packageManager": "yarn@4.9.1". However the current global version of Yarn is 1.22.22.`
+
+## Expected behavior
+No error when following documentation
+
+## Platform Environment
+Linux, `agoric-upgrade-21`
+
+Comments:

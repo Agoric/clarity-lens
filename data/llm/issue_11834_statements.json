@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue author",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11834",
+    "quote": "Could we use `defineCausalConsoleFromLogger` instead to build an XS causal console?"
+  }
+]

@@ -1,0 +1,19 @@
+Issue: respond to errors in ymax flows
+Link: https://github.com/Agoric/agoric-sdk/issues/12131
+
+Issue body:
+## What is the Problem Being Solved?
+
+ymax flows may fail.
+
+The initial design, to automatically try to unwind, doesn't work enough of the time to merit the complexity.
+
+## Description of the Design
+
+there are options:
+
+ - : retry in 10min?
+ - : suggest the user rebalance?
+ - ... others?
+
+Comments:

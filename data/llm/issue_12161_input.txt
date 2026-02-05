@@ -1,0 +1,145 @@
+Issue: SwingSet demo does not run
+Link: https://github.com/Agoric/agoric-sdk/issues/12161
+
+Issue body:
+working from this commit (latest on `master` as of writing) https://github.com/Agoric/agoric-sdk/tree/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet
+
+## Describe the bug
+Following [instructions in README.md](https://github.com/Agoric/agoric-sdk/tree/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet#swingset-vat)
+
+## To Reproduce
+Steps to reproduce the behavior:
+```sh
+yarn
+yarn build
+cd packages/SwingSet
+yarn test
+#   519 tests passed
+#   1 known failure
+bin/vat run demo/encouragementBot
+# SES_UNHANDLED_REJECTION: (Error#1)
+# Error#1: config.devices.0: need =1 of bundle/bundleSpec/sourceSpec/bundleName, got (an object)
+```
+
+## Expected behavior
+Expected demo [instructions in README.md](https://github.com/Agoric/agoric-sdk/tree/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet#swingset-vat) to work
+
+
+## Platform Environment
+ - what OS are you using?
+ macOS on m-series
+-what version of Node.js?
+node v22.15.1
+ - is there anything special/unusual about your platform?
+m-series
+ - what version of the Agoric-SDK are you using? (run `git describe --tags --always`)
+> agoric-upgrade-16av-4574-g9bb987f679
+
+
+## Context
+
+error trace
+
+```
+❯ bin/vat run demo/encouragementBot
+SES_UNHANDLED_REJECTION: (Error#1)
+Error#1: config.devices.0: need =1 of bundle/bundleSpec/sourceSpec/bundleName, got (an object)
+
+  at packages/SwingSet/src/controller/initializeSwingset.js:545:15
+  at async Promise.all (index 0)
+  at async processGroup (packages/SwingSet/src/controller/initializeSwingset.js:548:27)
+  at async initializeSwingset (packages/SwingSet/src/controller/initializeSwingset.js:579:34)
+  at async buildVatController (packages/SwingSet/src/controller/controller.js:671:23)
+  at async main (packages/SwingSet/tools/vat.js:36:22)
+```
+
+Comments:
+- @ kumavis | 2025-10-24T23:38:28Z | https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445252413
+it fails here https://github.com/Agoric/agoric-sdk/blob/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet/src/controller/initializeSwingset.js#L524
+
+with
+```js
+    if (modes.length !== 1) {
+      console.log(nameToBundle, modes, desc);
+    }
+```
+
+we get 
+```
+{} [] [
+  'loopbox',
+  '/Users/xyz/Development/agoric-sdk/packages/SwingSet/src/devices/loopbox/device-loopbox.js',
+  { deliverMode: 'immediate' }
+]
+```
+
+- @ kumavis | 2025-10-24T23:44:04Z | https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445258124
+with this debug log added here https://github.com/Agoric/agoric-sdk/blob/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet/src/controller/initializeSwingset.js#L543
+```js
+    console.log(
+      'processGroup',
+      groupName,
+      Reflect.ownKeys(group).map(key => [
+        key,
+        Array.isArray(group[key]) ? 'array' : typeof group[key], // log type, with array check
+      ]),
+    );
+```
+we get 
+```
+processGroup bundles []
+processGroup vats [
+  [ 'bootstrap', 'object' ],
+  [ 'vatAdmin', 'object' ],
+  [ 'comms', 'object' ],
+  [ 'vattp', 'object' ],
+  [ 'timer', 'object' ],
+  [ 'bot', 'object' ],
+  [ 'user', 'object' ]
+]
+processGroup devices [ [ '0', 'array' ], [ 'vatAdmin', 'object' ] ].   // devices specifies an array
+```
+
+- @ kumavis | 2025-10-24T23:49:01Z | https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445264426
+offending device https://github.com/Agoric/agoric-sdk/blob/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet/tools/vat.js#L33
+
+overly loose type? https://github.com/Agoric/agoric-sdk/blob/9bb987f67986eb98d04d64f5adedafc0f2d10271/packages/SwingSet/src/types-external.js#L215
+
+- @ kumavis | 2025-10-25T00:37:39Z | https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445360526
+this seems to be at least a partial fix, tho its not clear that the demo is running correctly, as none of the logs in the demo are shown
+
+```diff
+diff --git a/packages/SwingSet/tools/vat.js b/packages/SwingSet/tools/vat.js
+index 68b44baf13..54dad379fa 100755
+--- a/packages/SwingSet/tools/vat.js
++++ b/packages/SwingSet/tools/vat.js
+@@ -30,10 +30,24 @@ async function main() {
+   assert(basedir);
+   const config = await loadBasedir(basedir);
+   const { loopboxSrcPath, loopboxEndowments } = buildLoopbox('immediate');
+-  config.devices = [['loopbox', loopboxSrcPath, loopboxEndowments]];
++  config.devices = {
++    loopbox: {
++      sourceSpec: loopboxSrcPath,
++      parameters: {
++        senders: ['user', 'bot'],
++      },
++    },
++  };
++  const deviceEndowments = {
++    loopbox: { ...loopboxEndowments },
++  };
+ 
+-  // @ts-expect-error expects string[], not boolean, in second position
+-  const controller = await buildVatController(config, withSES, vatArgv);
++  const controller = await buildVatController(
++    config,
++    vatArgv,
++    {},
++    deviceEndowments,
++  );
+   if (command === 'run') {
+     await controller.run();
+     console.log('= vat finished');
+
+```

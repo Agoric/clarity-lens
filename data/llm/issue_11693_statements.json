@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11693",
+    "quote": "Create a PR to add the correct Axelar gas receiver address for the testnet environment."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11693",
+    "quote": "Pass the Axelar-related addresses from the core eval through `privateArgs` to ensure flexibility and maintainability."
+  }
+]

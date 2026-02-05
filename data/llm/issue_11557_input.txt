@@ -1,0 +1,7 @@
+Issue: Validate first “latest” xsnap binary with mainnet replay
+Link: https://github.com/Agoric/agoric-sdk/issues/11557
+
+Issue body:
+Forthcoming.
+
+Comments:

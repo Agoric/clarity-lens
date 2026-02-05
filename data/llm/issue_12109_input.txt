@@ -1,0 +1,20 @@
+Issue: withOrchestration should provide wrapped marshaller to contract
+Link: https://github.com/Agoric/agoric-sdk/issues/12109
+
+Issue body:
+# What
+
+the `marshaller` provided in args to orchestration contracts when using `withOrchestration` should be a wrapped marshaller instead of the original remote board marshaller
+
+## Why
+
+Avoid boilerplate in contracts. Avoid independently wrapping the remote marshaller twice (the orchestration tools use a wrapped marshaller)
+
+## How
+
+- Adapt the types of `withOrchestration`
+- Pass the wrapped marshaller created in `withOrchestration` when calling the contract function
+- update existing orchestration contracts to no longer do their own wrapping
+- update tests
+
+Comments:

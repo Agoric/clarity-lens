@@ -1,0 +1,12 @@
+Issue: graphql-codegen patches should eventually be removed
+Link: https://github.com/Agoric/agoric-sdk/issues/12187
+
+Issue body:
+_(originally posted by @gibson042 in https://github.com/Agoric/agoric-sdk/pull/12185#discussion_r2496682951 )_
+
+Patches from #12185 should be fixed once upstream issues have been resolved:
+* https://github.com/ardatan/graphql-tools/issues/7658
+* https://github.com/dotansimha/graphql-code-generator-community/issues/1272
+* https://github.com/dotansimha/graphql-code-generator/issues/10480
+
+Comments:

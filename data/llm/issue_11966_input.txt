@@ -1,0 +1,48 @@
+Issue: optimize ymax resolver submissions using invokeEntry rather than zoe offers
+Link: https://github.com/Agoric/agoric-sdk/issues/11966
+
+Issue body:
+# What
+
+~~Eliminate the `invitationMakers` facet of the resolver~~; allow resolver clients invoke the `settleTransaction` method directly.
+
+When all clients have migrated, we can eliminate `invitationMakers`.
+
+## Why
+
+The resolver facet uses `invitationMakers` and continuing zoe offers even though submissions involve no exchange of assets. As of #11746 , this is no longer necessary.
+
+Note the planner exo, whose methods are invoked directly, without making a zoe invitation. The resolver should work the same way.
+
+## How
+
+The offer result from the `makeResolverInvitation` handler should be the `service` facet that has the `settleTransaction` method.
+
+Note that both the `portfolio-contract` and `portfolio-deploy` package need updates.
+
+See especially the `delegate ymax control; invite planner; submit plan` test in the `portfolio-deploy` package.
+
+Update `services/services/ymax-planner` too.
+
+As usual, pay close attention to `packages/portfolio-contract/CONTRIBUTING.md`. Make sure `yarn test` passes.
+
+Comments:
+- @ dckc | 2025-09-28T01:00:40Z | https://github.com/Agoric/agoric-sdk/issues/11966#issuecomment-3342158489
+idea, in discussion w/@dtribble, @mhofman :
+
+first add `invokeEntry` support, then later remove `invitationMakers` support after all the clients are up to speed
+
+- @ abad-agoric | 2025-10-08T21:58:52Z | https://github.com/Agoric/agoric-sdk/issues/11966#issuecomment-3383385604
+Note to self - performance optimization. Ymax planner goes through optional steps or layers for the plan to get noticed by the contract.
+
+Haven't experienced a lot of pain from this. This could save a few seconds, but that doesn't matter much when something like an account on Arbitrum is being created and takes 18 minutes.
+
+- @ mhofman | 2025-10-09T05:26:34Z | https://github.com/Agoric/agoric-sdk/issues/11966#issuecomment-3384186043
+@abad-agoric this is mostly a question of capacity for on chain execution. And long term sustainability as going through zoe offers creates garbage that needs to be cleaned up. I'll share some numbers based on fast-usdc (since I don't think we have a similar chain impact test for ymax yet).
+
+- @ abad-agoric | 2025-10-09T18:33:13Z | https://github.com/Agoric/agoric-sdk/issues/11966#issuecomment-3387073474
+Thanks. The numbers will be useful - both what we’ve seen for fast usdc and anything you can provide that would help estimate max capacity. 
+
+We’re targeting a small number of high value users, but id suspect a single Ymax transaction is much more expensive than a Fast USDC transaction given the number of steps/instruments being orchestrated. 
+
+I’m also not saying we never do this. Just that it may not be a blocker to our next few releases and can be done when we start to scale. It’s a prioritization issue.

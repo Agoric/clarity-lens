@@ -1,0 +1,12 @@
+[
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3234495999",
+    "quote": "This test is currently not required so it's just causing noise."
+  },
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3282121601",
+    "quote": "Let's disable for now: #11922"
+  }
+]

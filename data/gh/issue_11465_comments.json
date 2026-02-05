@@ -1,0 +1,47 @@
+[
+  {
+    "author_association": "MEMBER",
+    "body": "#11444 didn't add tests for ymax upgradability, did it?",
+    "created_at": "2025-06-18T20:20:46Z",
+    "html_url": "https://github.com/Agoric/agoric-sdk/issues/11465#issuecomment-2985583114",
+    "id": 2985583114,
+    "issue_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11465",
+    "node_id": "IC_kwDODQ3eAs6x9GIK",
+    "performed_via_github_app": null,
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 1,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 1,
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/2985583114/reactions"
+    },
+    "updated_at": "2025-06-18T20:20:46Z",
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/2985583114",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/150986?v=4",
+      "events_url": "https://api.github.com/users/dckc/events{/privacy}",
+      "followers_url": "https://api.github.com/users/dckc/followers",
+      "following_url": "https://api.github.com/users/dckc/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dckc/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/dckc",
+      "id": 150986,
+      "login": "dckc",
+      "node_id": "MDQ6VXNlcjE1MDk4Ng==",
+      "organizations_url": "https://api.github.com/users/dckc/orgs",
+      "received_events_url": "https://api.github.com/users/dckc/received_events",
+      "repos_url": "https://api.github.com/users/dckc/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/dckc/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dckc/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/dckc",
+      "user_view_type": "public"
+    }
+  }
+]

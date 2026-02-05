@@ -1,0 +1,39 @@
+Issue: [ymax]: publish pending CCTP transfers data to vstorage
+Link: https://github.com/Agoric/agoric-sdk/issues/11710
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+
+Publish pending CCTP transfer data to **vstorage**, organized per chain. This enables the Execution Engine (EE) to track the status of CCTP transfers and inform the Resolver accordingly.
+
+An example implementation can be found in [#11662](https://github.com/Agoric/agoric-sdk/issues/11662).
+
+---
+
+## What Data Should Be Published?
+
+The exact schema is still under discussion, but for now, it's acceptable to publish the following fields to vstorage for each pending CCTP transfer:
+
+- `destinationAddr` – the recipient address on the remote chain  
+- `amount` – the amount to be transferred
+
+---
+
+## Flow
+
+1. When a CCTP transfer is initiated, the transfer data is published to vstorage.
+2. The Execution Engine (EE) reads this data to determine the transfer status.
+3. Once the transfer is known to be successful or failed, the EE informs the Resolver.
+4. The Resolver shares this result with the contract.
+5. A status update (success or failure) is published by the contract to vstorage to reflect the outcome of the pending transfer.
+
+---
+
+## Participants in Discussion
+
+- @frazarshad  
+- @amessbee  
+- @rabi-siddique
+
+Comments:

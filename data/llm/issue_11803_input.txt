@@ -1,0 +1,13 @@
+Issue: ymax-planner: Factory contract should emit subscriptionId
+Link: https://github.com/Agoric/agoric-sdk/issues/11803
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+PRs https://github.com/Agoric/agoric-sdk/pull/11714 and https://github.com/Agoric/agoric-sdk/pull/11713 implement CCTP transaction monitoring. GMP transaction monitoring will be added in a follow-up.
+
+Requirement for GMP implementation: The Factory contract must emit subscription IDs in its events to enable proper transaction tracing and matching by the ymax planner.
+
+Comments:
+- @ rabi-siddique | 2025-08-29T12:33:54Z | https://github.com/Agoric/agoric-sdk/issues/11803#issuecomment-3236894024
+Completed in https://github.com/agoric-labs/agoric-to-axelar-local/pull/25

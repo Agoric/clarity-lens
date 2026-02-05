@@ -1,0 +1,19 @@
+Issue: Integrate `localchain.js` with `vtransferBridgeManager`
+Link: https://github.com/Agoric/agoric-sdk/issues/11482
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+Provide the `vtransferBridgeManager` power to `prepareLocalChainAccountKit`.
+
+## Why
+
+`LocalChainAccount` needs to be able to notify vtransfer listeners when they are the recipient of a `MsgSend`.
+
+## How
+
+In the localchain/transfer upgrade core-eval, extract `consume.vtransferBridgeManager` from the promise space and pass it as a powers argument all the way through to `prepareLocalChainAccountKit`, where it will be used by the `executeTx` implementation as described in #11481.
+
+Comments:

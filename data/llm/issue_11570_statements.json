@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11570",
+    "quote": "Introduce a new flow and wire it up to an address hook mapped to the porfolioKit's local chain account (LCA)."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11570",
+    "quote": "Provide a stubbed-out `rebalanceFromTransfer` flow and add it to the `tap.receiveUpcall` implementation on the portfolioKit."
+  },
+  {
+    "author": "mfig",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3229689019",
+    "quote": "The parseInboundTransfer logic needs to be preserved even if it is separated from the rebalanceFromTransfer flow."
+  },
+  {
+    "author": "michaelfig",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3250432321",
+    "quote": "By changing that to use `queryMany([QueryDenomHash]): PromiseOrVow<[{ error?: string, result?: QueryDenomHashResponse }]>`, an upgraded `local-orchestration-account.js` can parse the error strings without any rejections."
+  }
+]

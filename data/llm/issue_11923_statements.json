@@ -1,0 +1,17 @@
+[
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303",
+    "quote": "sendWithMeta(packetData, opts); difference from send(...) is: it returns PromiseVow<{ result: PromiseVow<Bytes>, meta: Record<string, any> }>"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303",
+    "quote": "This would enable a OrchAccount.transferWithMeta() where we'd expect { result, meta: { seq: 3, ... } }"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303",
+    "quote": "stretch goal: executeEncodedTxWithMeta for things like depositForBurn"
+  }
+]

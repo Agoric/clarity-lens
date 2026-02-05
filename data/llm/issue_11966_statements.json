@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11966",
+    "quote": "allow resolver clients invoke the `settleTransaction` method directly."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11966",
+    "quote": "When all clients have migrated, we can eliminate `invitationMakers`."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11966",
+    "quote": "The offer result from the `makeResolverInvitation` handler should be the `service` facet that has the `settleTransaction` method."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11966#issuecomment-3342158489",
+    "quote": "first add `invokeEntry` support, then later remove `invitationMakers` support after all the clients are up to speed"
+  }
+]

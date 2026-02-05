@@ -1,0 +1,307 @@
+Issue: ymax-planner: resolver shows `account sequence mismatch` error when resolving multiple transactions at once
+Link: https://github.com/Agoric/agoric-sdk/issues/11958
+
+Issue body:
+I started the resolver, and it attempted to resolve `CCTP_TO_NOBLE` transactions.
+
+Currently, these transactions rely on a very fragile check - it only verifies if there’s a balance increase. If the Noble ICA balance is greater than the amount sent to the wallet, it assumes the transaction succeeded and tries to resolve it.
+
+Because of this, it tried to resolve multiple pending `CCTP_TO_NOBLE` transactions at once, which resulted in the following error:
+```
+Error#62: Broadcasting transaction failed with code 32 (codespace: sdk). Log: account sequence mismatch, expected 538, got 537: incorrect account sequence
+  at async Object.executeOffer (packages/client-utils/dist/signing-smart-wallet-kit.js:35:9)
+  at async resolvePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/resolver.ts:52:18)
+  at async Object.watch (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:171:5)
+  at async handlePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:216:5)
+
+ Failed to process pending tx tx30 with lookback {
+  blockHeight: 3103710n,
+  tx: {
+    txId: 'tx30',
+    amount: 50000n,
+    destinationAddress: 'cosmos:grand-1:noble1gpqqdhkxwuu0rfnp592xelse3hv0uks4gajupgupwk93phcfy0xqskn7xw',
+    status: 'pending',
+    type: 'CCTP_TO_NOBLE'
+  }
+} (Error#63)
+Error#63: Broadcasting transaction failed with code 32 (codespace: sdk). Log: account sequence mismatch, expected 538, got 537: incorrect account sequence
+  at async Object.executeOffer (packages/client-utils/dist/signing-smart-wallet-kit.js:35:9)
+  at async resolvePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/resolver.ts:52:18)
+  at async Object.watch (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:171:5)
+  at async handlePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:216:5)
+
+ Failed to process pending tx tx36 with lookback {
+  blockHeight: 3104292n,
+  tx: {
+    txId: 'tx36',
+    amount: 500000n,
+    destinationAddress: 'cosmos:grand-1:noble1jx8m235686w20uq8fftdp3ue2a45mjv6ekrvq2plqqk5fqak5r9s5eg72g',
+    status: 'pending',
+    type: 'CCTP_TO_NOBLE'
+  }
+} (Error#64)
+```
+
+This was expected because we multiple transactions were being resolved simultaneously.
+
+Comments:
+- @ dckc | 2025-09-19T16:33:29Z | https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416
+client process keeps a sequence number
+
+at start-up:
+  -Retrieve the sequence number from API (query auth account - find corresponding cosmjs code)
+
+on each send:
+ - Increment on each send.  
+ - If there’s any sequence number issue, retrieve again
+
+- @ rabi-siddique | 2025-12-01T08:25:43Z | https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3595231863
+## Old Behavior
+- publisehd two entries on vstorage with the same detailes at `published.vStoragePusher.portfolios.tx5` and `published.vStoragePusher.portfolios.tx6`.
+- `git reset 7ef1bfaaacb57cc33cfc1380ed5186b7fab67bd7 --hard` - hash where we don't have the account sequence change. 
+- `yarn install` and `yarn build`
+- Updated vstoage path in `engine.ts` to `published.vStoragePusher.portfolios`.
+- Ran `yarn dev`. 
+- Got account sequence error:
+```
+[tx5] [LogScan] Searching chunk 220741376 → 220741385
+[tx5] [LogScan] Searching chunk 220741386 → 220741395
+[tx5] [LogScan] Searching chunk 220741396 → 220741405
+[tx5] [LogScan] Searching chunk 220741406 → 220741415
+[tx5] [LogScan] Searching chunk 220741416 → 220741425
+[tx5] [LogScan] Searching chunk 220741426 → 220741435
+[tx5] [LogScan] Searching chunk 220741436 → 220741445
+RESULT {
+  status: {
+    id: 'offer-1764576661964',
+    invitationSpec: {
+      instance: [Object [Alleged: BoardRemoteInstanceHandle]],
+      publicInvitationMaker: 'vPusherInvitation',
+      source: 'contract'
+    },
+    numWantsSatisfied: 1,
+    offerArgs: { vData: [Object], vPath: 'tx6' },
+    payouts: {},
+    proposal: {},
+    result: undefined
+  },
+  updated: 'offerStatus'
+}
+Retry 2/6 - Waiting for 3500ms for offer-1764577379246...
+Sleeping for 3500ms...
+[tx5] Check: amount=100000
+[tx5] [LogScan] Match in tx=0xadcdd48d5ad1d7d686891c681961ae4c1a98553ae8bde8aaa7f4d3acc121de6a
+[tx5] Lookback found transaction
+{
+  maxRetries: 6,
+  retryIntervalMs: 3500,
+  message: 'offer-1764577383712'
+}
+RESULT {
+  status: {
+    id: 'offer-1764576661964',
+    invitationSpec: {
+      instance: [Object [Alleged: BoardRemoteInstanceHandle]],
+      publicInvitationMaker: 'vPusherInvitation',
+      source: 'contract'
+    },
+    numWantsSatisfied: 1,
+    offerArgs: { vData: [Object], vPath: 'tx6' },
+    payouts: {},
+    proposal: {},
+    result: undefined
+  },
+  updated: 'offerStatus'
+}
+Retry 1/6 - Waiting for 3500ms for offer-1764577383712...
+Sleeping for 3500ms...
+ Failed to process pending tx tx5 with lookback {
+  blockHeight: 4420173n,
+  tx: {
+    txId: 'tx5',
+    amount: 100000n,
+    destinationAddress: 'eip155:421614:0x6E085A1a353A1C2387841B8567FdA0cf503eB9f9',
+    status: 'pending',
+    type: 'CCTP_TO_EVM'
+  }
+} (Error#2)
+Error#2: Broadcasting transaction failed with code 32 (codespace: sdk). Log: account sequence mismatch, expected 929, got 928: incorrect account sequence
+  at async Object.executeOffer (packages/client-utils/dist/signing-smart-wallet-kit.js:62:9)
+  at async resolvePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/resolver.ts:64:18)
+  at async Object.watch (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:164:5)
+  at async handlePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:385:5)
+
+{ blockHeight: 4420310n, portfolioEvents: [], pendingTxEvents: [] }
+RESULT {
+  status: {
+    error: 'Error: vat terminated',
+    id: 'offer-1764577379246',
+    invitationSpec: {
+      invitationMakerName: 'SettleTransaction',
+      previousOffer: 'redeem-2025-08-26T13:46:40.574Z',
+      source: 'continuing'
+    },
+    offerArgs: { status: 'success', txId: 'tx6' },
+    proposal: {}
+  },
+  updated: 'offerStatus'
+}
+ Failed to process pending tx tx6 with lookback {
+  blockHeight: 4420177n,
+  tx: {
+    txId: 'tx6',
+    amount: 100000n,
+    destinationAddress: 'eip155:421614:0x6E085A1a353A1C2387841B8567FdA0cf503eB9f9',
+    status: 'pending',
+    type: 'CCTP_TO_EVM'
+  }
+} (Error#3)
+```
+
+- @ rabi-siddique | 2025-12-01T08:32:18Z | https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3595254464
+> ## Old Behavior
+> * publisehd two entries on vstorage with the same detailes at `published.vStoragePusher.portfolios.tx5` and `published.vStoragePusher.portfolios.tx6`.
+> * `git reset 7ef1bfaaacb57cc33cfc1380ed5186b7fab67bd7 --hard` - hash where we don't have the account sequence change.
+> * `yarn install` and `yarn build`
+> * Updated vstoage path in `engine.ts` to `published.vStoragePusher.portfolios`.
+> * Ran `yarn dev`.
+> * Got account sequence error:
+> 
+> ```
+> [tx5] [LogScan] Searching chunk 220741376 → 220741385
+> [tx5] [LogScan] Searching chunk 220741386 → 220741395
+> [tx5] [LogScan] Searching chunk 220741396 → 220741405
+> [tx5] [LogScan] Searching chunk 220741406 → 220741415
+> [tx5] [LogScan] Searching chunk 220741416 → 220741425
+> [tx5] [LogScan] Searching chunk 220741426 → 220741435
+> [tx5] [LogScan] Searching chunk 220741436 → 220741445
+> RESULT {
+>   status: {
+>     id: 'offer-1764576661964',
+>     invitationSpec: {
+>       instance: [Object [Alleged: BoardRemoteInstanceHandle]],
+>       publicInvitationMaker: 'vPusherInvitation',
+>       source: 'contract'
+>     },
+>     numWantsSatisfied: 1,
+>     offerArgs: { vData: [Object], vPath: 'tx6' },
+>     payouts: {},
+>     proposal: {},
+>     result: undefined
+>   },
+>   updated: 'offerStatus'
+> }
+> Retry 2/6 - Waiting for 3500ms for offer-1764577379246...
+> Sleeping for 3500ms...
+> [tx5] Check: amount=100000
+> [tx5] [LogScan] Match in tx=0xadcdd48d5ad1d7d686891c681961ae4c1a98553ae8bde8aaa7f4d3acc121de6a
+> [tx5] Lookback found transaction
+> {
+>   maxRetries: 6,
+>   retryIntervalMs: 3500,
+>   message: 'offer-1764577383712'
+> }
+> RESULT {
+>   status: {
+>     id: 'offer-1764576661964',
+>     invitationSpec: {
+>       instance: [Object [Alleged: BoardRemoteInstanceHandle]],
+>       publicInvitationMaker: 'vPusherInvitation',
+>       source: 'contract'
+>     },
+>     numWantsSatisfied: 1,
+>     offerArgs: { vData: [Object], vPath: 'tx6' },
+>     payouts: {},
+>     proposal: {},
+>     result: undefined
+>   },
+>   updated: 'offerStatus'
+> }
+> Retry 1/6 - Waiting for 3500ms for offer-1764577383712...
+> Sleeping for 3500ms...
+>  Failed to process pending tx tx5 with lookback {
+>   blockHeight: 4420173n,
+>   tx: {
+>     txId: 'tx5',
+>     amount: 100000n,
+>     destinationAddress: 'eip155:421614:0x6E085A1a353A1C2387841B8567FdA0cf503eB9f9',
+>     status: 'pending',
+>     type: 'CCTP_TO_EVM'
+>   }
+> } (Error#2)
+> Error#2: Broadcasting transaction failed with code 32 (codespace: sdk). Log: account sequence mismatch, expected 929, got 928: incorrect account sequence
+>   at async Object.executeOffer (packages/client-utils/dist/signing-smart-wallet-kit.js:62:9)
+>   at async resolvePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/resolver.ts:64:18)
+>   at async Object.watch (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:164:5)
+>   at async handlePendingTx (file:///home/rabi/Desktop/Agoric/agoric-sdk/services/ymax-planner/src/pending-tx-manager.ts:385:5)
+> 
+> { blockHeight: 4420310n, portfolioEvents: [], pendingTxEvents: [] }
+> RESULT {
+>   status: {
+>     error: 'Error: vat terminated',
+>     id: 'offer-1764577379246',
+>     invitationSpec: {
+>       invitationMakerName: 'SettleTransaction',
+>       previousOffer: 'redeem-2025-08-26T13:46:40.574Z',
+>       source: 'continuing'
+>     },
+>     offerArgs: { status: 'success', txId: 'tx6' },
+>     proposal: {}
+>   },
+>   updated: 'offerStatus'
+> }
+>  Failed to process pending tx tx6 with lookback {
+>   blockHeight: 4420177n,
+>   tx: {
+>     txId: 'tx6',
+>     amount: 100000n,
+>     destinationAddress: 'eip155:421614:0x6E085A1a353A1C2387841B8567FdA0cf503eB9f9',
+>     status: 'pending',
+>     type: 'CCTP_TO_EVM'
+>   }
+> } (Error#3)
+> ```
+
+## New Behavior 
+
+```
+[tx6] [LogScan] Searching chunk 220741408 → 220741417
+[tx5] [LogScan] Searching chunk 220741326 → 220741335
+[tx6] [LogScan] Searching chunk 220741418 → 220741427
+[tx5] [LogScan] Searching chunk 220741336 → 220741345
+[tx5] [LogScan] Searching chunk 220741346 → 220741355
+[tx6] [LogScan] Searching chunk 220741428 → 220741437
+{ blockHeight: 4420383n, portfolioEvents: [], pendingTxEvents: [] }
+[tx6] Check: amount=100000
+[tx6] [LogScan] Match in tx=0xadcdd48d5ad1d7d686891c681961ae4c1a98553ae8bde8aaa7f4d3acc121de6a
+[tx6] Lookback found transaction
+[tx5] [LogScan] Searching chunk 220741356 → 220741365
+[tx5] [LogScan] Searching chunk 220741366 → 220741375
+{
+  maxRetries: 6,
+  retryIntervalMs: 3500,
+  message: 'offer-1764577781152'
+}
+RESULT {
+  status: {
+    error: 'Error: vat terminated',
+    id: 'offer-1764577379246',
+    invitationSpec: {
+      invitationMakerName: 'SettleTransaction',
+      previousOffer: 'redeem-2025-08-26T13:46:40.574Z',
+      source: 'continuing'
+    },
+    offerArgs: { status: 'success', txId: 'tx6' },
+    proposal: {}
+  },
+  updated: 'offerStatus'
+}
+Retry 1/6 - Waiting for 3500ms for offer-1764577781152...
+Sleeping for 3500ms...
+[tx5] [LogScan] Searching chunk 220741376 → 220741385
+[tx5] [LogScan] Searching chunk 220741386 → 220741395
+[tx5] [LogScan] Searching chunk 220741396 → 220741405
+[tx5] [LogScan] Searching chunk 220741406 → 220741415
+[tx5] [LogScan] Searching chunk 220741416 → 220741425
+[tx5] [LogScan] Searching chunk 22074
+[TRUNCATED]

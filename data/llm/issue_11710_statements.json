@@ -1,0 +1,42 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "Publish pending CCTP transfer data to **vstorage**, organized per chain."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "This enables the Execution Engine (EE) to track the status of CCTP transfers and inform the Resolver accordingly."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "The exact schema is still under discussion, but for now, it's acceptable to publish the following fields to vstorage for each pending CCTP transfer: - `destinationAddr` \u2013 the recipient address on the remote chain - `amount` \u2013 the amount to be transferred"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "When a CCTP transfer is initiated, the transfer data is published to vstorage."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "The Execution Engine (EE) reads this data to determine the transfer status."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "Once the transfer is known to be successful or failed, the EE informs the Resolver."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "The Resolver shares this result with the contract."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+    "quote": "A status update (success or failure) is published by the contract to vstorage to reflect the outcome of the pending transfer."
+  }
+]

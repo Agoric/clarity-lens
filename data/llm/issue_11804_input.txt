@@ -1,0 +1,16 @@
+Issue: Ymax CCTP tx Settlement can't Register Mutliple tx with same ID
+Link: https://github.com/Agoric/agoric-sdk/issues/11804
+
+Issue body:
+## Describe the bug
+
+If a user initiates two different flows each with a CCTP step to the same target chain with the exact same amount, the later tx will not be registered in the settlement registry due to colliding ID until the first one is settled.
+
+A **design question**, I suppose. Because disallowing multiple pending txs to a given chain with a given amount could potentially be an intended feature IMO
+
+
+Ref: #11713 
+
+CC: @LuqiPan
+
+Comments:

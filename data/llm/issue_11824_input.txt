@@ -1,0 +1,7 @@
+Issue: Revert `agoric publish` CLI to shell out to `agd` for keychain management
+Link: https://github.com/Agoric/agoric-sdk/issues/11824
+
+Issue body:
+Many years ago, we migrated the `agoric publish` command to CosmJS instead of shelling out to `agd`, but this proved to be a mistake because the new implementation could not integrate with all the key management options of `agd`. This command is still useful because it follows up with `agoric follow` on the appropriate vstorage topic to confirm the bundle was installed. And, we will need an aggregate command to send multiple transactions for chunked bundles in order to complete #11634
+
+Comments:

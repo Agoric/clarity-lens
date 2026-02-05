@@ -1,0 +1,11 @@
+Issue: ymax-planner: optimize noble-watcher to use block-based watching instead of polling
+Link: https://github.com/Agoric/agoric-sdk/issues/11878
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+Currently, noble-watcher polls at fixed intervals (timeoutMinutes = 10) to detect updates. While this works as a quick solution, it is not the most efficient approach. A better approach is to watch each block directly.
+
+Comments:
+- @ rabi-siddique | 2025-10-14T04:23:18Z | https://github.com/Agoric/agoric-sdk/issues/11878#issuecomment-3400060576
+This optimization is no longer needed as the resolver won't be resolving CCTP transactions from EVM to Agoric. See #12088

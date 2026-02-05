@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12032",
+    "quote": "On possibility is that u22 started producing trimmed base64 strings (possibly in responses), and some UI code is choking on it."
+  }
+]

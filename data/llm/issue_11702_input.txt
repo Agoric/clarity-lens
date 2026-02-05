@@ -1,0 +1,27 @@
+Issue: adopt Node 24 and drop Node 20
+Link: https://github.com/Agoric/agoric-sdk/issues/11702
+
+Issue body:
+## What is the Problem Being Solved?
+
+Our [Node version policy](https://github.com/Agoric/agoric-sdk/blob/master/docs/node-version.md) is to support the latest Active and Maintenance LTS. Once Node 24 hits Active, that will require supporting it and allow dropping Node 20.
+
+At that time we can drop ts-blank-space because Node 22 and 24 have built-in support for stripping types from `.ts` files.
+
+## Description of the Design
+
+See the last version bump,
+- https://github.com/Agoric/agoric-sdk/issues/10893
+
+### Testing
+
+CI suffices? The next release to validators will go through Emerynet.
+
+### Upgrade
+
+Must not affect chain behavior but testing should verify that.
+
+## Prioritization
+The PR should not merge until Node 24 becomes [Active LTS in October](https://endoflife.date/nodejs), but it can be prepared in advance.
+
+Comments:

@@ -1,0 +1,17 @@
+Issue: Upgrade smart-wallet to pick up board optimization
+Link: https://github.com/Agoric/agoric-sdk/issues/12108
+
+Issue body:
+# What
+
+Upgrade smart wallet
+
+## Why
+
+Pick-up board optimization implemented in https://github.com/Agoric/agoric-sdk/pull/12085
+
+## How
+
+Add core proposal in upgrade handler, or submit a core eval
+
+Comments:

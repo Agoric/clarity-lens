@@ -1,0 +1,11 @@
+Issue: Zoe leaves zygote vat running when contract start fails
+Link: https://github.com/Agoric/agoric-sdk/issues/12046
+
+Issue body:
+## Describe the bug
+A zcf contract that fails to start (e.g. fails validation of `privateArgs`), will leave a zcf zygote vat running, but zoe doesn't return any facet allowing to terminate it, resulting in a zygote zombie.
+
+## Expected behavior
+Zoe should terminate the zygote that didn't fully come to life
+
+Comments:

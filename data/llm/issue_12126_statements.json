@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue description",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12126",
+    "quote": "Planner detects the dead connection and either reconnects or exits so a supervisor can restart it."
+  },
+  {
+    "author": "Issue description",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12126",
+    "quote": "Processing should resume after network returns."
+  }
+]

@@ -1,0 +1,11 @@
+Issue: Change Logic on When UI Displays Success Screen After User Submits Transaction
+Link: https://github.com/Agoric/agoric-sdk/issues/12134
+
+Issue body:
+User should see the success screen after submitting transaction once a flow ID is available. Expectation is that it should generally take 6-12 seconds to get a flow ID.
+
+Comments:
+- @ turadg | 2025-11-05T16:54:30Z | https://github.com/Agoric/agoric-sdk/issues/12134#issuecomment-3492302880
+YDS will no longer try to handle transactions/offers that don't result in a flow key. (It had been accomodating makeOpenPortfolioInvitation without a deposit, but apparently that was only needed for testing. The product spec is that users have to deposit funds to get a portfolio.)
+
+YDS can answer about a transaction ("received") immediately (order of 100ms) upon POST but the flowKey will be empty until it gets the offerResult (by polllng). The contract now publishes the flowKey in the offerResult for all but makeOpenPortfolioInvitation. But in that case the flow is always `flow1` now that we require a portfolio to make a deposit.

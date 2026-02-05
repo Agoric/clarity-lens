@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11933",
+    "quote": "Deploy factory contracts on the following:"
+  },
+  {
+    "author": "abad-agoric",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3383339232",
+    "quote": "Can you please update the list of where we've deployed factory contracts?"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3386244824",
+    "quote": "Ideally record the address of the contract and the date/time it was installed."
+  }
+]

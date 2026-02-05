@@ -1,0 +1,15 @@
+Issue: create+deposit user flow regressed due to single-flow
+Link: https://github.com/Agoric/agoric-sdk/issues/12114
+
+Issue body:
+Each of Deposit, Rebalance, and Withdraw is more reliable since the contract/planner interface moved to the so-called "single flow" design, but in the process, I suspect the create+deposit user flow got left by the wayside.
+
+That is: create+deposit results in funds in `+agoric`, but the planner no longer uses that as a trigger.
+
+## Design Sketch
+
+ - [ ] contract: in openPortfolio, if there's a Deposit, use `executePlan` to coordinate with planner
+   - prohibit steps, since they're ignored
+ - [ ] UI: leave steps out of open portfolio offers, even in case of Deposit
+
+Comments:

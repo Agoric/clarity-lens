@@ -1,0 +1,11 @@
+Issue: ymax contract pays for BLD gas/postage
+Link: https://github.com/Agoric/agoric-sdk/issues/11781
+
+Issue body:
+use an LCA rather than a seat for operational simplicity
+
+Comments:
+- @ dckc | 2025-09-03T16:54:47Z | https://github.com/Agoric/agoric-sdk/issues/11781#issuecomment-3250026828
+for example, so that [tx/A2FDC0](https://devnet.explorer.agoric.net/agoric/tx/A2FDC00BFCE88465DC7940531616B2CD8D35ABE4852905BABD93F707F76D48B2) would workd
+
+The [lp-ymax-aave-e2e](https://github.com/Agoric/agoric-sdk/commits/lp-ymax-aave-e2e/) branch had some hack-n-slash such as 72d3654cb1c83ff677efbd919f5be88c18238fbc and  6ae04227bce159fd8b4d647eda2e850175d2a5f3

@@ -1,0 +1,25 @@
+Issue: remove unnecessary packages
+Link: https://github.com/Agoric/agoric-sdk/issues/11727
+
+Issue body:
+# What
+
+Replace `yargs` and `yargs-parser` with Node native functionality
+
+Replace `temp` with `tmp` or node Native
+
+Replace `minimist` with Node native
+
+Replace `n-readlines` with Node native
+
+Replace `microtime` with Node native
+
+Replace `commander` with `cac`
+
+## Why
+
+This repo requires Node 20+ now which has much of this built in
+
+## How
+
+Comments:

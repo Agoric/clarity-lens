@@ -1,0 +1,47 @@
+[
+  {
+    "author_association": "MEMBER",
+    "body": "https://github.com/Agoric/agoric-sdk/pull/12365 get us closer to https://github.com/Agoric/agoric-sdk/issues/5760, and enables us to author dependencies in `.ts` as long as entrypoints remain in `.js`. When that's possible we could refactor `client-utils` to have 2 sides: code gen and other code, and even consider checkin the codegen in source control.",
+    "created_at": "2026-01-24T18:47:46Z",
+    "html_url": "https://github.com/Agoric/agoric-sdk/issues/11954#issuecomment-3795335788",
+    "id": 3795335788,
+    "issue_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11954",
+    "node_id": "IC_kwDODQ3eAs7iODps",
+    "performed_via_github_app": null,
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3795335788/reactions"
+    },
+    "updated_at": "2026-01-24T18:47:46Z",
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3795335788",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/86499?v=4",
+      "events_url": "https://api.github.com/users/mhofman/events{/privacy}",
+      "followers_url": "https://api.github.com/users/mhofman/followers",
+      "following_url": "https://api.github.com/users/mhofman/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mhofman/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/mhofman",
+      "id": 86499,
+      "login": "mhofman",
+      "node_id": "MDQ6VXNlcjg2NDk5",
+      "organizations_url": "https://api.github.com/users/mhofman/orgs",
+      "received_events_url": "https://api.github.com/users/mhofman/received_events",
+      "repos_url": "https://api.github.com/users/mhofman/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/mhofman/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mhofman/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/mhofman",
+      "user_view_type": "public"
+    }
+  }
+]

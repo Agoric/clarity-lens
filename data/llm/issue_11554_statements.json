@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11554",
+    "quote": "In order to make use of a new version of xsnap #10905, we will need to identify vats that can resume from durable storage, either to upgrade or restart."
+  }
+]

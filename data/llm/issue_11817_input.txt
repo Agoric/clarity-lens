@@ -1,0 +1,11 @@
+Issue: ymax-planner: ensure resolver correctly derives previousOfferId from invitationMakers
+Link: https://github.com/Agoric/agoric-sdk/issues/11817
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+Problem: We were doing `previousOffer: invitationMakersOffer[0]`, which breaks when the first entry isn’t the previous offer.
+
+Fix: Resolve `previousOfferId` by searching `invitationMakersOffer` for the correct entry instead of assuming index 0.
+
+Comments:

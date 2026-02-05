@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11898",
+    "quote": "Incorporate posthog into the frontend and verify that we can post events and see them in the dashboard"
+  },
+  {
+    "author": "samsiegart",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11898#issuecomment-3271512693",
+    "quote": "Implementing the actual events as specified will be done in a future issue (after spec is complete)."
+  }
+]

@@ -1,0 +1,19 @@
+Issue: Make the Resolver settle `portfolio-contract` `TxType.IBC_FROM_REMOTE` transactions
+Link: https://github.com/Agoric/agoric-sdk/issues/12090
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+#12045 introduces a new `TxType.IBC_FROM_REMOTE` type in `pendingTxs`, and those should be tracked off-chain via the resolver.
+
+## Why
+
+There is not enough on-chain information to know when they have completed, since the traffic was initiated on a non-Agoric chain.
+
+## How
+
+See #11924.
+
+Comments:

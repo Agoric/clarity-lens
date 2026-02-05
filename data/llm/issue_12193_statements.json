@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue #12193",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+    "quote": "In the interim (before bundle chunking is installed on-chain), we can employ minimisation techniques to help raise the contract size ceiling."
+  },
+  {
+    "author": "Issue #12193",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+    "quote": "Ideally, the only loss of legibility would be for contracts whose standard `@endo/bundle-source` artifacts cross a size threshold when built without minimisation."
+  },
+  {
+    "author": "Issue #12193",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+    "quote": "As inspired by the `@agoric/fast-usdc-deploy` and `@agoric/portfolio-deploy` bundle steps, we will employ logic to retry `bundleSource` with `esbuild --bundle --minimize-whitespace ...` when the (approximate) bundle size limit is exceeded."
+  },
+  {
+    "author": "Issue #12193",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+    "quote": "That feature will be implemented as a Yarn patch to `@endo/bundle-source` in the relevant `agoric-sdk` workspace roots."
+  },
+  {
+    "author": "Issue #12193",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+    "quote": "This way, the many `import ... from '@endo/bundle-source';` sites do not need to be changed, and having a separate patch can make it clear that this is a temporary workaround until we get bundle chunking."
+  }
+]

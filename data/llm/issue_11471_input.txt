@@ -1,0 +1,11 @@
+Issue: ymax: integrate axelar gmp implementation with portfolio contract
+Link: https://github.com/Agoric/agoric-sdk/issues/11471
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+Portfolio contract should be able to deploy funds to AAVE and Compound by making use of Axelar GMP.
+
+Comments:
+- @ rabi-siddique | 2025-06-24T15:43:10Z | https://github.com/Agoric/agoric-sdk/issues/11471#issuecomment-3001011276
+Covered in #11499

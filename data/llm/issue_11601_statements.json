@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+    "quote": "I propose that we update this API and hopefully converge the API in `casting` that largely serves the same purpose on this end state."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+    "quote": "This introduces a level of indirection for \"topics\" that give us a place to stand to configure whether stream cells are expected and a place to upgrade this API if we ever produce the necessary RPC queries to facilitate binary data and a binary stream cell envelope."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+    "quote": "We should strongly encourage in our documentation that these uses be paginated or collected in reverse order asynchronously using `reverseIterate`."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+    "quote": "We might move more common code, or at least common types, into the shared library and converge their implementations."
+  }
+]

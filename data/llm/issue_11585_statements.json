@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11585",
+    "quote": "Update CI configuration to include the integration tests in the automated workflow."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11585",
+    "quote": "Ensure these tests are passing in CI or at least we know why they are failing."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11585",
+    "quote": "Ensure tests provide adequate coverage for main functionality and integration points."
+  }
+]

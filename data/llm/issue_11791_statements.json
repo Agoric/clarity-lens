@@ -1,0 +1,7 @@
+[
+  {
+    "author": "issue-author",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11791",
+    "quote": "What we want to do is instead prune this node from `agoricNames.ymax0.pendingTxs`"
+  }
+]

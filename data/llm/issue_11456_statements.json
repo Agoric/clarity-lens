@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11456",
+    "quote": "To ship the contract, we need core-eval deployment code."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11456",
+    "quote": "publish `agoricNames.chain`, `agoricNames.chainConnection`"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11456",
+    "quote": "Careful auditing of bootstrap powers, as usual."
+  }
+]

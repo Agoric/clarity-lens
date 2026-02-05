@@ -1,0 +1,3429 @@
+{
+  "generated_at": "2026-02-05T17:05:12.608485+00:00",
+  "issues": [
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12391",
+      "number": 12391,
+      "statements": [
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12391",
+          "quote": "when the list of children no longer fits in a single RPC response, it will be necessary to make followup requests for acquiring them all."
+        }
+      ],
+      "title": "ymax-planner initial vstorage scans are probably not pagination-compatible"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12381",
+      "number": 12381,
+      "statements": [
+        {
+          "author": "Issue #12381",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12381",
+          "quote": "Umbrella issue for work to make the repo work well with coding agents."
+        },
+        {
+          "author": "Issue #12381",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12381",
+          "quote": "We can be more productive with them if they have the right tooling and context."
+        }
+      ],
+      "title": "Make the repo agent friendly"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12358",
+      "number": 12358,
+      "statements": [],
+      "title": "Address unresolved comments on #12330"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12346",
+      "number": 12346,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12346",
+          "quote": "Use Node import `conditions` to pick .ts sources instead of .js build output"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12346",
+          "quote": "Once we have `conditions` support in Endo, we can use them for non-build imports"
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390",
+          "quote": "If we can maintain this I'm ok with conditions but I fail to see how that would work right now."
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390",
+          "quote": "The only hoop is that we should disallow cross package (non relative) runtime `.ts` imports (`import type` are acceptable) to satisfy publishing requirements."
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390",
+          "quote": "That means that the entrypoints (declared in `exports` or not), should be `.js`, which can themselves be importing from relative `.ts` files."
+        }
+      ],
+      "title": "adopt monorepo conditions=typescript pattern"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12325",
+      "number": 12325,
+      "statements": [
+        {
+          "author": "Issue #12325",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12325",
+          "quote": "Testing should instead use artificial timers etc. to operate in a controlled and deterministic fashion."
+        }
+      ],
+      "title": "ymax-planner testing should not use a real clock"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12322",
+      "number": 12322,
+      "statements": [
+        {
+          "author": "@dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12322",
+          "quote": "ymax-tool.ts is unfortunately not flexible enough."
+        },
+        {
+          "author": "@dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12322",
+          "quote": "It has separate code for `--invitePlanner` vs `--inviteResolver`."
+        },
+        {
+          "author": "@dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12322",
+          "quote": "Bonus points for a making it flexible without sacrificing type safety."
+        }
+      ],
+      "title": "ymax-tool must be able to send an invitation for the EVM wallet handler"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12320",
+      "number": 12320,
+      "statements": [
+        {
+          "author": "Issue #12320",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+          "quote": "Add `openPortfolioFromEVM` orchestration flow and a `publicFacet.openPortfolioFromEVM` wrapper that returns storagePath + evmHandler; flow returns `undefined`."
+        },
+        {
+          "author": "Issue #12320",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+          "quote": "Use a provide\u2011pattern helper (Factory.execute with Permit2) to create the EVM account and move funds in one GMP call; reuse viem for decoding/typing and avoid eth\u2011sig\u2011util."
+        },
+        {
+          "author": "Issue #12320",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+          "quote": "During plan execution, accept an \"already queued\" marker (from account creation) so the planner's `+Base -> @Base` step is awaited rather than re\u2011executed; caller should report \"deposit from +Base already done.\""
+        },
+        {
+          "author": "Issue #12320",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12320",
+          "quote": "Put Factory.execute ABI signature in `pos-gmp.ts` alongside other ABI entries."
+        }
+      ],
+      "title": "YC Side of EVM Handler"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12315",
+      "number": 12315,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12315",
+          "quote": "A contract should be able to chose failing its upgrade if flows fail to replay."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12315",
+          "quote": "An option to `prepareAsyncFlowTools` to enable this mode, which would cause the `allWokenP` promise to reject if any flows that were not already in a panic state are now reaching a panic state."
+        }
+      ],
+      "title": "Async-flow option to fail upgrade if replay panic"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12309",
+      "number": 12309,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12309",
+          "quote": "Expanding those general types to include \"+agoric\" and \"-agoric\" by defining them using SupportedChain rather than AxelarChain and updating the contract accordingly (_probably including removal of LocalChainAccountRef \"+agoric\" from AssetPlaceRef_) would simplify the affected code."
+        }
+      ],
+      "title": "ymax contract should accept +agoric/-agoric in place of <Deposit>/<Cash>"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12303",
+      "number": 12303,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12303",
+          "quote": "Enhance the detect-flaky-jobs workflow to discover and include the associated Pull Request link in the Slack notification message."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12303",
+          "quote": "Use the GitHub API to find the PR associated with the workflow run's `head_sha`."
+        }
+      ],
+      "title": "flaky jobs slack notification: Include associated PR link in Slack notification"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12292",
+      "number": 12292,
+      "statements": [
+        {
+          "author": "Issue #12292",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+          "quote": "Create `MsgSetDenomMetaData` in `agoric-sdk/golang/cosmos/proto/agoric/vbank/msgs.proto`, which should be a standard Cosmos-SDK v0.50 `x/gov` proposal message."
+        },
+        {
+          "author": "Issue #12292",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+          "quote": "Add an `authority` parameter to the constructor for `agoric-sdk/golang/x/vbank/keeper.NewKeeper`, and provide the `x/gov` authority address to it in the call to `vbank.NewKeeper` in `agoric-sdk/golang/cosmos/app.NewAgoricApp`."
+        },
+        {
+          "author": "Issue #12292",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+          "quote": "Add `SetDenomMetaData` to the `agoric-sdk/golang/cosmos/x/vbank/types/expected_keepers.go` `BankKeeper` interface, with exactly the same type as `x/bank/keeper.SetDenomMetaData`."
+        },
+        {
+          "author": "Issue #12292",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12292",
+          "quote": "Add `MsgSetDenomMetaData` to the `agoric-sdk/golang/cosmos/x/vbank/types/msg_server.go`, and have it verify the `authority` field matches the Keeper's authority, and make other consistency checks for the message before calling `bankKeeper.SetDenomMetaData` with the appropriate parameters."
+        }
+      ],
+      "title": "Expose `bankKeeper.SetDenomMetaData` to on-chain governance"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12256",
+      "number": 12256,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12256",
+          "quote": "The tx should show up on the axelarscan dashboard from where information about the tx can be viewed and (if needed) gas requirement can be fulfilled to have the stuck tx proceed"
+        }
+      ],
+      "title": "Intermittent Axelar GMP failure"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12243",
+      "number": 12243,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12243",
+          "quote": "Unit test coverage for core eval should be restored."
+        }
+      ],
+      "title": "Fix broken test golang/cosmos/x/swingset/keeper/msg_server_test.go TestCoreEval"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12226",
+      "number": 12226,
+      "statements": [],
+      "title": "Date.now() Error in Zoe Invitation Creation"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12215",
+      "number": 12215,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12215",
+          "quote": "We probably want to know when the size get to more than 80% of the max."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12215",
+          "quote": "Either: Explicit check of the bundle size (compressed), accounting for tx overhead"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12215",
+          "quote": "Reduce the allowed tx size of the validator already used in CI for ymax"
+        }
+      ],
+      "title": "Add CI check for headroom on ymax bundles"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12205",
+      "number": 12205,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12205",
+          "quote": "Add a weak map store keyed on smart wallet instance as a fallback when the smart wallet state doesn't have a store."
+        }
+      ],
+      "title": "Support invoke mechanism in existing smart wallets"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12203",
+      "number": 12203,
+      "statements": [
+        {
+          "author": "Issue #12203",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12203",
+          "quote": "We should have an eslint rule detecting and autofixing these to coalesce these imports into a single statement."
+        }
+      ],
+      "title": "avoid duplicate `@import` JSDoc for same specifier"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12196",
+      "number": 12196,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "We fully allow relative imports of `.ts` files inside all `agoric-sdk` packages"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "Runtime import specifiers must use the fully qualified name of the file on disk, aka with a `.ts` extensions."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "package entry points must remain `.js` files, but these files can be simple `export * from './src/entry-point.ts`;`"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "`types-index.{js,d.ts}` files can be removed and their usages replaced by direct `export * from './src/types.ts`;`"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "All packages must have a build step to generate `.js` and `.d.ts` files (and their source maps) for publishing."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "This build step must rewrite relative imports of `.ts` files to `.js` (see [`rewriteRelativeImportExtensions`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#path-rewriting-for-relative-paths))."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "these files should be generated alongside the original source, and avoid any kind of `dist` folder and the `package.json` shenanigans that requires."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12196",
+          "quote": "The best would be to switch to the `nodenext` moduleResolution, and enable some eslint import rules, but that is mostly blocked by https://github.com/Agoric/agoric-sdk/issues/9005 and all our ambient type usages."
+        }
+      ],
+      "title": "Embrace relative imports of `.ts`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12194",
+      "number": 12194,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+          "quote": "Move away from `better-sqlite3` and towards the experimental `node:sqlite` API."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+          "quote": "Ultimately remove a 3rd party dependency that requires a native toolchain"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+          "quote": "Update swing-store and related tools."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12194",
+          "quote": "Leverage https://github.com/photostructure/node-sqlite to avoid the experimental flag requirement."
+        }
+      ],
+      "title": "Switch to `node:sqlite` instead of `better-sqlite3`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12193",
+      "number": 12193,
+      "statements": [
+        {
+          "author": "Issue #12193",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+          "quote": "In the interim (before bundle chunking is installed on-chain), we can employ minimisation techniques to help raise the contract size ceiling."
+        },
+        {
+          "author": "Issue #12193",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+          "quote": "Ideally, the only loss of legibility would be for contracts whose standard `@endo/bundle-source` artifacts cross a size threshold when built without minimisation."
+        },
+        {
+          "author": "Issue #12193",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+          "quote": "As inspired by the `@agoric/fast-usdc-deploy` and `@agoric/portfolio-deploy` bundle steps, we will employ logic to retry `bundleSource` with `esbuild --bundle --minimize-whitespace ...` when the (approximate) bundle size limit is exceeded."
+        },
+        {
+          "author": "Issue #12193",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+          "quote": "That feature will be implemented as a Yarn patch to `@endo/bundle-source` in the relevant `agoric-sdk` workspace roots."
+        },
+        {
+          "author": "Issue #12193",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12193",
+          "quote": "This way, the many `import ... from '@endo/bundle-source';` sites do not need to be changed, and having a separate patch can make it clear that this is a temporary workaround until we get bundle chunking."
+        }
+      ],
+      "title": "Prevent `install-bundle` from failing the RPC size limit"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12187",
+      "number": 12187,
+      "statements": [
+        {
+          "author": "gibson042",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12187",
+          "quote": "Patches from #12185 should be fixed once upstream issues have been resolved"
+        }
+      ],
+      "title": "graphql-codegen patches should eventually be removed"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12186",
+      "number": 12186,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12186",
+          "quote": "parseAccountId should fully conform with CAIP-10"
+        }
+      ],
+      "title": "package \"orchestration\" src/utils/address.js should fully conform with CAIP-10"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12163",
+      "number": 12163,
+      "statements": [],
+      "title": "replace types-index.d.ts with conditional exports"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12161",
+      "number": 12161,
+      "statements": [
+        {
+          "author": "kumavis",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445360526",
+          "quote": "config.devices should be an object with named devices rather than an array"
+        },
+        {
+          "author": "kumavis",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12161#issuecomment-3445360526",
+          "quote": "deviceEndowments should be passed as a separate parameter to buildVatController"
+        }
+      ],
+      "title": "SwingSet demo does not run"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12160",
+      "number": 12160,
+      "statements": [
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12160#issuecomment-3445182102",
+          "quote": "Thinking that one approach may be to change `smartWallet.js` to have `publishCurrentState` (and possibly `updateBalance`) strip out unneeded fields of the amount when it encounters a `SetAmount<InvitationDetails>` before publishing."
+        }
+      ],
+      "title": "Investigate severed capabilities in wallet updates when using continuing invitations"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12159",
+      "number": 12159,
+      "statements": [],
+      "title": "attempt to calculate how much to withdraw from beefy on chain"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12148",
+      "number": 12148,
+      "statements": [],
+      "title": "A failure to make one of a set of EVM accounts wedges"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12142",
+      "number": 12142,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12142",
+          "quote": "Have a CI job that builds the YMax bundle."
+        }
+      ],
+      "title": "Build YMax bundle in CI"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12141",
+      "number": 12141,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12141",
+          "quote": "In the offer handler that executes a flow and returns a flow key as the result, return immediately."
+        },
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12141#issuecomment-3457412064",
+          "quote": "We'll expand the scope of this to include updating offerToPublicSubscriberPaths immediately too."
+        },
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12141#issuecomment-3457412064",
+          "quote": "Change it to immediate so the UI can update with the reserved portfolio ID asap."
+        }
+      ],
+      "title": "update portfolio-contract offers to return/publish reserved keys immediately"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12140",
+      "number": 12140,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12140",
+          "quote": "in the future, to speed up how quickly a user's request is fulfilled, we should move to doing steps concurrently where possible (other than for steps with dependencies)."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12140#issuecomment-3427049406",
+          "quote": "This needs support in the contract too."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12140#issuecomment-3706353187",
+          "quote": "The UI could be updated to say so:"
+        }
+      ],
+      "title": "Concurrent Steps within a Flow to Maximize Speed of User Experience"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12138",
+      "number": 12138,
+      "statements": [
+        {
+          "author": "Issue #12138",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12138",
+          "quote": "Prevents kernel panic when `processRefcounts` encounters an unknown kpid."
+        },
+        {
+          "author": "Issue #12138",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12138",
+          "quote": "Logs such occurrences to the console for diagnostics."
+        }
+      ],
+      "title": "Chain halt: `defineDurableKind` not called for tags [asyncFlow]"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12136",
+      "number": 12136,
+      "statements": [
+        {
+          "author": "Issue #12136",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+          "quote": "Add a new Github action that is only triggered."
+        },
+        {
+          "author": "Issue #12136",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+          "quote": "It takes a package name and a script target (e.g. `portfolio-deploy`, `deploy-devnet`)"
+        },
+        {
+          "author": "Issue #12136",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+          "quote": "It gets the same JS environment as the test jobs"
+        },
+        {
+          "author": "Issue #12136",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+          "quote": "It runs the command in that environment, capturing all logs and the build artifacts"
+        },
+        {
+          "author": "Issue #12136",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+          "quote": "It outputs in the job log what to do next (take the artifacts to https://cosgov.org/, etc)"
+        }
+      ],
+      "title": "Github workflow to create an Endo bundle for publishing to the chain"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12134",
+      "number": 12134,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12134",
+          "quote": "User should see the success screen after submitting transaction once a flow ID is available."
+        },
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12134#issuecomment-3492302880",
+          "quote": "YDS will no longer try to handle transactions/offers that don't result in a flow key."
+        },
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12134#issuecomment-3492302880",
+          "quote": "The contract now publishes the flowKey in the offerResult for all but makeOpenPortfolioInvitation."
+        }
+      ],
+      "title": "Change Logic on When UI Displays Success Screen After User Submits Transaction"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12131",
+      "number": 12131,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12131",
+          "quote": "The initial design, to automatically try to unwind, doesn't work enough of the time to merit the complexity."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12131",
+          "quote": "retry in 10min?"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12131",
+          "quote": "suggest the user rebalance?"
+        }
+      ],
+      "title": "respond to errors in ymax flows"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12126",
+      "number": 12126,
+      "statements": [
+        {
+          "author": "Issue description",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12126",
+          "quote": "Planner detects the dead connection and either reconnects or exits so a supervisor can restart it."
+        },
+        {
+          "author": "Issue description",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12126",
+          "quote": "Processing should resume after network returns."
+        }
+      ],
+      "title": "Planner hangs after network disconnect"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12116",
+      "number": 12116,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12116",
+          "quote": "Make sure a3p HEAD is up to date with ymax deployments on chain"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12116",
+          "quote": "In a ymax-planner test spin up the chain and verify it works"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12116",
+          "quote": "OR as part of `z:acceptance` spin up ymax-planner and test it"
+        }
+      ],
+      "title": "test ymax-planner against the HEAD of A3p"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12114",
+      "number": 12114,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12114",
+          "quote": "contract: in openPortfolio, if there's a Deposit, use `executePlan` to coordinate with planner"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12114",
+          "quote": "prohibit steps, since they're ignored"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12114",
+          "quote": "UI: leave steps out of open portfolio offers, even in case of Deposit"
+        }
+      ],
+      "title": "create+deposit user flow regressed due to single-flow"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12111",
+      "number": 12111,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12111",
+          "quote": "Compare against baseline `wrapRemoteMarshallerDirectSend`"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12111",
+          "quote": "Compare cache using Map instead of WeakMap"
+        }
+      ],
+      "title": "perf test wrapped marshaller"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12109",
+      "number": 12109,
+      "statements": [
+        {
+          "author": "Issue #12109",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+          "quote": "the `marshaller` provided in args to orchestration contracts when using `withOrchestration` should be a wrapped marshaller instead of the original remote board marshaller"
+        },
+        {
+          "author": "Issue #12109",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+          "quote": "Adapt the types of `withOrchestration`"
+        },
+        {
+          "author": "Issue #12109",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+          "quote": "Pass the wrapped marshaller created in `withOrchestration` when calling the contract function"
+        },
+        {
+          "author": "Issue #12109",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+          "quote": "update existing orchestration contracts to no longer do their own wrapping"
+        },
+        {
+          "author": "Issue #12109",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12109",
+          "quote": "update tests"
+        }
+      ],
+      "title": "withOrchestration should provide wrapped marshaller to contract"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12108",
+      "number": 12108,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12108",
+          "quote": "Add core proposal in upgrade handler, or submit a core eval"
+        }
+      ],
+      "title": "Upgrade smart-wallet to pick up board optimization"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12090",
+      "number": 12090,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12090",
+          "quote": "#12045 introduces a new `TxType.IBC_FROM_REMOTE` type in `pendingTxs`, and those should be tracked off-chain via the resolver."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12090",
+          "quote": "There is not enough on-chain information to know when they have completed, since the traffic was initiated on a non-Agoric chain."
+        }
+      ],
+      "title": "Make the Resolver settle `portfolio-contract` `TxType.IBC_FROM_REMOTE` transactions"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12079",
+      "number": 12079,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12079",
+          "quote": "Move it to `@agoric/client-utils`."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12079",
+          "quote": "That package has a build step already so write it with `.ts` syntax."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12079",
+          "quote": "Consider also extending the regular `CapData` type to have a second type parameter (after `slot` type) for the type of what you get after decoding."
+        }
+      ],
+      "title": "make LegibleCapData available outside the SDK"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12077",
+      "number": 12077,
+      "statements": [
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3381263594",
+          "quote": "Perhaps we should use Alchemy SDK"
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3405813399",
+          "quote": "Use `WebSocketProvider` for all chains - eliminates both the filter subscription uncertainty and polling gap risks."
+        }
+      ],
+      "title": "CCTP live watcher failed intermittently while lookback succeeded"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12068",
+      "number": 12068,
+      "statements": [],
+      "title": "`endo-branch` no longer works"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12053",
+      "number": 12053,
+      "statements": [],
+      "title": "Ymax Create Portfolio UI - Fixes Needed"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12048",
+      "number": 12048,
+      "statements": [
+        {
+          "author": "frazarshad",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12048",
+          "quote": "\"Verifying and Publishing\" the contract is something we should look into for the future when deploying contracts"
+        }
+      ],
+      "title": "deployed EVM contracts hard to debug: not verified"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12046",
+      "number": 12046,
+      "statements": [
+        {
+          "author": "Issue description",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12046",
+          "quote": "Zoe should terminate the zygote that didn't fully come to life"
+        }
+      ],
+      "title": "Zoe leaves zygote vat running when contract start fails"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12043",
+      "number": 12043,
+      "statements": [],
+      "title": "Support for `Base` and `Optimism` Missing from ymax Graph"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12032",
+      "number": 12032,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12032",
+          "quote": "On possibility is that u22 started producing trimmed base64 strings (possibly in responses), and some UI code is choking on it."
+        }
+      ],
+      "title": "UI compat with u22 (cosmos 0.50)"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12021",
+      "number": 12021,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+          "quote": "`gasEstimates.Wallet` should be split into different values for different operations on the Wallet contract."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+          "quote": "It also might be the case that this value differs for different chains according to the axelar team. we also need to verify that"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+          "quote": "The comments for `gasLimitEstimates` should also be updated to indicate how we have come to the decision to use these values"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+          "quote": "for better usage of gas resources, we should have specific values for each operation."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3362188882",
+          "quote": "let's please capture the tx hashes of the transactions where we got the data above."
+        },
+        {
+          "author": "abad-agoric",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3428365636",
+          "quote": "This protects us from having Axelar charge us outrageous fees."
+        },
+        {
+          "author": "abad-agoric",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3428365636",
+          "quote": "But we need to make sure we don't make the estimates too tight."
+        }
+      ],
+      "title": "Use different gas limits for different operations"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12020",
+      "number": 12020,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12020",
+          "quote": "Use gas estimation API for estimation of EVM -> Agoric tx fees instead of using a harcoded value"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12020",
+          "quote": "we need to verify that it will be accurate for our usecases"
+        }
+      ],
+      "title": "Use gas estimation API instead of hardcoded gas"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12018",
+      "number": 12018,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12018",
+          "quote": "The Factory contract should emit events whenever a failure occurs."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12018",
+          "quote": "These events should include failure messages that explain which contract call failed and why."
+        }
+      ],
+      "title": "Factory contract failures take too long to detect"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12011",
+      "number": 12011,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12011",
+          "quote": "Move most or all of type-guards.ts into portfolio-api, which does get published in each master push as `dev`."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12011",
+          "quote": "Also exported the `uusdn` denom (USDN.base in https://github.com/Agoric/agoric-sdk/pull/12075) so other packages can import that and be sure they're using the denom the contract is working with."
+        }
+      ],
+      "title": "move external API of portfolio-contract into portfolio-api"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/12002",
+      "number": 12002,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/12002",
+          "quote": "The planner's search range is: From the time the pending transaction was posted on vstorage Until the latest block published on the EVM chain at the moment the planner started."
+        }
+      ],
+      "title": "resolver fails to resolve pending transaction if it completes after planner startup"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11994",
+      "number": 11994,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+          "quote": "Implement `connection.sendWithMeta(...): Vow<{ result: Vow<Bytes>, meta: Record<string, any> }>` as part of the Network API."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+          "quote": "Have the `agoric-sdk/vats/src/ibc.js` expose its sequence number in the returned `const meta = { traffic: [{ src: ['ibc', portID, channelID],  dst: ['ibc', portID, channelID], seq: sequence }] }`"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+          "quote": "Create a new `IcaAccountKit['account']['executeEncodedTxWithMeta']` method, using `sendWithMeta`,"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+          "quote": "Use that in `CosmosOrchestrationAccountKit['executeEncodedTxWithMeta']`, postprocessing the returned `meta` to inject the CaipChainId"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+          "quote": "This will take a coordinated vat upgrade to accomplish with careful attention to backward compatibility, since `vat-ibc`, `vat-network`, and `vat-orchestration` will all be affected."
+        }
+      ],
+      "title": "Implement and plumb IcaAccount['executeEncodedTxWithMeta']"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11993",
+      "number": 11993,
+      "statements": [
+        {
+          "author": "Issue #11993",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11993",
+          "quote": "Elide comments `elideComments: true` option for `bundleSource` by default, especially for any code bundled by the chain software (core proposals, kernel bundles, etc.)"
+        },
+        {
+          "author": "Issue #11993",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11993",
+          "quote": "Plumb a option into every call to `bundleSource` or change the default to true in `bundleSource` itself."
+        }
+      ],
+      "title": "Consider eliding comments by default from bundles"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11987",
+      "number": 11987,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11987#issuecomment-3335807410",
+          "quote": "the flow from the UI just waits for the steps to be provided by the planner"
+        }
+      ],
+      "title": "ymax contract coordinates withdraws between UI and planner"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11983",
+      "number": 11983,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11983",
+          "quote": "When the parent issue (#11981) is solved, reenable the `yarn test:staking` part of multichain-testing CI."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11983",
+          "quote": "Change `agoric-sdk/.github/workflows/multichain-e2e` back to its original form."
+        }
+      ],
+      "title": "Reenable multichain-testing `yarn test:staking`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11982",
+      "number": 11982,
+      "statements": [
+        {
+          "author": "Issue #11982",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11982",
+          "quote": "In `agoric-sdk/.github/workflows/multichain-e2e.yml` disable the condition by adding `false &&` as well as a comment about when to reenable:"
+        }
+      ],
+      "title": "Disable multichain-testing `yarn test:staking` temporarily"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11981",
+      "number": 11981,
+      "statements": [],
+      "title": "Multichain `test:staking` bundle is too large to upload"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11979",
+      "number": 11979,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11979",
+          "quote": "For example, prefix `[planner]` or `[resolver]` accordingly to each log line"
+        }
+      ],
+      "title": "ymax-planner should differentiate planner and resolver logs"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11976",
+      "number": 11976,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11976",
+          "quote": "For example, have ymax-planner log out the git hash would be helpful in determine what version is running"
+        }
+      ],
+      "title": "ymax-planner should have some indication of what version of code it's running in the logs"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11966",
+      "number": 11966,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11966",
+          "quote": "allow resolver clients invoke the `settleTransaction` method directly."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11966",
+          "quote": "When all clients have migrated, we can eliminate `invitationMakers`."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11966",
+          "quote": "The offer result from the `makeResolverInvitation` handler should be the `service` facet that has the `settleTransaction` method."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11966#issuecomment-3342158489",
+          "quote": "first add `invokeEntry` support, then later remove `invitationMakers` support after all the clients are up to speed"
+        }
+      ],
+      "title": "optimize ymax resolver submissions using invokeEntry rather than zoe offers"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11960",
+      "number": 11960,
+      "statements": [
+        {
+          "author": "frazarshad",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11960#issuecomment-3311714075",
+          "quote": "This discrepancy does not exist for other chains, leading us to use `USDC A_TOKEN` addresses from this registry instead of `USDCn A_TOKEN` addresses"
+        }
+      ],
+      "title": "Double check the denom for Aave"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11958",
+      "number": 11958,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+          "quote": "client process keeps a sequence number"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+          "quote": "Retrieve the sequence number from API (query auth account - find corresponding cosmjs code)"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+          "quote": "Increment on each send."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11958#issuecomment-3312879416",
+          "quote": "If there's any sequence number issue, retrieve again"
+        }
+      ],
+      "title": "ymax-planner: resolver shows `account sequence mismatch` error when resolving multiple transactions at once"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11957",
+      "number": 11957,
+      "statements": [],
+      "title": "Connect Wallet"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11954",
+      "number": 11954,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11954",
+          "quote": "It should instead behave more like e.g. [@agoric/orchestration](../tree/master/packages/orchestration), which is fundamentally still JS but includes .ts files in src/ for types."
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11954#issuecomment-3795335788",
+          "quote": "When that's possible we could refactor `client-utils` to have 2 sides: code gen and other code, and even consider checkin the codegen in source control."
+        }
+      ],
+      "title": "Changes to package \"client-utils\" are not visible without compilation"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11948",
+      "number": 11948,
+      "statements": [
+        {
+          "author": "Issue #11948",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11948",
+          "quote": "`agd build` and possibly more mundane `yarn install` should default to an immutable lockfile, with a clear / easy process for developers to update dependencies and refresh the lockfile when needed."
+        },
+        {
+          "author": "Issue #11948",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11948",
+          "quote": "Either using [`enableImmutableInstalls`](https://yarnpkg.com/configuration/yarnrc#enableImmutableInstalls) in `yarnrc.yml` or sprinkling a few `--immutable` for scripts that invoke `yarn install` where possible."
+        },
+        {
+          "author": "Issue #11948",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11948",
+          "quote": "If the former, the places that do not support immutable or require changing the lockfile would need to switch to using `--no-immutable` or using `YARN_ENABLE_IMMUTABLE_INSTALLS=false`"
+        }
+      ],
+      "title": "Make immutable install the default"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11945",
+      "number": 11945,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11945",
+          "quote": "Consider implementing one of the following optimizations: Batching: Group transactions with similar timestamps and scan once"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11945",
+          "quote": "Consider implementing one of the following optimizations: Caching: Cache scan results and reuse for transactions with overlapping time windows"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11945",
+          "quote": "Consider implementing one of the following optimizations: Shared State: Maintain a shared scanning context across transaction processing"
+        }
+      ],
+      "title": "ymax-planner: optimize blockchain scanning by sharing state across transactions"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11933",
+      "number": 11933,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11933",
+          "quote": "Deploy factory contracts on the following:"
+        },
+        {
+          "author": "abad-agoric",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3383339232",
+          "quote": "Can you please update the list of where we've deployed factory contracts?"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11933#issuecomment-3386244824",
+          "quote": "Ideally record the address of the contract and the date/time it was installed."
+        }
+      ],
+      "title": "Deploy Ymax Factory Contracts on Supported EVM Chains"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11924",
+      "number": 11924,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "Orchestration API methods (like `LCA.transfer<T>(...) => PromiseVow<T>`) that can send off-chain traffic will accept an optional `progressTracker` used to track activity updates when they happen."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "The core idea is to fulfill `ProgressReport`s as they unfold, so that a client can publish the updates it needs in a timely matter, even if the final result is slow to settle."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "For Orchestration, the conventional `activity` record contains `{ traffic: Array<MetaTrafficEntry>, }`"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "The portfolio flows create a fresh `progressTracker` for the `apply`, `makeAccount` (though not yet `bootstrap`) phases, and they use `reduceProgressReports` with a callback that converts `MetaTrafficEntry[]` to `pendingTxs` published in vstorage."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "The YDS is intended to retrieve the traffic metadata and query external APIs for each supported chain src/dst/non-pending seq transaction to determine the progress of that step."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "If the on-chain Orchestration operations cannot determine their `result`, (like `ICA.transfer(...)`, which tracks the endpoint and sequence number, but has no inexpensive way to detect when the acknowledgement reaches the remote chain), then a new storage node is added with an appropriate `TxType` to `pendingTxs.tx${N}`."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11924",
+          "quote": "The off-chain Resolver is intended to fulfil these `pendingTxs`."
+        }
+      ],
+      "title": "Track network traffic in portfolio-contract vstorage"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11923",
+      "number": 11923,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303",
+          "quote": "sendWithMeta(packetData, opts); difference from send(...) is: it returns PromiseVow<{ result: PromiseVow<Bytes>, meta: Record<string, any> }>"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303",
+          "quote": "This would enable a OrchAccount.transferWithMeta() where we'd expect { result, meta: { seq: 3, ... } }"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303",
+          "quote": "stretch goal: executeEncodedTxWithMeta for things like depositForBurn"
+        }
+      ],
+      "title": "expose IBC sequence from OrchAccount.transfer() result"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11911",
+      "number": 11911,
+      "statements": [
+        {
+          "author": "Issue #11911",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11911",
+          "quote": "We want to make sure that agoric-sdk docker images are stable regardless of the current dirty state of the local repo."
+        },
+        {
+          "author": "Issue #11911",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11911",
+          "quote": "Aka the build artifact should only come from inside the docker image."
+        }
+      ],
+      "title": "Restore docker image didn't change check"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11908",
+      "number": 11908,
+      "statements": [],
+      "title": "incorporate figma design"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11905",
+      "number": 11905,
+      "statements": [
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11905#issuecomment-3269696524",
+          "quote": "We may need a way for it to resolve historical logs as well."
+        },
+        {
+          "author": "LuqiPan",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11905#issuecomment-3271473220",
+          "quote": "We need to solve the lookback for:\n\n- [ ] Axelar GMP txns\n- [ ] CCTP(token transfer) to EVM chains\n- [ ] CCTP(token transfer) to Noble chains"
+        }
+      ],
+      "title": "Resolver won't Resolve Tx from the Past"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11901",
+      "number": 11901,
+      "statements": [],
+      "title": "Implement UI differences from figma"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11900",
+      "number": 11900,
+      "statements": [],
+      "title": "Posthog Feedback Tool"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11899",
+      "number": 11899,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11899",
+          "quote": "Add a feature flag controlled via Posthog that will allow us to hide the \"Optimizations\" section from the Dashboard."
+        }
+      ],
+      "title": "Add Posthog Feature Flag to Hide Optimizations from Dashboard"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11898",
+      "number": 11898,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11898",
+          "quote": "Incorporate posthog into the frontend and verify that we can post events and see them in the dashboard"
+        },
+        {
+          "author": "samsiegart",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11898#issuecomment-3271512693",
+          "quote": "Implementing the actual events as specified will be done in a future issue (after spec is complete)."
+        }
+      ],
+      "title": "spike: posthog events"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11896",
+      "number": 11896,
+      "statements": [],
+      "title": "`pack and install xsnap` test fails on version bumps"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11891",
+      "number": 11891,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11891",
+          "quote": "The portfolio contract currently processes Axelar GMP (General Message Passing) transactions based solely on `memo` content without verifying the sender address."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11891",
+          "quote": "Contract processes `receiveUpCall` from what it believes is Axelar."
+        }
+      ],
+      "title": "Missing GMP Sender Address Verification Allows Transaction Spoofing"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11886",
+      "number": 11886,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11886",
+          "quote": "If there is no error message, the input should be treated as successful."
+        }
+      ],
+      "title": "local-chain-account: `parseInboundTransferWatcher` fails even when no error"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11880",
+      "number": 11880,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11880",
+          "quote": "Make some context helpers for producing the correct bridge inbound messages."
+        }
+      ],
+      "title": "support CCTP transactions in RunUtils tests"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11878",
+      "number": 11878,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11878",
+          "quote": "A better approach is to watch each block directly."
+        }
+      ],
+      "title": "ymax-planner: optimize noble-watcher to use block-based watching instead of polling"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11874",
+      "number": 11874,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11874#issuecomment-3250358690",
+          "quote": "I'd prefer to see this work organized under relevant features / bugs."
+        }
+      ],
+      "title": "ymax-planner needs testing against mocked external services"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11862",
+      "number": 11862,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11862#issuecomment-3245903446",
+          "quote": "We should be able to have a single flow step for Eth -> Agoric as well"
+        }
+      ],
+      "title": "ymax-planner should provide withdraw step from Eth -> Agoric (using NFA)"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11861",
+      "number": 11861,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11861",
+          "quote": "We should capture additional metadata from the execution to improve debugging, and analytics."
+        }
+      ],
+      "title": "ymax:  capture additional tx metadata during resolution"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11860",
+      "number": 11860,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11860",
+          "quote": "Instead of creating a new listener for every pending transaction: Have one listener per supported chain."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11860",
+          "quote": "That listener would listen events on: The USDC contract for CCTP transfers. The Axelar gateway contract for GMP transactions."
+        }
+      ],
+      "title": "ymax-planner: optimize transaction watcher for high-volume scenarios"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11853",
+      "number": 11853,
+      "statements": [
+        {
+          "author": "Issue #11853",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+          "quote": "Update the **remote wallet contract** to emit an **identifier (ID)** upon successfully deploying funds."
+        },
+        {
+          "author": "Issue #11853",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+          "quote": "This identifier should also be known to Agoric."
+        },
+        {
+          "author": "Issue #11853",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+          "quote": "The `txId` seems like the best fit here."
+        },
+        {
+          "author": "Issue #11853",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+          "quote": "By tying these txIds to the emitted ID from the remote wallet contract logs, we can reconcile pending GMP transactions with actual Axelar resolutions."
+        }
+      ],
+      "title": "ymax: GMP transaction resolution tracking via Axelar logs and Agoric txId linkage"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11851",
+      "number": 11851,
+      "statements": [
+        {
+          "author": "Issue #11851",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11851",
+          "quote": "They should be hardened."
+        }
+      ],
+      "title": "Security Hazard (not vulnerability): `makeTracer` returns unfrozen tracers."
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11850",
+      "number": 11850,
+      "statements": [
+        {
+          "author": "erights",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11850#issuecomment-3288924204",
+          "quote": "ses-ava is in a position to restore the obsolete assumption -- to provide some kind of config option to suppress normal output via `t.log` when the test is successful."
+        }
+      ],
+      "title": "Is `makeTracer`'s `'verbose'` option based on an obsolete ava assumption?"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11849",
+      "number": 11849,
+      "statements": [
+        {
+          "author": "@dckc, @turadg, @dtribble",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+          "quote": "adding a `.sub(prefixStep)` method to tracers"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+          "quote": "`sub(prefixStep)` would return a new tracer with `prefixStep` added on as an additional prefix."
+        },
+        {
+          "author": "@dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+          "quote": "`sub` should also take the same optional second argument that `makeTracer` takes."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+          "quote": "If `makeTracer`'s `enable argument is omitted, it should continue defaulting to `true` as it current does."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+          "quote": "If `sub`'s enable argument is omitted, it should default the its parent's `enable` setting."
+        }
+      ],
+      "title": "Add a `trace.sub(prefixStep, subEnable = enable)` method for logging prefix paths."
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11848",
+      "number": 11848,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11848",
+          "quote": "So I think getting rid of `debugCount` completely is also an acceptable observable change."
+        }
+      ],
+      "title": "The `debugCount` from `makeTracer` is visual noise that should be removed."
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11847",
+      "number": 11847,
+      "statements": [
+        {
+          "author": "issue author",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11847",
+          "quote": "So any such acceptance test should instead be written using `optLog?.log`"
+        }
+      ],
+      "title": "`makeTracer`'s `optLog` recognition breaks on `undefined` or `null`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11846",
+      "number": 11846,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11846",
+          "quote": "Any of these that we keep, we should change to start their visible counting at `1`."
+        }
+      ],
+      "title": "`makeTracer` starts both counters at `2`, likely accidentally."
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11845",
+      "number": 11845,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11845",
+          "quote": "Rather, I hope to eventually enhance the ses causal `console` so it can *safely* do everything we needed tracers to do, but with a different API."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11845",
+          "quote": "At that point we can deprecate `makeTracer` and refactor its uses to avoid these hazards."
+        }
+      ],
+      "title": "Security Hazard (not vulnerability): `makeTracer` breaches isolation"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11844",
+      "number": 11844,
+      "statements": [
+        {
+          "author": "erights",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11844",
+          "quote": "We (at least @michaelfig and I) hope to eventually update `@jessie-check` so that it enforces the full Jessie static safety rules."
+        },
+        {
+          "author": "erights",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11844",
+          "quote": "Ideally it would have the form of `@ts-ignore` and `@ts-expect-error`, so `@jessie-ignore` and `@jessie-expect-error`."
+        },
+        {
+          "author": "michaelfig",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306",
+          "quote": "`@jessie-check` should remain only advisory."
+        },
+        {
+          "author": "michaelfig",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306",
+          "quote": "Highly strict parsing of only the Jessie subset with conformance to the Jessie static rules, with absolutely no \"ignore-me\" annotations, will be accomplished via the `@jessie.js/parse`-based Jessie implementation."
+        },
+        {
+          "author": "michaelfig",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306",
+          "quote": "This will be enabled via the `'use jessie';` directive (much like `'use strict';`), which will unconditionally reject non-Jessie syntax and violated static rules."
+        }
+      ],
+      "title": "Security Hazard (not vulnerability): `@jessie-check` does not yet flag even trivial static mutable state."
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11842",
+      "number": 11842,
+      "statements": [
+        {
+          "author": "Issue title",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11842",
+          "quote": "ymax-planner should avoid conflicting plans when a new deposit comes in before transfer of old deposits"
+        }
+      ],
+      "title": "ymax-planner should avoid conflicting plans when a new deposit comes in before transfer of old deposits"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11840",
+      "number": 11840,
+      "statements": [
+        {
+          "author": "Issue title",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11840",
+          "quote": "ymax-planner should log errors rather than crashing"
+        }
+      ],
+      "title": "ymax-planner should log errors rather than crashing"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11837",
+      "number": 11837,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11837",
+          "quote": "In the `settleCctpTransaction` function of `resolver.exo.ts`, we still need to handle the case if status of the transaction is \"timeout\""
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11837",
+          "quote": "This will require some discussion as to what to do next after a timeout occurs. should the transaction be considered failed or should we attempt to retry looking for the transaction completion"
+        }
+      ],
+      "title": "ymax: handle timeout case in resolver"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11834",
+      "number": 11834,
+      "statements": [
+        {
+          "author": "Issue author",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11834",
+          "quote": "Could we use `defineCausalConsoleFromLogger` instead to build an XS causal console?"
+        }
+      ],
+      "title": "Could we use `defineCausalConsoleFromLogger` instead to build an XS causal console?"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11831",
+      "number": 11831,
+      "statements": [
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+          "quote": "Example: `gmp-status.ts` currently watches GMP transactions but should be renamed to `gmp-watcher.ts`."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+          "quote": "If so, import and use them instead of maintaining our own definitions."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+          "quote": "Consolidate/eliminate duplication to simplify maintenance."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+          "quote": "Extend logic to also validate the **token address** (e.g., ensure it's the correct USDC contract)."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+          "quote": "Update the config to include relevant addresses for **all supported EVM chains** in the orchestration layer."
+        }
+      ],
+      "title": "ymax-planner: cleanup & refactor from PR #11752 (naming, axelar types, cctp config)"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11828",
+      "number": 11828,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+          "quote": "GMP should be its own abstraction layer that exposes a GMP-style call which resolves only when the end-to-end operation is acknowledged, not merely when the IBC packet is relayed."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+          "quote": "Implement a GMP invocation that: Sends the message over the current transport (Axelar today; Hyperlane or others in future). Holds a promise that resolves only on ack delivered by a resolver service."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+          "quote": "Maintain a pending-vows table keyed by message/trace ID."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+          "quote": "On ack from the resolver, resolve the corresponding vow."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828",
+          "quote": "Callers use the GMP API; they do not call lca.transfer() directly for multi-step flows."
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+          "quote": "Instead of creating a listener per pending transaction/account, we can run a single subscription to AxelarGateway events and match by messageId:"
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+          "quote": "Subscribe once to AxelarGateway execution events."
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+          "quote": "For each event, extract messageId and outcome (success/failure)."
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11828#issuecomment-3226830805",
+          "quote": "If messageId \u2208 our pending set, resolve/reject the corresponding vow and remove it from the table."
+        }
+      ],
+      "title": "Add GMP abstraction layer over transfer with end-to-end ack semantics"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11824",
+      "number": 11824,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11824",
+          "quote": "we will need an aggregate command to send multiple transactions for chunked bundles in order to complete #11634"
+        }
+      ],
+      "title": "Revert `agoric publish` CLI to shell out to `agd` for keychain management"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11823",
+      "number": 11823,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11823",
+          "quote": "Add support for submitting large bundles over multiple transactions using chunked bundles agd support."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11823",
+          "quote": "This requires reverting `agoric publish` to shell out to `agd` for Ledger key management"
+        }
+      ],
+      "title": "Command line support for publishing large bundles in chunks"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11822",
+      "number": 11822,
+      "statements": [
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11822#issuecomment-3836939406",
+          "quote": "Let's keep this open until we can integration test it with the finished/landed on-chain support."
+        }
+      ],
+      "title": "Cosgov support for sending chunked bundles and signing multiple transactions"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11821",
+      "number": 11821,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11821",
+          "quote": "Support Cosmic Swingset message types for submitting bundles in chunks that are assembled by agd and passed to the Swingset controller as a single bundle."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11821",
+          "quote": "Account for deadline in both time and block height."
+        }
+      ],
+      "title": "Chain support for receiving chunked bundles"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11817",
+      "number": 11817,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11817",
+          "quote": "Resolve `previousOfferId` by searching `invitationMakersOffer` for the correct entry instead of assuming index 0."
+        }
+      ],
+      "title": "ymax-planner: ensure resolver correctly derives previousOfferId from invitationMakers"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11813",
+      "number": 11813,
+      "statements": [
+        {
+          "author": "Issue #11813",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11813",
+          "quote": "Run `yarn codegen` in both `cosmic-proto` and `client-utils` (at least until https://github.com/Agoric/agoric-sdk/issues/11763), and check whether the working tree is dirty."
+        }
+      ],
+      "title": "CI should catch outdated codegen code"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11805",
+      "number": 11805,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11805",
+          "quote": "I think we will want two fields: * `policyVersion`, incremented by the contract every time the user sends a transaction that the planner should respond to (rebalance/open new position/adjust target allocation/etc.) and referenced by the planner in outbound transactions (analogous to [HTTP If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#name-conditional-requests)) * `rebalanceCount` (_the count of acknowledged submissions [from the planner] associated with the current `policyVersion`_), reset to 0 by the contract when incrementing `policyVersion` and incremented by the contract when accepting transactions from the planner, and used to reject stale transactions (also used by the planner to detect when it doesn't need to submit a new plan)"
+        }
+      ],
+      "title": "portfolio shape change needed by engine - policyVersion"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11804",
+      "number": 11804,
+      "statements": [
+        {
+          "author": "Issue author",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11804",
+          "quote": "disallowing multiple pending txs to a given chain with a given amount could potentially be an intended feature IMO"
+        }
+      ],
+      "title": "Ymax CCTP tx Settlement can't Register Mutliple tx with same ID"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11803",
+      "number": 11803,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11803",
+          "quote": "The Factory contract must emit subscription IDs in its events to enable proper transaction tracing and matching by the ymax planner."
+        }
+      ],
+      "title": "ymax-planner: Factory contract should emit subscriptionId"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11802",
+      "number": 11802,
+      "statements": [
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11802#issuecomment-3375760152",
+          "quote": "Look back mode addresses this problem."
+        }
+      ],
+      "title": "ymax-planner: race conditions in subscription tracking"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11801",
+      "number": 11801,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+          "quote": "The subscription handling code uses a procedural switch statement pattern that should be refactored to use proper object-oriented design."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+          "quote": "CCTPMonitor - handles CCTP subscriptions and ERC-20 transfer watching"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+          "quote": "GMPMonitor - handles GMP subscriptions and Axelar status polling"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+          "quote": "Common SubscriptionMonitor interface with watch() method"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11801",
+          "quote": "Registry pattern to map subscription types to monitor instances"
+        }
+      ],
+      "title": "ymax-planner:  refactor subscription handling from procedural switch to object-oriented design"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11800",
+      "number": 11800,
+      "statements": [],
+      "title": "ymax-planner: add timeout and retry handling for pending transactions"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11792",
+      "number": 11792,
+      "statements": [
+        {
+          "author": "Issue #11792",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+          "quote": "remove all uses of `Buffer` and use `Uint8Array` instead"
+        },
+        {
+          "author": "Issue #11792",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+          "quote": "Remove all import {Buffer} from 'node:buffer' imports."
+        },
+        {
+          "author": "Issue #11792",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+          "quote": "Remove all occurrences of the Buffer global."
+        },
+        {
+          "author": "Issue #11792",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+          "quote": "Stop using Buffer-specific methods."
+        },
+        {
+          "author": "Issue #11792",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11792",
+          "quote": "Replace Buffer reading/writing methods, like [Buffer#readInt32BE()](https://nodejs.org/api/buffer.html#bufreadint32beoffset), with [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView)."
+        }
+      ],
+      "title": "replace Buffer with Uint8Array"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11791",
+      "number": 11791,
+      "statements": [
+        {
+          "author": "issue-author",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11791",
+          "quote": "What we want to do is instead prune this node from `agoricNames.ymax0.pendingTxs`"
+        }
+      ],
+      "title": "Prune published cctp transactions node once they are successful"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11789",
+      "number": 11789,
+      "statements": [
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225181333",
+          "quote": "Something to try: update Yarn to latest (4.9.4)"
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11789#issuecomment-3225596165",
+          "quote": "Wondering if specifying a `**/yarn.lock` glob for `cache-dependency-path` option to `setup-node` would work"
+        }
+      ],
+      "title": "yarn run flake node_modules state file in test-all-packages"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11788",
+      "number": 11788,
+      "statements": [
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3234495999",
+          "quote": "This test is currently not required so it's just causing noise."
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11788#issuecomment-3282121601",
+          "quote": "Let's disable for now: #11922"
+        }
+      ],
+      "title": "flake test-multichain-e2e / Orchestration Queries - Hermes / Multichain E2E (yarn test:queries)"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11787",
+      "number": 11787,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11787",
+          "quote": "Decide on the deployment strategy for the changes in https://github.com/Agoric/agoric-sdk/pull/11785 on **devnet**."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11787",
+          "quote": "Core eval or use `ymaxController` instead?"
+        }
+      ],
+      "title": "Devnet Deployment for ETH L1 support"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11786",
+      "number": 11786,
+      "statements": [
+        {
+          "author": "Issue #11786",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11786",
+          "quote": "contract uses `makeOnce` to to not lose state"
+        }
+      ],
+      "title": "ymax resolver loses state across incarnations"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11782",
+      "number": 11782,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3469711295",
+          "quote": "reject plan that results in CCTP transfer of < $1"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3469711953",
+          "quote": "reject plan with circular order"
+        }
+      ],
+      "title": "ensure planner steps are consistent with policy"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11781",
+      "number": 11781,
+      "statements": [
+        {
+          "author": "Unknown",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11781",
+          "quote": "use an LCA rather than a seat for operational simplicity"
+        }
+      ],
+      "title": "ymax contract pays for BLD gas/postage"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11780",
+      "number": 11780,
+      "statements": [
+        {
+          "author": "Issue #11780",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11780",
+          "quote": "Migrate to interchainjs for signing"
+        },
+        {
+          "author": "Issue #11780",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11780",
+          "quote": "Migrate to `@hyperweb/telescope` with `useInterchainJs: true, env: 'v-next'`"
+        },
+        {
+          "author": "Issue #11780",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11780",
+          "quote": "Look into what `cosmic-proto` and `client-utils` exports can be replaced with interchainjs exports"
+        }
+      ],
+      "title": "adopt Hyperweb packages"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11779",
+      "number": 11779,
+      "statements": [],
+      "title": "CCTP transfer does not work. noble -> Avalanache Fuji"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11776",
+      "number": 11776,
+      "statements": [
+        {
+          "author": "Issue #11776",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11776",
+          "quote": "the scaledPriceAuthority vats mentioned in #9483 (and their governors) should also be terminated"
+        }
+      ],
+      "title": "Old scaledPriceAuthority vats must be terminated"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11775",
+      "number": 11775,
+      "statements": [
+        {
+          "author": "Issue #11775",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11775",
+          "quote": "the remaining old price_feed vats mentioned in #9483 (and their governors) should also be terminated"
+        }
+      ],
+      "title": "Remaining old price_feed vats must be terminated"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11774",
+      "number": 11774,
+      "statements": [
+        {
+          "author": "issue #11774",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11774",
+          "quote": "we would similarly benefit from a swing-store export"
+        },
+        {
+          "author": "issue #11774",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11774",
+          "quote": "implementing this will likely require changes in [@agoric/synthetic-chain](https://github.com/Agoric/agoric-3-proposals/tree/main/packages/synthetic-chain), because a3p-integration `yarn test` maps to `yarn synthetic-chain test`, which currently ends with [removing the Docker image](https://github.com/Agoric/agoric-3-proposals/blob/e9a710fec16c44305248f9355525f5ce52b68be6/packages/synthetic-chain/src/cli/cli.ts#L187) from which the swing-store would be extracted"
+        }
+      ],
+      "title": "CI workflow \"test-docker-build\" should export a swing-store artifact"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11769",
+      "number": 11769,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11769",
+          "quote": "Release instance will look at `ymax` paths and the staker governed instance"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11769",
+          "quote": "Testing instance looks at `ymax0` and the ymaxControl contract"
+        }
+      ],
+      "title": "deploy 2 yMax Planners in production"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11763",
+      "number": 11763,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11763",
+          "quote": "Make client-utils import from cosmic-proto whatever is already defined there."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11763",
+          "quote": "When creating dependence between the packages, make sure the codegen idempotence check is still correct."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11763",
+          "quote": "Add a post-build step that transforms imports to use extant modules in cosmic-proto and delete the duplicate files."
+        }
+      ],
+      "title": "DRY client-utils with cosmic-proto"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11762",
+      "number": 11762,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11762",
+          "quote": "Bump Typedoc to latest"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11762",
+          "quote": "Opt into a strategy that finds package exports (so we don't have to make a typedoc.json for every package, something that can be forgotten)"
+        }
+      ],
+      "title": "typedoc missing package exports"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11761",
+      "number": 11761,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11761",
+          "quote": "Emit a cosmos event with the action context (blockHeight, txHash, msgIdx) that can be used to query swingset logs when doing a `PushAction`"
+        }
+      ],
+      "title": "Issue a cosmos event any time we queue an action for swingset"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11758",
+      "number": 11758,
+      "statements": [
+        {
+          "author": "Unknown",
+          "link": "https://github.com/Agoric/agoric-sdk/pull/11723#discussion_r2277553290",
+          "quote": "Is there a reason to deviate from the normal convention of HOME=/home/$username?"
+        },
+        {
+          "author": "Unknown",
+          "link": "https://github.com/Agoric/agoric-sdk/pull/11723#discussion_r2277631929",
+          "quote": "seems like a cousin of https://github.com/Agoric/agoric-sdk/blob/d34e615197fd9a78543e25932f995e1084f0aaa6/packages/orchestration/src/utils/gmp.js#L102 ; is there somewhere else they both could live?"
+        },
+        {
+          "author": "Unknown",
+          "link": "https://github.com/Agoric/agoric-sdk/pull/11723#discussion_r2277789797",
+          "quote": "this common *-client.ts code also seems worth DRYing out."
+        }
+      ],
+      "title": "ymax-planner cleanup notes"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11727",
+      "number": 11727,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+          "quote": "Replace `yargs` and `yargs-parser` with Node native functionality"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+          "quote": "Replace `temp` with `tmp` or node Native"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+          "quote": "Replace `minimist` with Node native"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+          "quote": "Replace `n-readlines` with Node native"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+          "quote": "Replace `microtime` with Node native"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+          "quote": "Replace `commander` with `cac`"
+        }
+      ],
+      "title": "remove unnecessary packages"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11717",
+      "number": 11717,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11717",
+          "quote": "Configure instructions for this repository as documented in Best practices for Copilot coding agent in your repository"
+        }
+      ],
+      "title": "\u2728Set up Copilot instructions"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11715",
+      "number": 11715,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11715",
+          "quote": "Convert these files to ESLint v9 flat config format"
+        }
+      ],
+      "title": "convert ESLint configs to flat"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11711",
+      "number": 11711,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11711",
+          "quote": "Revamp the current implementation of the **Execution Engine (EE)** to:\n\n1. **Read pending CCTP transfers from vstorage**.\n2. **Determine the status** (success or failure) of each transfer.\n3. Once a transfer is resolved, **notify the Resolver**, which will then:\n4. **Submit an offer to the contract** to convey the status of the CCTP transfer."
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3164468765",
+          "quote": "I just pushed a commit to switch over to listening for the `MintAndWithdraw` event instead - it seems to reliably fire on every CCTP transfer."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3168247445",
+          "quote": "I suggest taking EE out of the title and description."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11711#issuecomment-3168254388",
+          "quote": "it will invoke the resolver exo."
+        }
+      ],
+      "title": "[ymax]: Execution Engine and Resolver Implementation"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11710",
+      "number": 11710,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "Publish pending CCTP transfer data to **vstorage**, organized per chain."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "This enables the Execution Engine (EE) to track the status of CCTP transfers and inform the Resolver accordingly."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "The exact schema is still under discussion, but for now, it's acceptable to publish the following fields to vstorage for each pending CCTP transfer: - `destinationAddr` \u2013 the recipient address on the remote chain - `amount` \u2013 the amount to be transferred"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "When a CCTP transfer is initiated, the transfer data is published to vstorage."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "The Execution Engine (EE) reads this data to determine the transfer status."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "Once the transfer is known to be successful or failed, the EE informs the Resolver."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "The Resolver shares this result with the contract."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11710",
+          "quote": "A status update (success or failure) is published by the contract to vstorage to reflect the outcome of the pending transfer."
+        }
+      ],
+      "title": "[ymax]: publish pending CCTP transfers data to vstorage"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11709",
+      "number": 11709,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11709",
+          "quote": "Implement an offerHandler that will be used by the resolver to initiate offers."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11709",
+          "quote": "This handler should allow the resolver to notify the contract that the CCTP transfer to the remote account address was successful and the funds have been received."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11709",
+          "quote": "Once notified, the contract can proceed with deploying the funds to external protocols like Aave or Compound."
+        }
+      ],
+      "title": "[ymax]: OfferHandler to resolve CCTP"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11702",
+      "number": 11702,
+      "statements": [
+        {
+          "author": "Issue #11702",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+          "quote": "Our Node version policy is to support the latest Active and Maintenance LTS."
+        },
+        {
+          "author": "Issue #11702",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+          "quote": "Once Node 24 hits Active, that will require supporting it and allow dropping Node 20."
+        },
+        {
+          "author": "Issue #11702",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+          "quote": "At that time we can drop ts-blank-space because Node 22 and 24 have built-in support for stripping types from `.ts` files."
+        },
+        {
+          "author": "Issue #11702",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+          "quote": "Must not affect chain behavior but testing should verify that."
+        },
+        {
+          "author": "Issue #11702",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+          "quote": "The PR should not merge until Node 24 becomes Active LTS in October, but it can be prepared in advance."
+        }
+      ],
+      "title": "adopt Node 24 and drop Node 20"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11693",
+      "number": 11693,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11693",
+          "quote": "Create a PR to add the correct Axelar gas receiver address for the testnet environment."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11693",
+          "quote": "Pass the Axelar-related addresses from the core eval through `privateArgs` to ensure flexibility and maintainability."
+        }
+      ],
+      "title": "Add Testnet Gas Receiver Address for Axelar Integration"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11692",
+      "number": 11692,
+      "statements": [],
+      "title": "ymax makes a round trip to board for each vstorage update"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11664",
+      "number": 11664,
+      "statements": [],
+      "title": "`lerna-8` hangs forever on macOS"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11663",
+      "number": 11663,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11663",
+          "quote": "The intended operational sequence should be: (1) ICA Account Creation via Axelar \u2192 (2) Asset Transfer to Noble"
+        }
+      ],
+      "title": "Asset Transfer before ICA Creation"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11661",
+      "number": 11661,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11661",
+          "quote": "The EVM-side contract must: **Store the nonce** to prevent reuse and guard against **replay attacks**."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11661",
+          "quote": "The EVM-side contract must: **Emit the nonce in an event** after successful creation of the remote EVM account."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11661",
+          "quote": "Update the EVM contract to persist and emit the `nonce`."
+        }
+      ],
+      "title": "[ymax]: Factory contract should handle nonce"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11651",
+      "number": 11651,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11651",
+          "quote": "The goal is to fill out all the missing contracts in the `packages/portfolio-deploy/src/axelar-configs.js` file."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11651",
+          "quote": "this requires filling out these contracts for all required Eth chains for both mainnet and testnet: - aavePool address - compound pool address - usdc address - aave rewards controller address - compound rewards controller - factory contract - token messenger"
+        },
+        {
+          "author": "LuqiPan",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11651#issuecomment-3133217851",
+          "quote": "Add contract addresses for beefy on 3 chains as well as part of this ticket"
+        }
+      ],
+      "title": "[ymax] add contract addresses for ethereum contracts"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11647",
+      "number": 11647,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3109356030",
+          "quote": "Please, in order to support query from the eth side, add a nonce / seq to the data we send to the proxy contract"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3109356030",
+          "quote": "the next nonce should be in portfolio exo state"
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113709466",
+          "quote": "I'm exploring this flow where `YmaxContract` manages the nonce, publishes to vstorage, and `ExecutionEngine` watches both vstorage and EVM events"
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+          "quote": "The `YmaxContract`: - Generates a new `nonce` (via internal `exo` state). - Captures `startTime` (timestamp when the transaction is made)."
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+          "quote": "The contract publishes a record to vstorage at: `published.agoricNames.ymax.pendingAccounts`"
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+          "quote": "The contract sends an GMP message to the `ProxyContract` on the EVM chain with the `nonce` and the `sender`."
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+          "quote": "Once a match is found, the `ExecutionEngine` resolves the `makeAccount` promise in the `YmaxContract`"
+        },
+        {
+          "author": "rabi-siddique",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+          "quote": "The contract updates the same vstorage record with: - `status: \"resolved\"` - `walletAddress`"
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3114118907",
+          "quote": "a consumer of the nonce via vstorage can look at the block when the nonce was written to vstorage and get an authentic time from that"
+        }
+      ],
+      "title": "[ymax] use events + offchain rather than txs to get info from EVM back to Agoric"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11646",
+      "number": 11646,
+      "statements": [],
+      "title": "[ymax]: Axelar GMP: Transactions show success on Axelarscan but contract calls not executed"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11643",
+      "number": 11643,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11643",
+          "quote": "The user should be able to pass a flag while withdrawing that tells the remote account to claim rewards before withdrawing."
+        }
+      ],
+      "title": "[ymax] claim rewards on Aave and Compound"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11642",
+      "number": 11642,
+      "statements": [],
+      "title": "kernel panic with transcript archive and vat termination"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11641",
+      "number": 11641,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11641",
+          "quote": "deposit, withdraw, and claim rewards on beefy"
+        }
+      ],
+      "title": "[ymax] support for beefy"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11639",
+      "number": 11639,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11639",
+          "quote": "Embed the logic to support arbitrary EVM contract calls via `offerArgs` in the relevant portfolio contract flows."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11639",
+          "quote": "Add necessary tests to ensure the new functionality works as expected."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11639",
+          "quote": "Schema should allow passing parameters to indicate: Whether to create a remote EVM account Or invoke a contract on the EVM chain"
+        }
+      ],
+      "title": "Allow arbitrary EVM contract calls via offerArgs"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11638",
+      "number": 11638,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+          "quote": "Find a way to not no longer have to patch node-fetch."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+          "quote": "drop cross-fetch from tendermint-rpc"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+          "quote": "use require(esm) (part of Node 22 and backported to Node 20)."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+          "quote": "PR up to cross-fetch to support ESM (node-fetch v3)"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+          "quote": "make an `@endo/cross-fetch` that is SES-compatible"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+          "quote": "make an agoric-labs fork and use a package import service to resolve it as a package"
+        }
+      ],
+      "title": "remove the need to patch node-fetch"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11636",
+      "number": 11636,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11636",
+          "quote": "Move the fast-usdc-deploy package into its on job in CI."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11636",
+          "quote": "Add a new job to the test-all-packages workflow for the one package (as `test-cosmic-swingset` does) and remove it from quick2."
+        }
+      ],
+      "title": "move fast-usdc-deploy package test into its own job"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11634",
+      "number": 11634,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+          "quote": "We'll add RPC handlers to the chain for accepting bundles in chunks, collecting them across a number of transaction within a window of blocks."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+          "quote": "The chain will forget chunks if they are not fully assembled within their deadline."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+          "quote": "We will adapt the web (cosgov) and CLI (agd, via agoric CLI shelling out to agd) to submit a bundle over multiple signed transactions."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+          "quote": "We must take care to forget chunks after their assembly deadline to avoid indefinite retention or denial of service."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11634",
+          "quote": "This will require a chain software upgrade to deploy."
+        },
+        {
+          "author": "toliaqat",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11634#issuecomment-3202113268",
+          "quote": "We should focus on one client (cosgov vs cli) and ship it first, and then add other clients later."
+        }
+      ],
+      "title": "Mitigate RPC size limit for publishing bundles"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11614",
+      "number": 11614,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3084373400",
+          "quote": "I'd rather supply an API for iterating over blocks."
+        },
+        {
+          "author": "kriskowal",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3084842953",
+          "quote": "I agree we should deprecate it."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3085038705",
+          "quote": "An API that yields each block's info would at least give the caller something before blowing up."
+        }
+      ],
+      "title": "Vstorage client utility misreports values in non-chronological order"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11613",
+      "number": 11613,
+      "statements": [
+        {
+          "author": "Issue #11613",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11613",
+          "quote": "Given an address, a CoreEval can get a promise for a depositFacet without `namesByAddressAdmin`."
+        }
+      ],
+      "title": "getting depositFacet in advance of provisioning requires excess authority"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11605",
+      "number": 11605,
+      "statements": [
+        {
+          "author": "Issue #11605",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11605",
+          "quote": "Once this transition is behind us, we should restore the precision of these golden tests."
+        }
+      ],
+      "title": "Once 7/15 sync is done, fix golden error tests broken by `qp`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11601",
+      "number": 11601,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+          "quote": "I propose that we update this API and hopefully converge the API in `casting` that largely serves the same purpose on this end state."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+          "quote": "This introduces a level of indirection for \"topics\" that give us a place to stand to configure whether stream cells are expected and a place to upgrade this API if we ever produce the necessary RPC queries to facilitate binary data and a binary stream cell envelope."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+          "quote": "We should strongly encourage in our documentation that these uses be paginated or collected in reverse order asynchronously using `reverseIterate`."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11601",
+          "quote": "We might move more common code, or at least common types, into the shared library and converge their implementations."
+        }
+      ],
+      "title": "Proposed next generation vstorage client utils"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11600",
+      "number": 11600,
+      "statements": [
+        {
+          "author": "Issue reporter",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11600",
+          "quote": "No error when following documentation"
+        }
+      ],
+      "title": "Running a chain node requires undocumented `corepack enable`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11598",
+      "number": 11598,
+      "statements": [
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070750674",
+          "quote": "We shouldn't need Lerna in order to publish packages."
+        },
+        {
+          "author": "turadg",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3070750674",
+          "quote": "the quickest fix for this issue is I think to use `lerna version` to bump versions and then `yarn pack` to get resolve the workspace dependencies."
+        },
+        {
+          "author": "mhofman",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11598#issuecomment-3071830769",
+          "quote": "We likely should fix before we start publishing packages with `=` [constraints](https://yarnpkg.com/features/workspaces#cross-references)."
+        }
+      ],
+      "title": "NPM packages broken since adopting workspace protocol"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11592",
+      "number": 11592,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11592",
+          "quote": "This issue is just to remember to take the next steps: to delete https://github.com/Agoric/agoric-sdk/blob/master/packages/internal/src/hex.js and migrate all its importers to import instead from `@endo/pass-style`."
+        }
+      ],
+      "title": "Eventually replace agoric-sdk's hex.js with the one in endo #2871"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11589",
+      "number": 11589,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+          "quote": "Design and implement a dynamic or configurable gas estimation mechanism in the contract."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+          "quote": "Design and automate the funding process for the Factory contract."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+          "quote": "Implement the ability for remote EVM accounts to send responses back to Agoric."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11589",
+          "quote": "Ensure remote accounts receive native gas tokens to support outgoing transactions."
+        }
+      ],
+      "title": "Improve Remote EVM Setup: Gas Funding and Management"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11587",
+      "number": 11587,
+      "statements": [],
+      "title": "`ymax` Deployment Error: Unknown environment"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11585",
+      "number": 11585,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11585",
+          "quote": "Update CI configuration to include the integration tests in the automated workflow."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11585",
+          "quote": "Ensure these tests are passing in CI or at least we know why they are failing."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11585",
+          "quote": "Ensure tests provide adequate coverage for main functionality and integration points."
+        }
+      ],
+      "title": "Add integration tests for `portfolio-contract` in CI workflows"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11570",
+      "number": 11570,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11570",
+          "quote": "Introduce a new flow and wire it up to an address hook mapped to the porfolioKit's local chain account (LCA)."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11570",
+          "quote": "Provide a stubbed-out `rebalanceFromTransfer` flow and add it to the `tap.receiveUpcall` implementation on the portfolioKit."
+        },
+        {
+          "author": "mfig",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3229689019",
+          "quote": "The parseInboundTransfer logic needs to be preserved even if it is separated from the rebalanceFromTransfer flow."
+        },
+        {
+          "author": "michaelfig",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11570#issuecomment-3250432321",
+          "quote": "By changing that to use `queryMany([QueryDenomHash]): PromiseOrVow<[{ error?: string, result?: QueryDenomHashResponse }]>`, an upgraded `local-orchestration-account.js` can parse the error strings without any rejections."
+        }
+      ],
+      "title": "prune obsolete `rebalanceFromTransfer` flow"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11557",
+      "number": 11557,
+      "statements": [],
+      "title": "Validate first \u201clatest\u201d xsnap binary with mainnet replay"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11556",
+      "number": 11556,
+      "statements": [
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11556",
+          "quote": "we will need xsnap to support two binary versions."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11556",
+          "quote": "The legacy train will maintain continuity of snapshot compatibility should we ever need to upgrade the xsnap worker binary."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11556",
+          "quote": "The latest train will not be obligated to maintain continuity of snapshot compatibility, and will require all vats using it to either restart from durable state or be suspended."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11556",
+          "quote": "we will create a new category of SwingSet worker based on a version of xsnap that gives the holder a choice of whether to use the legacy or latest version."
+        },
+        {
+          "author": "issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11556",
+          "quote": "Xsnap will retain binaries for both generated from separate submodules."
+        }
+      ],
+      "title": "Add binary/executable version multiplexing to @agoric/xsnap"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11555",
+      "number": 11555,
+      "statements": [],
+      "title": "Support vat suspension for failed upgrades"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11554",
+      "number": 11554,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11554",
+          "quote": "In order to make use of a new version of xsnap #10905, we will need to identify vats that can resume from durable storage, either to upgrade or restart."
+        }
+      ],
+      "title": "Classify extant vats as legacy vs latest (whether they can upgrade)"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11550",
+      "number": 11550,
+      "statements": [],
+      "title": "ymax: multichian-test is failing."
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11546",
+      "number": 11546,
+      "statements": [
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11546",
+          "quote": "Add a `manager.releaseAccount(chain, reason)` method that does `accountsPending.delete(chain)` and `publishStatus()`."
+        },
+        {
+          "author": "dckc",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11546",
+          "quote": "Each `reserveAccount(c)` caller should treat the continuation as a critical section: use `try { ...make info... ; resolveAccount(info) } catch (reason) { releaseAccount(chain, reason) }`."
+        },
+        {
+          "author": "michaelfig",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11546#issuecomment-3019124024",
+          "quote": "we could return Promise<X | undefined> as well as the catch to signal the next in line to try again."
+        }
+      ],
+      "title": "failure to provide account corrupts portfolio exo state"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11536",
+      "number": 11536,
+      "statements": [],
+      "title": "error in swap / lock for USDN with ICA: ABCI code: 2: error handling packet"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11530",
+      "number": 11530,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+          "quote": "To support testing of Axelar-related workflows in the Portfolio contract, we need to integrate [`axelar-local-dev`](https://github.com/agoric-labs/agoric-to-axelar-local) (based on our fork, which adds Agoric support)."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+          "quote": "With `axelar-local-dev` in place, we can simulate cross-chain communication and develop integration tests similar to those in [`dapp-evm`](https://github.com/agoric-labs/dapp-evm)."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+          "quote": "Integrate `axelar-local-dev` into the Agoric SDK"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+          "quote": "Write integration tests to validate Axelar GMP flows and Proxy interactions"
+        }
+      ],
+      "title": "ymax: setup axelar-local-dev to work with portfolio contract"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11529",
+      "number": 11529,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11529",
+          "quote": "we updated the Axelar proxy contract on the EVM chain. But that change requires us to switch to `type 2` contract calls, which include both the contract call and token transfer."
+        }
+      ],
+      "title": "ymax: update portfolio-contract to use contract calls with tokens"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11513",
+      "number": 11513,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11513",
+          "quote": "It's probably best to include that in `make start` somewhere."
+        }
+      ],
+      "title": "create working noble pool in multichain-testing"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11501",
+      "number": 11501,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11501",
+          "quote": "For mainnet, what token should we use, and what are the available options?"
+        }
+      ],
+      "title": "ymax: which token to use for Axelar Gas"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11496",
+      "number": 11496,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11496",
+          "quote": "Remove usage of `Agd`, `makeAgd` and use `Chaind`, `makeChaind`"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11496",
+          "quote": "Make `runSerial` in agoric/internal and use it for serial promises."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11496",
+          "quote": "Get version from chain-rpc instead of stderr in `chaind-lib.js`"
+        }
+      ],
+      "title": "Utility Refactoring of ibc-transfers.ts multichain-e2e test"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11492",
+      "number": 11492,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11492",
+          "quote": "this and any overlaps should be refactored to `init-chain-info.js` in the [orchestration package](https://github.com/Agoric/agoric-sdk/blob/master/packages/orchestration/src/proposals/init-chain-info.js)."
+        }
+      ],
+      "title": "Should Refactor Overlap b/w `init-chain-info.js` & `chain-info.core.js`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11485",
+      "number": 11485,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11485",
+          "quote": "Detect and report flakes to Slack for tests running on master or on PRs."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11485",
+          "quote": "Not final but one way could be by comparing different workflow runs on the same commit SHA."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11485",
+          "quote": "Technically, the _conclusion_ for all workflows on the same commit should have the same status."
+        }
+      ],
+      "title": "Flake Detection and Reporting"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11484",
+      "number": 11484,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11484",
+          "quote": "the CONFIG_FILE variable is now set via custom environment variables in the config file."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11484",
+          "quote": "the CONFIG_FILE variable should be set for the `init-config` process, which is where update-config.sh runs."
+        }
+      ],
+      "title": "log_level not set to debug in multichain-testing with config.xcs-swap-anything.yaml"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11483",
+      "number": 11483,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11483",
+          "quote": "Wrap the `target` with another structure to exit early if the target is not found"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11483",
+          "quote": "Handle the unwrapping of the `target` and use `targetToApp.has('xxx')` to check for a registration in `prepareBridgeTargetKit.bridgeHandler.fromBridge`, `agoric-sdk/packages/vats/src/bridge-target.js`."
+        }
+      ],
+      "title": "Optionally don't reject if the `vtransferBridgeManager` is called with an unregistered `obj.target`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11482",
+      "number": 11482,
+      "statements": [
+        {
+          "author": "Issue #11482",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11482",
+          "quote": "Provide the `vtransferBridgeManager` power to `prepareLocalChainAccountKit`."
+        },
+        {
+          "author": "Issue #11482",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11482",
+          "quote": "In the localchain/transfer upgrade core-eval, extract `consume.vtransferBridgeManager` from the promise space and pass it as a powers argument all the way through to `prepareLocalChainAccountKit`, where it will be used by the `executeTx` implementation as described in #11481."
+        }
+      ],
+      "title": "Integrate `localchain.js` with `vtransferBridgeManager`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11481",
+      "number": 11481,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+          "quote": "Make `MsgSend` detect a hooked recipient address and redirect it to deposit in the base account address."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+          "quote": "If the `MsgSend` rejects, propagate the rejection."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+          "quote": "Construct a synthetic `import('@agoric/vats/src/types.js').IBCEvent<'receivePacket', 'VTRANSFER_IBC_EVENT'>` with the transfer details, especially `syntheticReceivePacket.target = { onlyIfRegistered: baseAddress }` (to use #11483)"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+          "quote": "Wait for `E(vtransferBridgeManager).fromBridge(syntheticReceivePacket)`"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+          "quote": "Return the `MsgSendResponse`"
+        }
+      ],
+      "title": "Support Address Hooks in `LocalChainAccount` execution of `MsgSend`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11479",
+      "number": 11479,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+          "quote": "Create a new method on `vat-transfer.js`'s root object called `getSyntheticTransferFacet`."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+          "quote": "Create a `synthesizeInboundTransfer(targetAddress, packet)` method on the returned facet."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+          "quote": "Implement the method to check if an inbound packet handler exists that corresponds to `targetAddress`, and if so, call that handler with the `packet` argument."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11479",
+          "quote": "Add unit tests to confirm that synthesized inbound transfers behave identically to `x/vtransfer`-initiated inbound transfers."
+        }
+      ],
+      "title": "Enable `vat-transfer.js` to inject synthetic transfer packets"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11478",
+      "number": 11478,
+      "statements": [
+        {
+          "author": "Issue #11478",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+          "quote": "LocalChainAccount's `MsgSend` transaction message can be rewritten for hooked address receivers to deposit to the base account address."
+        },
+        {
+          "author": "Issue #11478",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+          "quote": "After the `MsgSend` completes successfully, the LocalChainAccount will call `E(vtransferBridgeManager).fromBridge(obj)` with a forged `obj` that activates the same vtransfer callbacks as an IBC transfer would."
+        },
+        {
+          "author": "Issue #11478",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+          "quote": "Providing the `vtransferBridgeManager` to `prepareLocalChainAccountKit` is an increase of the LCA's privileges, but its limited use can be easily audited."
+        },
+        {
+          "author": "Issue #11478",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+          "quote": "FastUSDC multichain tests can exercise this feature."
+        },
+        {
+          "author": "Issue #11478",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11478",
+          "quote": "Can be accomplished entirely via a core-eval upgrading `vat-transfer` and `vat-localchain`."
+        }
+      ],
+      "title": "ymax: FastUSDC must support advancing funds to Address Hooks"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11471",
+      "number": 11471,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11471",
+          "quote": "Portfolio contract should be able to deploy funds to AAVE and Compound by making use of Axelar GMP."
+        }
+      ],
+      "title": "ymax: integrate axelar gmp implementation with portfolio contract"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11468",
+      "number": 11468,
+      "statements": [],
+      "title": "ymax: gas estimation for cctp + axelar"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11467",
+      "number": 11467,
+      "statements": [],
+      "title": "ymax: perform USDN -> USDC conversion"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11466",
+      "number": 11466,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11466",
+          "quote": "document external interface to the contract and beware of changes that would affect clients"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11466",
+          "quote": "`documentStorageSchema`"
+        }
+      ],
+      "title": "ymax: testcases for vstorage snapshots"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11465",
+      "number": 11465,
+      "statements": [],
+      "title": "ymax: testcases for contract upgradability"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11464",
+      "number": 11464,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11464",
+          "quote": "Look into how Compound works and what we need to do in order to integrate it with the portfolio contract."
+        }
+      ],
+      "title": "ymax: research compound for eth"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11463",
+      "number": 11463,
+      "statements": [],
+      "title": "ymax: setup local testing environment for cctp + axelar"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11462",
+      "number": 11462,
+      "statements": [],
+      "title": "ymax: send messages using axelar"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11461",
+      "number": 11461,
+      "statements": [],
+      "title": "ymax: transfer tokens using CCTP"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11456",
+      "number": 11456,
+      "statements": [
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11456",
+          "quote": "To ship the contract, we need core-eval deployment code."
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11456",
+          "quote": "publish `agoricNames.chain`, `agoricNames.chainConnection`"
+        },
+        {
+          "author": "Issue body",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11456",
+          "quote": "Careful auditing of bootstrap powers, as usual."
+        }
+      ],
+      "title": "ymax portfolio deployment, integration testing (USDN)"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11455",
+      "number": 11455,
+      "statements": [
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11455",
+          "quote": "Pools SHOULD include Aave, Compound"
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11455",
+          "quote": "Let's be sure to document how much resource is used to open a position - how many accounts and where."
+        },
+        {
+          "author": null,
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11455",
+          "quote": "While this is a proof of concept, we should be confident that it handles significant funds correctly."
+        }
+      ],
+      "title": "ymax: Pools SHOULD include Aave, Compound"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11453",
+      "number": 11453,
+      "statements": [
+        {
+          "author": "Issue #11453",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11453",
+          "quote": "Design for a mechanism in smart wallet allowing to hold and interact with held objects, without having to exercise zoe invitations."
+        },
+        {
+          "author": "Issue #11453",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11453",
+          "quote": "Some way of expressing basic interactions with a store and objects held in them"
+        }
+      ],
+      "title": "Design smart wallet call pipe mechanism without continuing invitation"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11450",
+      "number": 11450,
+      "statements": [],
+      "title": "Multichain `swap-on-osmosis` fails to configure contracts on newer `osmod`"
+    },
+    {
+      "html_url": "https://github.com/Agoric/agoric-sdk/issues/11441",
+      "number": 11441,
+      "statements": [
+        {
+          "author": "Issue #11441",
+          "link": "https://github.com/Agoric/agoric-sdk/issues/11441",
+          "quote": "Acknowledgement object returned by some chains, e.g., for a successful IBC transfer is treated as unsuccessful by the code in orchestration examples"
+        }
+      ],
+      "title": "IBC transfer ack Incorrectly treated Unsuccessful Orch Examples"
+    }
+  ],
+  "repo": "agoric/agoric-sdk"
+}

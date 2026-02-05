@@ -1,0 +1,21 @@
+Issue: Intermittent Axelar GMP failure
+Link: https://github.com/Agoric/agoric-sdk/issues/12256
+
+Issue body:
+## Describe the bug
+Axelar GMP tx did not get handled by the Axelar chain
+
+## Symptoms
+Heres a IBC tx on axelar that is supposed to be handled as a GMP tx
+https://axelarscan.io/tx/04AA9E9CB41601C39B373636C278287B0771AF9137CFFCEA294050E5068E0649
+
+If we go to the view GMP txs for the target EVM address it should show up there, but it doesnt (notice that there is no tx with a matching timestamp as the one above)
+https://axelarscan.io/address/0xBf669a718ea9dE0423Ef02c7b17E033A673DCD96?transfersType=gmp
+
+## Root Cause
+A possiblility is that the tx was not handled as a GMP tx because the gas was insufficient.
+
+## Expected behavior
+The tx should show up on the axelarscan dashboard from where information about the tx can be viewed and (if needed) gas requirement can be fulfilled to have the stuck tx proceed
+
+Comments:

@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12134",
+    "quote": "User should see the success screen after submitting transaction once a flow ID is available."
+  },
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12134#issuecomment-3492302880",
+    "quote": "YDS will no longer try to handle transactions/offers that don't result in a flow key."
+  },
+  {
+    "author": "turadg",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12134#issuecomment-3492302880",
+    "quote": "The contract now publishes the flowKey in the offerResult for all but makeOpenPortfolioInvitation."
+  }
+]

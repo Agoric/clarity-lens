@@ -1,0 +1,32 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+    "quote": "Replace `yargs` and `yargs-parser` with Node native functionality"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+    "quote": "Replace `temp` with `tmp` or node Native"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+    "quote": "Replace `minimist` with Node native"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+    "quote": "Replace `n-readlines` with Node native"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+    "quote": "Replace `microtime` with Node native"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11727",
+    "quote": "Replace `commander` with `cac`"
+  }
+]

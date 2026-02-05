@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue #12325",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12325",
+    "quote": "Testing should instead use artificial timers etc. to operate in a controlled and deterministic fashion."
+  }
+]

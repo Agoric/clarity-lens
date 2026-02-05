@@ -1,0 +1,37 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+    "quote": "`gasEstimates.Wallet` should be split into different values for different operations on the Wallet contract."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+    "quote": "It also might be the case that this value differs for different chains according to the axelar team. we also need to verify that"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+    "quote": "The comments for `gasLimitEstimates` should also be updated to indicate how we have come to the decision to use these values"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021",
+    "quote": "for better usage of gas resources, we should have specific values for each operation."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3362188882",
+    "quote": "let's please capture the tx hashes of the transactions where we got the data above."
+  },
+  {
+    "author": "abad-agoric",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3428365636",
+    "quote": "This protects us from having Axelar charge us outrageous fees."
+  },
+  {
+    "author": "abad-agoric",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3428365636",
+    "quote": "But we need to make sure we don't make the estimates too tight."
+  }
+]

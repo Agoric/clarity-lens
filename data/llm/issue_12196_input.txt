@@ -1,0 +1,22 @@
+Issue: Embrace relative imports of `.ts`
+Link: https://github.com/Agoric/agoric-sdk/issues/12196
+
+Issue body:
+As discussed in [#12163](https://github.com/Agoric/agoric-sdk/issues/12163#issuecomment-3504816172), I suggested that:
+
+- We fully allow relative imports of `.ts` files inside all `agoric-sdk` packages
+  - Runtime import specifiers must use the fully qualified name of the file on disk, aka with a `.ts` extensions.
+  - Since this applies only to relative paths, package entry points must remain `.js` files, but these files can be simple `export * from './src/entry-point.ts';`
+    - This means that `types-index.{js,d.ts}` files can be removed and their usages replaced by direct `export * from './src/types.ts';`
+    - This helps satisfy the Node.js semantics of no `.ts` in `node_modules` for when we publish, without having to transform `package.json` or use conditions
+- All packages must have a build step to generate `.js` and `.d.ts` files (and their source maps) for publishing. This build step must rewrite relative imports of `.ts` files to `.js` (see [`rewriteRelativeImportExtensions`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html#path-rewriting-for-relative-paths)).
+  - I still believe these files should be generated alongside the original source, and avoid any kind of `dist` folder and the `package.json` shenanigans that requires.
+- For development time this works without build step because cross repo packages are not considered under `node_modules`, so Node.js will happily load and strip types from `.ts` files.
+
+The biggest blocker at this point is the inability to lint for these import specifier constraints. The best would be to switch to the `nodenext` moduleResolution, and enable some eslint import rules, but that is mostly blocked by https://github.com/Agoric/agoric-sdk/issues/9005 and all our ambient type usages.
+
+I made an initial attempt at enforcing import rules in https://github.com/Agoric/agoric-sdk/pull/12149, but into these ambient type issues, and the fact we rely on the tsc compiler for import linting.
+
+Comments:
+- @ mhofman | 2025-11-11T05:01:31Z | https://github.com/Agoric/agoric-sdk/issues/12196#issuecomment-3515004677
+Duplicate of #5760

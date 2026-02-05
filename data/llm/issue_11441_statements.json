@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue #11441",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11441",
+    "quote": "Acknowledgement object returned by some chains, e.g., for a successful IBC transfer is treated as unsuccessful by the code in orchestration examples"
+  }
+]

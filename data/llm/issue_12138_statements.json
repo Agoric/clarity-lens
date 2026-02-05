@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue #12138",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12138",
+    "quote": "Prevents kernel panic when `processRefcounts` encounters an unknown kpid."
+  },
+  {
+    "author": "Issue #12138",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12138",
+    "quote": "Logs such occurrences to the console for diagnostics."
+  }
+]

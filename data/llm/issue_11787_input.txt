@@ -1,0 +1,12 @@
+Issue: Devnet Deployment for ETH L1 support
+Link: https://github.com/Agoric/agoric-sdk/issues/11787
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+- Decide on the deployment strategy for the changes in https://github.com/Agoric/agoric-sdk/pull/11785 on **devnet**.  
+  - Core eval or use `ymaxController` instead?
+
+- Current TODO: @frazarshad and @amessbee to add the AAVE-related addresses.
+
+Comments:

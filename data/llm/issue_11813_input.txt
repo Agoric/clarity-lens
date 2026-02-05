@@ -1,0 +1,15 @@
+Issue: CI should catch outdated codegen code
+Link: https://github.com/Agoric/agoric-sdk/issues/11813
+
+Issue body:
+## What is the Problem Being Solved?
+
+Codegen is not exercised in CI, and we don't check whether codegen files have been updated when changes may affect them.
+
+This has resulted in multiple PRs merging with incomplete changes, requiring follow-ups (see #11812, #11783)
+
+## Description of the Design
+
+Run `yarn codegen` in both `cosmic-proto` and `client-utils` (at least until https://github.com/Agoric/agoric-sdk/issues/11763), and check whether the working tree is dirty.
+
+Comments:

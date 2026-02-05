@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11651",
+    "quote": "The goal is to fill out all the missing contracts in the `packages/portfolio-deploy/src/axelar-configs.js` file."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11651",
+    "quote": "this requires filling out these contracts for all required Eth chains for both mainnet and testnet: - aavePool address - compound pool address - usdc address - aave rewards controller address - compound rewards controller - factory contract - token messenger"
+  },
+  {
+    "author": "LuqiPan",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11651#issuecomment-3133217851",
+    "quote": "Add contract addresses for beefy on 3 chains as well as part of this ticket"
+  }
+]

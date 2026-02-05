@@ -1,0 +1,23 @@
+Issue: expose IBC sequence from OrchAccount.transfer() result
+Link: https://github.com/Agoric/agoric-sdk/issues/11923
+
+Issue body:
+why: so we can publish it and allow the UI to get IBC destination transaction hashes
+
+Comments:
+- @ dckc | 2025-09-17T17:45:36Z | https://github.com/Agoric/agoric-sdk/issues/11923#issuecomment-3303993303
+@michaelfig and @dtribble talked about a new method on the network `Connection` object: `sendWithMeta(packetData, opts)`; difference from `send(...)` is: it returns `PromiseVow<{ result: PromiseVow<Bytes>, meta: Record<string, any> }>`.
+
+ This would enable a `OrchAccount.transferWithMeta()` where we'd expect `{ result, meta: { seq: 3, ... } }`.
+
+stretch goal: `executeEncodedTxWithMeta` for things like `depositForBurn`.
+
+design options:
+
+ - **:** provide seq # to all callers of IBC protcol
+   - **+** independent of ymax (?)
+   - **+** supports ICA `executeEncodedTx` calls such as `depositForBurn`
+   - **-** requires orch vat upgrade, network vat upgrade (hence Core Eval)
+ - **:** orchestration library returns sequence number to caller of `.transfer()`
+   - **.** library code upgrade
+   - **!** `depositForBurn` support unclear

@@ -1,0 +1,122 @@
+Issue: Track network traffic in portfolio-contract vstorage
+Link: https://github.com/Agoric/agoric-sdk/issues/11924
+
+Issue body:
+## Why
+
+So the UI activity tab can show transaction details for Network API operations (IBC transfers, ICA to other chains, arbitrary Network API protocols)
+
+ - for accounting / auditing - exactly how did my money get from here to there?
+ - for forensics: what's going on? is the relayer down?
+
+## How
+
+1. Orchestration API methods (like `LCA.transfer<T>(...) => PromiseVow<T>`) that can send off-chain traffic will accept an optional `progressTracker` used to track activity updates when they happen.  This structure allows Orchestration users to opt into activity tracking, and the API can continue to do minimal work if no `progressTracker` is provided.
+2. The core idea is to fulfill `ProgressReport`s as they unfold, so that a client can publish the updates it needs in a timely matter, even if the final result is slow to settle.
+3. For Orchestration, the conventional `activity` record contains `{ traffic: Array<MetaTrafficEntry>, }`
+```ts
+/**
+ * Record describing Network API traffic of a specific data packet sent between
+ * two chains.
+ */
+export type MetaTrafficEntry<
+  /** Source Protocol (like `'ibc'`) */
+  SP extends keyof NetworkEndpoints = keyof NetworkEndpoints,
+  /** Destination Protocol */
+  DP extends keyof NetworkEndpoints = SP,
+> = {
+  /** Logical operation name for debugging, e.g. 'IBC transfer' */
+  op: string;
+  /** CAIP-2 chain ID of source chain */
+  srcChainId: CaipChainId;
+  /** Network API endpoint info for source chain */
+  src: NetworkEndpoints[SP];
+  /** CAIP-2 chain ID of destination chain */
+  dstChainId: CaipChainId;
+  /** Network API endpoint info for destination chain */
+  dst: NetworkEndpoints[DP];
+  /** Sequence/nonce to match sent packet to received acknowledgement */
+  seq: { status: 'pending' | 'unknown' } | number | bigint | string;
+};
+```
+4. The known endpoint types are declared in `NetworkEndpoints`, currently just `'ibc'`:
+```ts
+export type IBCPortID = string;
+export type IBCChannelID = `channel-${number}`;
+export interface NetworkEndpoints {
+  ibc: [protocol: 'ibc', port: IBCPortID, channel: IBCChannelID];
+}
+```
+5. The portfolio flows create a fresh `progressTracker` for the `apply`, `makeAccount` (though not yet `bootstrap`) phases, and they use `reduceProgressReports` with a callback that converts `MetaTrafficEntry[]` to `pendingTxs` published in vstorage.  The caller of `makeProgressTracker` should also arrange to call `progressTracker.finish()` to indicate the end of the activity, and to terminate `reduceMeta`'s loop.
+7. The YDS is intended to retrieve the traffic metadata and query external APIs for each supported chain src/dst/non-pending seq transaction to determine the progress of that step.
+8. If the on-chain Orchestration operations cannot determine their `result`, (like `ICA.transfer(...)`, which tracks the endpoint and sequence number, but has no inexpensive way to detect when the acknowledgement reaches the remote chain), then a new storage node is added with an appropriate `TxType` to `pendingTxs.tx${N}`.  The off-chain Resolver is intended to fulfil these `pendingTxs`.  For expedience, the current implementation resolves the pendingTx promptly (and prematurely) until the resolver service changes (#12090) are complete.
+
+Comments:
+- @ dckc | 2025-09-17T17:50:36Z | https://github.com/Agoric/agoric-sdk/issues/11924#issuecomment-3304009754
+_An IBC sequence number and destination channel uniquely determines an IBC transfer, and hence a tx hash on the receiving end._
+
+a place to start:
+ - any sort of script to take the seq, channel and an RPC/API endpoint and get a tx hash
+
+possibilities from there:
+ - on-demand "did this happen?" sort of query; results include a tx hash
+ - event subscription (results also include tx hashes)
+
+## A couple recent ymax deposits
+
+idea: do this for step 2 **IBC to Noble** of [portfolio0.flows.flow4](https://vstorage.agoric.net/?path=published.ymax0.portfolios.portfolio0.flows.flow4&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined) from Block: [21527422](https://followmain.explorer.agoric.net/agoric/block/21527422); there we see `kp115410580` resolves to `{ sequence: "5547" }`.
+
+turned out to be too old (12 Sep) to show up in Noble API queries.
+
+[flow7](https://vstorage.agoric.net/?path=published.ymax0.portfolios.portfolio0.flows.flow7&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined) is newer
+Block: [21599675](https://followmain.explorer.agoric.net/agoric/block/21599675)  16 Sep 2025
+
+there we see `kp115455298` was fulfilled with `{ sequence: "5578" }`
+
+
+```
+recv_packet.packet_dst_channel='channel-21'  AND recv_packet.packet_sequence='5578'
+```
+
+resulting REST API URL:
+https://noble-api.polkachu.com/cosmos/tx/v1beta1/txs?pagination.limit=3&limit=3&query=recv_packet.packet_dst_channel%3D%27channel-21%27++AND+recv_packet.packet_sequence%3D%275578%27
+
+response: [ibc-query-response.json](https://gist.github.com/dckc/9a2ad3920bfaaf0b7be50c0a5e9dece8#file-ibc-query-response-json)
+
+```console
+$ jq -r '.tx_responses|.[]|.txhash' ibc-query-response.json
+4F735C5109D7D4ACAD898A024C7802B31709710CCA4912A2B39239A47E68B3DD
+```
+
+on an explorer: [NOBLE Transaction](https://www.mintscan.io/noble/tx/4F735C5109D7D4ACAD898A024C7802B31709710CCA4912A2B39239A47E68B3DD?height=35075091)
+
+## chain info: name, id, chainConnection, channelId
+
+chainName: `noble`
+via [agoricNames.chain.noble](https://vstorage.agoric.net/?path=published.agoricNames.chain.noble&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined) we get a chainId (main: `noble-1`; test: `grand-1`)
+
+likewise, chainName `agoric` -> `agoric-3`
+
+Then we can look up...
+[agoricNames.chainConnection.agoric-3_noble-1](https://vstorage.agoric.net/?path=published.agoricNames.chainConnection.agoric-3_noble-1&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined)
+
+```
+"transferChannel":{
+"counterPartyChannelId":"channel-21"
+```
+
+Note: the contract gets all this chain info in `privateArgs` at start-up, and the channelId is available when we're capturing the seq no from `orchAccount.transfer(...)`.
+
+- @ dckc | 2025-10-10T16:44:12Z | https://github.com/Agoric/agoric-sdk/issues/11924#issuecomment-3391146240
+Please update this issue to specify the external interface of the work in #12045 - interfaces between contract, planner, UI, YDS
+
+Feel free to revise the scope.
+
+- @ abad-agoric | 2025-11-04T19:47:36Z | https://github.com/Agoric/agoric-sdk/issues/11924#issuecomment-3487766675
+This is only needed for more detailed transasctions hashes for stuff beyond what the user signed, such as what is happening in remote accounts - such as explorer links we could give the user.
+
+- @ abad-agoric | 2025-11-04T19:55:28Z | https://github.com/Agoric/agoric-sdk/issues/11924#issuecomment-3487792767
+This is blocked by/linked to Agoric/agoric-private#517.
+
+- @ LuqiPan | 2025-11-12T21:14:04Z | https://github.com/Agoric/agoric-sdk/issues/11924#issuecomment-3523961071
+multichain testing is failing because of [bundle size](https://github.com/Agoric/agoric-sdk/actions/runs/19124422206/job/54651733001?pr=12045#step:17:511), necessitating #12193

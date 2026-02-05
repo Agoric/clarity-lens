@@ -1,0 +1,47 @@
+[
+  {
+    "author_association": "MEMBER",
+    "body": "draft for discussion...\n\nwhich led to a possible simplification: the flow from the UI just waits for the steps to be provided by the planner\n\n```mermaid\nsequenceDiagram\n  autonumber\n\n  actor UI\n\n  box rgb(255,153,153) Agoric\n    participant portfolio\n    participant vstorage\n    participant LCAorch\n  end\n\n  box  rgb(255,165,0) Agoric off-chain\n    participant YP as Ymax Planner\n    participant Res as Resolver\n  end\n\n  box rgb(163,180,243) Noble\n      participant icaN as icaNoble\n  end\n  box rgb(163,180,243) Axelar\n      participant AX as GMP\n  end\n  box rgb(163,180,243) Arbitrum\n    participant CCTP TokenMessenger v1\n    participant acctArb as acctArb*\n    participant aavePos as aavePos*\n  end\n\n  %% get plan\n  UI ->> portfolio: withdraw(2K)\n  portfolio -->> vstorage: flowsRunning: { flow4: withdraw }<br/>flow4: { want: 2k USDC }\n  vstorage -->> YP: flow4!\n  note over portfolio: WAIT 4\n\n  YP -->> portfolio: steps: aave, cctp...\n\n  Note over acctArb, aavePos: withdraw from Aave\n  portfolio ->> AX: GMP (withdraw,<br/> $2k USDC, Noble ICA address, CCTP fee optional)\n  AX -->> acctArb: withdraw $2k\n  acctArb ->> aavePos: withdraw $2k\n  acctArb -->> Res: observe withdraw is complete\n  Res ->> portfolio: ack\n\n  Note over icaN, acctArb: CCTPin\n  portfolio->> AX: GMP (depositForBurn,<br/> $2k USDC, Noble ICA address, CCTP fee optional)\n  acctArb ->> CCTP TokenMessenger v1: depositForBurn($2k)\n  acctArb -->> Res: observe depositForBurn complete\n  Res ->> portfolio: ack\n\n  Note over icaN, acctArb: GMP ack'ed, waiting for CCTP to arrive\n  CCTP TokenMessenger v1 -->> icaN: CCTP mint $2k USDC\n  icaN -->> Res: observe mint\n  Res ->> portfolio: ack\n\n  Note over LCAorch, icaN: IBC transfer\n  portfolio -->> icaN: IBC transfer\n  icaN ->> LCAorch: IBC $2k USDC\n  portfolio -->> portfolio: resume 4\n  note over portfolio: RESUME 4\n  LCAorch ->> UI: payout $2k USDC\n  portfolio -->> vstorage: flowsRunning: {}\n```\n",
+    "created_at": "2025-09-25T20:21:21Z",
+    "html_url": "https://github.com/Agoric/agoric-sdk/issues/11987#issuecomment-3335807410",
+    "id": 3335807410,
+    "issue_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11987",
+    "node_id": "IC_kwDODQ3eAs7G1GGy",
+    "performed_via_github_app": null,
+    "reactions": {
+      "+1": 0,
+      "-1": 0,
+      "confused": 0,
+      "eyes": 0,
+      "heart": 0,
+      "hooray": 0,
+      "laugh": 0,
+      "rocket": 0,
+      "total_count": 0,
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3335807410/reactions"
+    },
+    "updated_at": "2025-09-26T18:51:07Z",
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/comments/3335807410",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/150986?v=4",
+      "events_url": "https://api.github.com/users/dckc/events{/privacy}",
+      "followers_url": "https://api.github.com/users/dckc/followers",
+      "following_url": "https://api.github.com/users/dckc/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dckc/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/dckc",
+      "id": 150986,
+      "login": "dckc",
+      "node_id": "MDQ6VXNlcjE1MDk4Ng==",
+      "organizations_url": "https://api.github.com/users/dckc/orgs",
+      "received_events_url": "https://api.github.com/users/dckc/received_events",
+      "repos_url": "https://api.github.com/users/dckc/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/dckc/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dckc/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/dckc",
+      "user_view_type": "public"
+    }
+  }
+]

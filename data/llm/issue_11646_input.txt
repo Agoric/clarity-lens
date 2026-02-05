@@ -1,0 +1,37 @@
+Issue: [ymax]: Axelar GMP: Transactions show success on Axelarscan but contract calls not executed
+Link: https://github.com/Agoric/agoric-sdk/issues/11646
+
+Issue body:
+While testing Axelar GMP transactions from Agoric to the Avalanche testnet using the ymax contract, I observed that the transactions report success on Axelarscan but the actual contract calls never execute on Avalanche.
+
+---
+
+### ❌ Failing Transactions (Via Contract)
+
+These transactions were routed through the contract and show a `success` status on Axelarscan, but the contract calls never executed on Avalanche:
+
+- https://testnet.axelarscan.io/tx/3CC1827A17C64F76B34D4A838DA9A295A81BF10AD34C571F3F57411AC376B6A4  
+- https://testnet.axelarscan.io/tx/C9F2018063F0A938E49C7A7B5C4A3351DFD5D2DE7C5837D1E70947A97FE54605
+
+---
+
+### ✅ Working Transaction
+
+This transaction completed successfully, but note that it was **not routed through the contract**. It was an off-chain call and did not involve the Agoric contract execution path:
+
+- https://testnet.axelarscan.io/tx/EFF827FD493CD389EADCB30AF1BD541255820FC3496514D87670FDEAEA6D227C
+
+---
+
+
+### Notes
+
+- The main difference appears to be the type of sender address.
+- The failing transactions use **Local Account Addresses** from Agoric smart contracts, which are longer than standard Agoric wallet addresses.
+- Contract logs have been checked and show no clear errors.
+
+---
+
+Comments:
+- @ rabi-siddique | 2025-09-03T08:29:37Z | https://github.com/Agoric/agoric-sdk/issues/11646#issuecomment-3248217578
+The issue was resolved by Axelar folks.

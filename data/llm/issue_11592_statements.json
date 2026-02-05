@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11592",
+    "quote": "This issue is just to remember to take the next steps: to delete https://github.com/Agoric/agoric-sdk/blob/master/packages/internal/src/hex.js and migrate all its importers to import instead from `@endo/pass-style`."
+  }
+]

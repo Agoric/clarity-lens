@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue #11482",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11482",
+    "quote": "Provide the `vtransferBridgeManager` power to `prepareLocalChainAccountKit`."
+  },
+  {
+    "author": "Issue #11482",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11482",
+    "quote": "In the localchain/transfer upgrade core-eval, extract `consume.vtransferBridgeManager` from the promise space and pass it as a powers argument all the way through to `prepareLocalChainAccountKit`, where it will be used by the `executeTx` implementation as described in #11481."
+  }
+]

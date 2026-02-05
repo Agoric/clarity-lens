@@ -1,0 +1,30 @@
+Issue: [ymax] support for beefy
+Link: https://github.com/Agoric/agoric-sdk/issues/11641
+
+Issue body:
+- [x] transcribe contract ABI
+ - [x] flow tests
+ - [x] contract test (not essential)
+ - [ ] deployment details: contract addresses and such
+
+not necessarily in scope: e2e test
+
+deposit, withdraw, and claim rewards on beefy
+
+chains: BSC, Avalance, Polygon
+
+Comments:
+- @ dckc | 2025-07-23T16:28:57Z | https://github.com/Agoric/agoric-sdk/issues/11641#issuecomment-3109338718
+a couple more tasks...
+
+ - [ ] look up contract addresses on the 3 chains
+ - [ ] look up testnet addresses likewise
+
+it's possible that we could postpone these until the e2e testing step, but it would be helpful. As we discussed, this is a useful step to finding some example transactions.
+
+- @ dckc | 2025-07-24T16:52:54Z | https://github.com/Agoric/agoric-sdk/issues/11641#issuecomment-3114173769
+@frazarshad notes there's no beefy vaults on testnet
+cc @LuqiPan
+
+- @ LuqiPan | 2025-07-29T16:20:18Z | https://github.com/Agoric/agoric-sdk/issues/11641#issuecomment-3133215875
+For contract addresses, see #11651

@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11817",
+    "quote": "Resolve `previousOfferId` by searching `invitationMakersOffer` for the correct entry instead of assuming index 0."
+  }
+]

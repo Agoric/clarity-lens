@@ -1,0 +1,7 @@
+[
+  {
+    "author": "erights",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11850#issuecomment-3288924204",
+    "quote": "ses-ava is in a position to restore the obsolete assumption -- to provide some kind of config option to suppress normal output via `t.log` when the test is successful."
+  }
+]

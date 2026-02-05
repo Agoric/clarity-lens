@@ -1,0 +1,93 @@
+{
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "MEMBER",
+  "body": "# What\n\nRestore the docker image check that was disabled in https://github.com/Agoric/agoric-sdk/pull/11892/commits/094edf13acdbeec81de102d35b05e088b613cf5d (https://github.com/Agoric/agoric-sdk/pull/11892)\n\n## Why\n\nWe want to make sure that agoric-sdk docker images are stable regardless of the current dirty state of the local repo. Aka the build artifact should only come from inside the docker image.\n\n## How\n\nFigure out why this test started failing all the sudden. Experiments in https://github.com/Agoric/agoric-sdk/pull/11889 and the build logs show that all layers of the docker build are exactly the same / cached, but somehow the image id (digest hash) is different. No changes in agoric-sdk caused this, suggesting something changed in the docker tools of the build environment.",
+  "closed_at": null,
+  "closed_by": null,
+  "comments": 0,
+  "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911/comments",
+  "created_at": "2025-09-09T20:09:50Z",
+  "events_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911/events",
+  "html_url": "https://github.com/Agoric/agoric-sdk/issues/11911",
+  "id": 3399790324,
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "blocking": 0,
+    "total_blocked_by": 0,
+    "total_blocking": 0
+  },
+  "labels": [
+    {
+      "color": "fcc2ce",
+      "default": false,
+      "description": "repo-wide infrastructure",
+      "id": 1858647306,
+      "name": "tooling",
+      "node_id": "MDU6TGFiZWwxODU4NjQ3MzA2",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/tooling"
+    }
+  ],
+  "labels_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911/labels{/name}",
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDODQ3eAs7KpK70",
+  "number": 11911,
+  "performed_via_github_app": null,
+  "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911/reactions"
+  },
+  "repository_url": "https://api.github.com/repos/Agoric/agoric-sdk",
+  "state": "open",
+  "state_reason": null,
+  "sub_issues_summary": {
+    "completed": 0,
+    "percent_completed": 0,
+    "total": 0
+  },
+  "timeline_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911/timeline",
+  "title": "Restore docker image didn't change check",
+  "type": {
+    "color": "yellow",
+    "created_at": "2024-01-30T12:31:02Z",
+    "description": "A specific piece of work",
+    "id": 5925143,
+    "is_enabled": true,
+    "name": "Task",
+    "node_id": "IT_kwDOAZmTrM4AWmkX",
+    "updated_at": "2024-07-26T11:35:33Z"
+  },
+  "updated_at": "2025-09-09T20:09:50Z",
+  "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/11911",
+  "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/86499?v=4",
+    "events_url": "https://api.github.com/users/mhofman/events{/privacy}",
+    "followers_url": "https://api.github.com/users/mhofman/followers",
+    "following_url": "https://api.github.com/users/mhofman/following{/other_user}",
+    "gists_url": "https://api.github.com/users/mhofman/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/mhofman",
+    "id": 86499,
+    "login": "mhofman",
+    "node_id": "MDQ6VXNlcjg2NDk5",
+    "organizations_url": "https://api.github.com/users/mhofman/orgs",
+    "received_events_url": "https://api.github.com/users/mhofman/received_events",
+    "repos_url": "https://api.github.com/users/mhofman/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/mhofman/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/mhofman/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/mhofman",
+    "user_view_type": "public"
+  }
+}

@@ -1,0 +1,21 @@
+Issue: `endo-branch` no longer works
+Link: https://github.com/Agoric/agoric-sdk/issues/12068
+
+Issue body:
+## Describe the bug
+
+PRs can specify an `#endo-branch: ${branch-name}` instruction in their description to support running tests using endo packages built from endo source instead of published packages.
+
+It looks like this is no longer effective. 
+
+## To Reproduce
+
+See https://github.com/Agoric/agoric-sdk/pull/12066 that is failing to build because it's not using the updated endo source.
+
+## Additional context
+
+I suspect this is since we moved to yarn 4 in agoric-sdk
+
+Comments:
+- @ mhofman | 2025-10-07T04:54:47Z | https://github.com/Agoric/agoric-sdk/issues/12068#issuecomment-3375194101
+Endo branch mechanism is also used in nightly tests.

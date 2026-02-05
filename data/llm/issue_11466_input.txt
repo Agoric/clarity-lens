@@ -1,0 +1,19 @@
+Issue: ymax: testcases for vstorage snapshots
+Link: https://github.com/Agoric/agoric-sdk/issues/11466
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+document external interface to the contract and beware of changes that would affect clients
+
+## How
+
+`documentStorageSchema`
+
+Comments:
+- @ rabi-siddique | 2025-06-25T10:54:16Z | https://github.com/Agoric/agoric-sdk/issues/11466#issuecomment-3004341040
+Tests added in #11517 by @dckc

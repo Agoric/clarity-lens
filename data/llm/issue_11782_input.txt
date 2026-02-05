@@ -1,0 +1,18 @@
+Issue: ensure planner steps are consistent with policy
+Link: https://github.com/Agoric/agoric-sdk/issues/11782
+
+Issue body:
+- [ ] reject localTransfer
+ - [ ] reject flows to pools not in the target allocation
+
+Comments:
+- @ abad-agoric | 2025-10-08T22:07:08Z | https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3383402387
+This ticket could support versions of Ymax which supports different kinds of audience who want to see different kinds of vaults.
+
+This is not a priority for public launch.
+
+- @ dckc | 2025-10-30T19:23:54Z | https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3469711295
+reject plan that results in CCTP transfer of < $1
+
+- @ dckc | 2025-10-30T19:24:04Z | https://github.com/Agoric/agoric-sdk/issues/11782#issuecomment-3469711953
+reject plan with circular order

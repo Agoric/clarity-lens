@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11639",
+    "quote": "Embed the logic to support arbitrary EVM contract calls via `offerArgs` in the relevant portfolio contract flows."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11639",
+    "quote": "Add necessary tests to ensure the new functionality works as expected."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11639",
+    "quote": "Schema should allow passing parameters to indicate: Whether to create a remote EVM account Or invoke a contract on the EVM chain"
+  }
+]

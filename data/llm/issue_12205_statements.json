@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12205",
+    "quote": "Add a weak map store keyed on smart wallet instance as a fallback when the smart wallet state doesn't have a store."
+  }
+]

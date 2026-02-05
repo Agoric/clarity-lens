@@ -1,0 +1,13 @@
+Issue: Address unresolved comments on #12330
+Link: https://github.com/Agoric/agoric-sdk/issues/12358
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+## How
+
+Comments:

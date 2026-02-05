@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11661",
+    "quote": "The EVM-side contract must: **Store the nonce** to prevent reuse and guard against **replay attacks**."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11661",
+    "quote": "The EVM-side contract must: **Emit the nonce in an event** after successful creation of the remote EVM account."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11661",
+    "quote": "Update the EVM contract to persist and emit the `nonce`."
+  }
+]

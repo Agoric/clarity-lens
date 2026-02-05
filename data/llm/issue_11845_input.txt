@@ -1,0 +1,21 @@
+Issue: Security Hazard (not vulnerability): `makeTracer` breaches isolation
+Link: https://github.com/Agoric/agoric-sdk/issues/11845
+
+Issue body:
+The `makeTracer` function exported from `@agoric/internals` and currently defined at https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js is intended to be used *only* to generate console output. The ses causal `console` itself is stateful, but we make it generally available under the following security assumption:
+- Only highly privileged parties, such as the right developer, can read console output. To all other unprivileged objects, the `console` is a write-only device. 
+- It is a known and accepted weakness of all JS consoles including the ses causal `console` that it may interact with its arguments triggering user code execution during a logging event. Such user code would then be in a position to cause side effects in response, as well as attempt to mount a reentrancy attack against the console. We consider it the responsibility of each such console to defend itself from such reentrancy attacks. As far as I know, they do successfully defend themselves, so I am not filing an issue about that at this time. In any case, these effects are independent of what we mean by "write-only" above.
+- By being write-only in this sense, two unprivileged objects that share a console but are otherwise unable to communicate with each other, should still not be able to communicate via the shared console.
+- `console`-like services built on the "actual" console should generally preserve this write only character, assuming that the console they wrap does. This includes both ses-ava's `t.log` function and raw ava's `t.log` function. As far as I know, all these are correctly write-only, so again I am not filing an issue about that at this time.
+
+We assumed `makeTracer` is safe to share between otherwise isolated objects, despite the top level mutable state of https://github.com/Agoric/agoric-sdk/issues/11844 , because it has no direct API that exposes it, and the tracers it makes are console-like, and so should be write-only in the same sense. However, the console-like tracer functions have an optional first parameter, so that the `t` of ava or ses-ava could be provided as an optional first argument. When provided, that log method of that object is called, redirecting the tracer output there.
+
+If the recognition of this optional first argument in fact accepted only ses-ava's `t` or raw ava's `t`, or even the ses causal `console` itself, then by the above assumptions we'd still be safe. However, the acceptance check is *only* that it is an object with a `.log` function. This creates a security hazard:
+
+Any code with access to `makeTracer`, which we intend to be widely available, can use it to make a tracer, and then call it with their own alleged logger object with their own `log` method, which would see the current-or-so `debugInstance`. Further, by creating a tracer it would increment the same top-level `debugInstance` state, enabling two otherwise isolated objects to communicate via shared access to the `makeTracer` function.
+
+We could fix this by branding both `console` and ses-ava's `t` object, and then accepting only objects so branded. However, to support the intended patterns (and likely existing code), we'd also need to brand raw ava's `t` object, which we no way to do without annoying additional per-test notation. Therefore, we do not expect to actually fix this hazard for `makeTracer`. Rather, I hope to eventually enhance the ses causal `console` so it can *safely* do everything we needed tracers to do, but with a different API. At that point we can deprecate `makeTracer` and refactor its uses to avoid these hazards.
+
+Given Agoric's current on-chain threat model, this is unlikely to be exploitable, and so is only a hazard, not a vulnerability.
+
+Comments:

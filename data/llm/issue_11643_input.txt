@@ -1,0 +1,8 @@
+Issue: [ymax] claim rewards on Aave and Compound
+Link: https://github.com/Agoric/agoric-sdk/issues/11643
+
+Issue body:
+Add the ability to claim rewards from an Aave/Compound position in the portfolio contract
+The user should be able to pass a flag while withdrawing that tells the remote account to claim rewards before withdrawing.
+
+Comments:

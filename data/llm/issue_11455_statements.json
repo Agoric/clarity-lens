@@ -1,0 +1,17 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11455",
+    "quote": "Pools SHOULD include Aave, Compound"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11455",
+    "quote": "Let's be sure to document how much resource is used to open a position - how many accounts and where."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11455",
+    "quote": "While this is a proof of concept, we should be confident that it handles significant funds correctly."
+  }
+]

@@ -1,0 +1,17 @@
+Issue: ymax: send messages using axelar
+Link: https://github.com/Agoric/agoric-sdk/issues/11462
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+## How
+
+Comments:
+- @ dckc | 2025-06-18T20:28:51Z | https://github.com/Agoric/agoric-sdk/issues/11462#issuecomment-2985600350
+This seems to be working as of...
+
+ - #11477

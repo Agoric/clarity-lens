@@ -1,0 +1,27 @@
+Issue: Planner hangs after network disconnect
+Link: https://github.com/Agoric/agoric-sdk/issues/12126
+
+Issue body:
+### Description
+When the network disconnects (e.g., Wi‑Fi off) while the planner is running, it stops processing blocks and never recovers after connectivity is restored. The process stays alive but the event loop is stuck, producing no further output.
+
+### Impact
+- Planner can silently stall indefinitely after transient network issues.
+- Operational reliability is compromised; manual restart required.
+
+### Steps to Reproduce
+1. Start the planner locally; observe periodic logs like `{ blockHeight: N, portfolioEvents: [], pendingTxEvents: [] }`.
+2. Disable Wi‑Fi (or otherwise cut network).
+3. Re-enable Wi‑Fi.
+4. Observe that no new block logs appear and the planner remains stuck.
+
+### Expected behavior
+- Planner detects the dead connection and either reconnects or exits so a supervisor can restart it. Processing should resume after network returns.
+
+### Actual behavior
+- The planner’s subscription loop hangs indefinitely; no errors or reconnection attempts; no further logs. Not good for production.
+
+### Root cause
+- The WebSocket subscription generator in `CosmosRPCClient.subscribeAll` waits on an internal promise that is only resolved by incoming messages. When the socket closes or the network drops, no further messages arrive and the generator neither throws nor completes. The engine’s `for await` loop thus blocks forever.
+
+Comments:

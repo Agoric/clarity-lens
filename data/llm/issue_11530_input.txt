@@ -1,0 +1,84 @@
+Issue: ymax: setup axelar-local-dev to work with portfolio contract
+Link: https://github.com/Agoric/agoric-sdk/issues/11530
+
+Issue body:
+To support testing of Axelar-related workflows in the Portfolio contract, we need to integrate [`axelar-local-dev`](https://github.com/agoric-labs/agoric-to-axelar-local) (based on our fork, which adds Agoric support). This setup is important for enabling testing of outbound and inbound message flows between Agoric and EVM chains.
+
+With `axelar-local-dev` in place, we can simulate cross-chain communication and develop integration tests similar to those in [`dapp-evm`](https://github.com/agoric-labs/dapp-evm). These tests will cover Axelar interactions and validate the Axelar Proxy contract deployment outlined in [#11520](https://github.com/agoric-labs/agoric-sdk/issues/11520).
+
+---
+
+### Work Items
+
+- [ ] Integrate `axelar-local-dev` into the Agoric SDK
+- [ ] Write integration tests to validate Axelar GMP flows and Proxy interactions
+
+Comments:
+- @ dckc | 2025-06-27T12:16:19Z | https://github.com/Agoric/agoric-sdk/issues/11530#issuecomment-3012825461
+## CCTP Relayer???
+
+I caught up with @rabi-siddique on all the cool progress on Aave / Compound.
+
+While talking about integration testing, the CCTP relayer stands out as a problem:
+
+```mermaid
+sequenceDiagram
+
+    title ymax local e2e feasibility
+    autonumber
+
+    actor trader as trader<br >webUI<br >wallet
+
+    box rgb(255,153,153) Agoric
+    participant agd
+    end
+
+    participant relayerN
+
+    box rgb(166,184,233) Noble
+    participant nobled
+    end
+
+
+    participant relayerA
+
+    box rgb(166,84,233) Axelar
+    participant axelard
+    end
+
+participant relayerCC
+
+participant relayerE
+
+    box rgb(255,179,179) OP
+    participant evmChain
+    end
+
+
+    trader ->> agd: MsgWalletAction
+    agd -->> relayerA: ...
+    relayerA ->> axelard: ...
+    axelard ->> relayerE: ???
+    relayerE ->> evmChain: ...
+    evmChain -->> agd: (via ...)
+    agd -->> relayerN: ...
+    relayerN ->> nobled: ...
+    rect RED
+    nobled ->> relayerCC: ...
+      relayerCC ->> evmChain: ...
+    end
+```
+
+- @ dckc | 2025-07-21T17:42:08Z | https://github.com/Agoric/agoric-sdk/issues/11530#issuecomment-3097742697
+@frazarshad , @rabi-siddique  I was about to close this as done in https://github.com/agoric-labs/agoric-to-axelar-local/pull/17 , but I don't suppose that actually integrated the ymax contract.
+
+In particular, is there a CCTP relayer for the Noble **grand-1** testnet?
+
+- @ rabi-siddique | 2025-07-22T08:09:36Z | https://github.com/Agoric/agoric-sdk/issues/11530#issuecomment-3101561901
+> @frazarshad , @rabi-siddique I was about to close this as done in https://github.com/agoric-labs/agoric-to-axelar-local/pull/17 , but I don't suppose that actually integrated the ymax contract.
+
+Yes, it's not integrated with ymax contract. 
+
+> In particular, is there a CCTP relayer for the Noble grand-1 testnet?
+
+I hope there is. I can look into it.

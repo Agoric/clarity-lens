@@ -1,0 +1,13 @@
+Issue: ymax-tool must be able to send an invitation for the EVM wallet handler
+Link: https://github.com/Agoric/agoric-sdk/issues/12322
+
+Issue body:
+_(originally posted by @dckc in https://github.com/Agoric/agoric-sdk/issues/12314#issuecomment-3720645753)_
+
+> > do we need to change any tooling to send the invitation ? or is the current tooling flexible enough to only require a runbook change?
+> 
+> yes; [ymax-tool.ts](https://github.com/Agoric/agoric-sdk/blob/master/multichain-testing/scripts/ymax-tool.ts) is unfortunately not flexible enough. It has separate code for `--invitePlanner` vs `--inviteResolver`.
+> 
+> Bonus points for a making it flexible without sacrificing type safety.
+
+Comments:

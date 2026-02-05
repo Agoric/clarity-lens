@@ -1,0 +1,39 @@
+Issue: ymax: Pools SHOULD include Aave, Compound
+Link: https://github.com/Agoric/agoric-sdk/issues/11455
+
+Issue body:
+## What is the Problem Being Solved?
+
+background is in...
+
+ - https://github.com/Agoric/agoric-private/issues/329
+
+## Description of the Design
+
+ - [x] fold in axelar GMP work from #11444
+   - USDN (#11439) provides a template
+
+### Scaling
+
+Let's be sure to document how much resource is used to open a position - how many accounts and where.
+
+### Security / Testing / Upgrade
+
+While this is a proof of concept, we should be confident that it handles significant funds correctly.
+
+ - [x] unit: full line coverage for remote failure modes (IBC transfer etc.)
+ - [x] vstorage snapshot test
+
+postponed out of scope for this issue:
+
+ - restart test to ensure durability: #11465
+   - baggage snapshot test
+   - runutils / swingset test
+ - fill in all exo interface guards: https://github.com/Agoric/agoric-private/issues/339
+ - #11530
+
+cc @LuqiPan
+
+Comments:
+- @ dckc | 2025-07-21T17:44:00Z | https://github.com/Agoric/agoric-sdk/issues/11455#issuecomment-3097760029
+Some version of this was done in alpha-1. I'm postponing the other parts and closing this.

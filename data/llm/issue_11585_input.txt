@@ -1,0 +1,19 @@
+Issue: Add integration tests for `portfolio-contract` in CI workflows
+Link: https://github.com/Agoric/agoric-sdk/issues/11585
+
+Issue body:
+# What
+
+Implement integration tests for `portfolio-contract` and update CI workflows to run these tests automatically with each commit and pull request.
+
+# Why
+
+The `ymax/portfolio-contract` component currently lacks integration tests in the continuous integration (CI) workflows, which may allow issues to go undetected and reduce code reliability.
+
+# How
+
+- Update CI configuration to include the integration tests in the automated workflow.
+- Ensure these tests are passing in CI or at least we know why they are failing.
+- Ensure tests provide adequate coverage for main functionality and integration points.
+
+Comments:

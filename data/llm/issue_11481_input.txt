@@ -1,0 +1,25 @@
+Issue: Support Address Hooks in `LocalChainAccount` execution of `MsgSend`
+Link: https://github.com/Agoric/agoric-sdk/issues/11481
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+`LocalChainAccount`'s `executeTx` should detect and modify `MsgSend` to support hooked address recipients, so that funds are deposited to the correct base accounts, and contracts monitoring inbound transfers are notified.
+
+## Why
+
+The status quo is that `MsgSend` to a hooked address will:
+- deposit funds to an incorrect verbatim encoded address, making them inaccessible, and
+- not trigger any base address contract monitoring
+
+## How
+
+1. Make `MsgSend` detect a hooked recipient address and redirect it to deposit in the base account address.
+2. If the `MsgSend` rejects, propagate the rejection.
+3. Construct a synthetic `import('@agoric/vats/src/types.js').IBCEvent<'receivePacket', 'VTRANSFER_IBC_EVENT'>` with the transfer details, especially `syntheticReceivePacket.target = { onlyIfRegistered: baseAddress }` (to use #11483)
+4. Wait for `E(vtransferBridgeManager).fromBridge(syntheticReceivePacket)`
+5. Return the `MsgSendResponse`
+
+Comments:

@@ -1,0 +1,15 @@
+Issue: Changes to package "client-utils" are not visible without compilation
+Link: https://github.com/Agoric/agoric-sdk/issues/11954
+
+Issue body:
+## Describe the bug
+The [@agoric/client-utils **package.json**](../tree/master/packages/client-utils/package.json) field "main" exports "dist/main.js", which is not part of the repository and is only created or updated by `yarn build`/`tsc`, which means that a) the package is not importable on a fresh checkout, and b) changes to its source are not reflected in imports without such compilation.
+
+This is in contrast with every other sibling package AFAICT, and causes real problems such as https://github.com/Agoric/agoric-sdk/pull/11926#issuecomment-3303052581 .
+
+## Expected behavior
+It should instead behave more like e.g. [@agoric/orchestration](../tree/master/packages/orchestration), which is fundamentally still JS but includes .ts files in src/ for types.
+
+Comments:
+- @ mhofman | 2026-01-24T18:47:46Z | https://github.com/Agoric/agoric-sdk/issues/11954#issuecomment-3795335788
+https://github.com/Agoric/agoric-sdk/pull/12365 get us closer to https://github.com/Agoric/agoric-sdk/issues/5760, and enables us to author dependencies in `.ts` as long as entrypoints remain in `.js`. When that's possible we could refactor `client-utils` to have 2 sides: code gen and other code, and even consider checkin the codegen in source control.

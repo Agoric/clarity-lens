@@ -1,0 +1,17 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12114",
+    "quote": "contract: in openPortfolio, if there's a Deposit, use `executePlan` to coordinate with planner"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12114",
+    "quote": "prohibit steps, since they're ignored"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12114",
+    "quote": "UI: leave steps out of open portfolio offers, even in case of Deposit"
+  }
+]

@@ -1,0 +1,18 @@
+Issue: ymax-planner: optimize blockchain scanning by sharing state across transactions
+Link: https://github.com/Agoric/agoric-sdk/issues/11945
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+## Current Behavior
+  - Each pending transaction performs its own blockchain scan
+  - Overlapping time windows result in duplicate API calls/queries
+  - No shared state or caching between transaction processing
+
+## Proposed Solution
+Consider implementing one of the following optimizations:
+  - Batching: Group transactions with similar timestamps and scan once
+  - Caching: Cache scan results and reuse for transactions with overlapping time windows
+  - Shared State: Maintain a shared scanning context across transaction processing
+
+Comments:

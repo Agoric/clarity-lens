@@ -1,0 +1,35 @@
+Issue: `ymax` Deployment Error: Unknown environment
+Link: https://github.com/Agoric/agoric-sdk/issues/11587
+
+Issue body:
+## Describe the bug
+Core-eval for ymax/`portfolio-contract` fails in multichain-testing environment and on devnet with the following in the logs:
+
+```
+2025-07-04T13:38:20.696Z SwingSet: vat: v1: Error: Unknown environment: undefined. Must be 'mainnet', 'devnet', or 'local'
+	2025-07-04 18:38:20.849	
+2025-07-04T13:38:20.695Z SwingSet: vat: v1: Error#71: Unknown environment: undefined. Must be 'mainnet', 'devnet', or 'local'
+	2025-07-04 18:38:20.849	
+2025-07-04T13:38:20.695Z SwingSet: vat: v1: CORE_EVAL failed: (Error#71)
+```
+
+## To Reproduce
+Steps to reproduce the behavior:
+1. run `yarn deploy:devnet` in `packages/portfolio-deploy`
+2. watch the logs/vstorage instance.
+
+## Expected behavior
+Core-eval should pass and `ymax0` should appear in `published.agoricNames.instance`
+
+## Platform Environment
+N/A
+
+## Additional context
+https://agoricopco.slack.com/archives/C08U1L00F0B/p1751637246670359
+
+Comments:
+- @ rabi-siddique | 2025-07-10T05:03:44Z | https://github.com/Agoric/agoric-sdk/issues/11587#issuecomment-3055548911
+#11563 is merged, which should address this issue.
+
+- @ dckc | 2025-07-21T16:46:32Z | https://github.com/Agoric/agoric-sdk/issues/11587#issuecomment-3097562209
+fixed as of #11581

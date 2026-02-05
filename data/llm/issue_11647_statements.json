@@ -1,0 +1,47 @@
+[
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3109356030",
+    "quote": "Please, in order to support query from the eth side, add a nonce / seq to the data we send to the proxy contract"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3109356030",
+    "quote": "the next nonce should be in portfolio exo state"
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113709466",
+    "quote": "I'm exploring this flow where `YmaxContract` manages the nonce, publishes to vstorage, and `ExecutionEngine` watches both vstorage and EVM events"
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+    "quote": "The `YmaxContract`: - Generates a new `nonce` (via internal `exo` state). - Captures `startTime` (timestamp when the transaction is made)."
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+    "quote": "The contract publishes a record to vstorage at: `published.agoricNames.ymax.pendingAccounts`"
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+    "quote": "The contract sends an GMP message to the `ProxyContract` on the EVM chain with the `nonce` and the `sender`."
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+    "quote": "Once a match is found, the `ExecutionEngine` resolves the `makeAccount` promise in the `YmaxContract`"
+  },
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3113751975",
+    "quote": "The contract updates the same vstorage record with: - `status: \"resolved\"` - `walletAddress`"
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11647#issuecomment-3114118907",
+    "quote": "a consumer of the nonce via vstorage can look at the block when the nonce was written to vstorage and get an authentic time from that"
+  }
+]

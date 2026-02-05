@@ -1,0 +1,13 @@
+Issue: deployed EVM contracts hard to debug: not verified
+Link: https://github.com/Agoric/agoric-sdk/issues/12048
+
+Issue body:
+@frazarshad wrote:
+> ofc i could be 100% sure if the contract was verified and i could debug it. "Verifying and Publishing" the contract is something we should look into for the future when deploying contracts
+
+
+The goal is be able to verify a `Wallet` contract in order to be able to debug it
+
+Comments:
+- @ frazarshad | 2025-10-03T11:17:20Z | https://github.com/Agoric/agoric-sdk/issues/12048#issuecomment-3365307232
+completed in: https://github.com/agoric-labs/agoric-to-axelar-local/pull/36

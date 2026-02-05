@@ -1,0 +1,29 @@
+Issue: UI compat with u22 (cosmos 0.50)
+Link: https://github.com/Agoric/agoric-sdk/issues/12032
+
+Issue body:
+## Describe the bug
+
+After submitting a tx through a UI (cosgov, ymax, etc), the UI sometimes show a toast error 
+> Invalid string. Length must be a multiple of 4
+
+## To Reproduce
+Submit tx on any network running u22, with a UI like cosgov
+
+## Expected behavior
+No toast error
+
+## Additional context
+The error doesn't seem fatal, most likely in the response parsing
+
+On possibility is that u22 started producing trimmed base64 strings (possibly in responses), and some UI code is choking on it.
+
+## Screenshot
+
+<img width="360" height="94" alt="Image" src="https://github.com/user-attachments/assets/d7588e77-ec18-4853-aad1-6c5c37b6e89e" />
+
+Comments:
+- @ dckc | 2025-10-29T17:03:37Z | https://github.com/Agoric/agoric-sdk/issues/12032#issuecomment-3462710257
+> The error doesn't seem fatal ...
+
+no, but it does cause cosgov to abort before reporting tx hash etc.

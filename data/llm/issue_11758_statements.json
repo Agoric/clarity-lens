@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Unknown",
+    "link": "https://github.com/Agoric/agoric-sdk/pull/11723#discussion_r2277553290",
+    "quote": "Is there a reason to deviate from the normal convention of HOME=/home/$username?"
+  },
+  {
+    "author": "Unknown",
+    "link": "https://github.com/Agoric/agoric-sdk/pull/11723#discussion_r2277631929",
+    "quote": "seems like a cousin of https://github.com/Agoric/agoric-sdk/blob/d34e615197fd9a78543e25932f995e1084f0aaa6/packages/orchestration/src/utils/gmp.js#L102 ; is there somewhere else they both could live?"
+  },
+  {
+    "author": "Unknown",
+    "link": "https://github.com/Agoric/agoric-sdk/pull/11723#discussion_r2277789797",
+    "quote": "this common *-client.ts code also seems worth DRYing out."
+  }
+]

@@ -1,0 +1,9 @@
+Issue: Add a `trace.sub(prefixStep, subEnable = enable)` method for logging prefix paths.
+Link: https://github.com/Agoric/agoric-sdk/issues/11849
+
+Issue body:
+Currently, https://github.com/Agoric/agoric-sdk/blob/506726b73c5ae8e212466d365f2146d48e53fd53/packages/internal/src/debug.js#L9 makes tracers, each simply labeled by the `name` argument given to `makeTracer`. @dckc , @turadg , and @dtribble suggested treating that `name` as the first step of a prefix, and adding a `.sub(prefixStep)` method to tracers. `sub(prefixStep)` would return a new tracer with `prefixStep` added on as an additional prefix. This enable patterns such as those to be explored by https://github.com/Agoric/agoric-sdk/pull/11833 in which tracers are passed as first class values through a tree of execution contexts, where each execution context only has the power to log tracer output with *at least* the prefix of the tracer it is given. (In the current and expected designs: unless it directly calls `makeTracer`) It can then use `sub` to create and pass out tracers whose prefix is like their's but with more steps on the right.
+
+In discussion with @dckc we realized that `sub` should also take the same optional second argument that `makeTracer` takes. If `makeTracer`'s `enable argument is omitted, it should continue defaulting to `true` as it current does. If `sub`'s enable argument is omitted, it should default the its parent's `enable` setting.
+
+Comments:

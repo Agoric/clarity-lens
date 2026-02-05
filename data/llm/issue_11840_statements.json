@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue title",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11840",
+    "quote": "ymax-planner should log errors rather than crashing"
+  }
+]

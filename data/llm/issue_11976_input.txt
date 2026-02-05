@@ -1,0 +1,26 @@
+Issue: ymax-planner should have some indication of what version of code it's running in the logs
+Link: https://github.com/Agoric/agoric-sdk/issues/11976
+
+Issue body:
+## What is the Problem Being Solved?
+
+Currently it's not straightforward to understand what version of the ymax-planner is running by looking at the logs
+
+## Description of the Design
+
+For example, have ymax-planner log out the git hash would be helpful in determine what version is running
+
+### Security
+Git hash is already public
+
+### Scaling
+
+### Testing
+
+### Upgrade
+
+
+## Priortization
+This issue is just a nice-to-have and will be tagged accordingly
+
+Comments:

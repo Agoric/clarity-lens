@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12215",
+    "quote": "We probably want to know when the size get to more than 80% of the max."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12215",
+    "quote": "Either: Explicit check of the bundle size (compressed), accounting for tx overhead"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12215",
+    "quote": "Reduce the allowed tx size of the validator already used in CI for ymax"
+  }
+]

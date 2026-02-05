@@ -1,0 +1,16 @@
+Issue: Implement and plumb IcaAccount['executeEncodedTxWithMeta']
+Link: https://github.com/Agoric/agoric-sdk/issues/11994
+
+Issue body:
+> The comment indicates incomplete implementation where `seq` is hardcoded to `null`. This should be documented as a known limitation or tracked with a proper issue reference.
+
+_Originally posted by @Copilot in https://github.com/Agoric/agoric-sdk/pull/11980#discussion_r2377306337_
+
+1. Implement `connection.sendWithMeta(...): Vow<{ result: Vow<Bytes>, meta: Record<string, any> }>` as part of the Network API.
+2. Have the `agoric-sdk/vats/src/ibc.js` expose its sequence number in the returned `const meta = { traffic: [{ src: ['ibc', portID, channelID],  dst: ['ibc', portID, channelID], seq: sequence }] }`
+3. Create a new `IcaAccountKit['account']['executeEncodedTxWithMeta']` method, using `sendWithMeta`,
+4. Use that in `CosmosOrchestrationAccountKit['executeEncodedTxWithMeta']`, postprocessing the returned `meta` to inject the CaipChainId
+
+This will take a coordinated vat upgrade to accomplish with careful attention to backward compatibility, since `vat-ibc`, `vat-network`, and `vat-orchestration` will all be affected.
+
+Comments:

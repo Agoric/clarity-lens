@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue #11911",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11911",
+    "quote": "We want to make sure that agoric-sdk docker images are stable regardless of the current dirty state of the local repo."
+  },
+  {
+    "author": "Issue #11911",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11911",
+    "quote": "Aka the build artifact should only come from inside the docker image."
+  }
+]

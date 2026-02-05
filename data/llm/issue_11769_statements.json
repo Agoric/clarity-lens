@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11769",
+    "quote": "Release instance will look at `ymax` paths and the staker governed instance"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11769",
+    "quote": "Testing instance looks at `ymax0` and the ymaxControl contract"
+  }
+]

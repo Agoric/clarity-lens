@@ -1,0 +1,81 @@
+Issue: CCTP live watcher failed intermittently while lookback succeeded
+Link: https://github.com/Agoric/agoric-sdk/issues/12077
+
+Issue body:
+During CCTP transaction monitoring, we observed that most transactions were successfully detected in Live Mode by the resolver, while one transaction timed out after 30 minutes in Live Mode but was later detected as completed in Lookback Mode.
+
+This indicates the transaction actually succeeded on-chain, but the live event watcher missed it.
+
+Comments:
+- @ rabi-siddique | 2025-10-08T12:17:55Z | https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3381247719
+> WebSocket connections may disconnect due to network issues or idle timeouts, but by using the Alchemy SDK with built-in retry logic, you can ensure a more resilient connection. This will keep your application listening for real-time events even after temporary disconnections.
+
+Source: https://www.alchemy.com/support/why-is-my-websocket-disconnecting-or-stopping-listening
+
+- @ rabi-siddique | 2025-10-08T12:22:21Z | https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3381263594
+Alchemy handles retries and reconnection for WebSockets with its SDK, eliminating the need to manually implement logic using provider.on for temporary network issues. Perhaps we should use Alchemy SDK
+
+- @ rabi-siddique | 2025-10-08T16:15:04Z | https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3382295175
+[VStorage Record of Pending Tx](https://vstorage.agoric.net/?path=published.ymax1.pendingTxs.tx1&endpoint=https%3A%2F%2Fmain-a.rpc.agoric.net%3A443&height=undefined)
+[CCTP tx to Remote Wallet](https://snowtrace.io/tx/0x593fa7495e80af6147ee4d268be97fb77321403368f2fe0ecbc12f3f8fa04ba6?chainid=43114)
+
+Planner logs when resolving tx in live mode:
+
+```
+DEFAULT 2025-10-08T03:42:32.586876194Z [resource.labels.instanceId: 2955438643785246914] [tx1] handling CCTP_TO_EVM tx
+DEFAULT 2025-10-08T03:42:32.586899341Z [resource.labels.instanceId: 2955438643785246914] [tx1] Watching for ERC-20 transfers to: 0xb03F8dF7f7E85124dFD7853c5fC46EA05A39B810 with amount: 1350000
+DEFAULT 2025-10-08T04:12:32.588954951Z [resource.labels.instanceId: 2955438643785246914] [tx1] ✗ No matching transfer found within 30 minutes
+
+```
+
+Once we restarted the planner, it processed the same tx in lookback mode. Logs:
+```
+DEFAULT 2025-10-08T04:30:14.600213210Z [resource.labels.instanceId: 2955438643785246914] [tx1] handling CCTP_TO_EVM tx
+DEFAULT 2025-10-08T04:30:17.973720281Z [resource.labels.instanceId: 2955438643785246914] [tx1] end time is in the past
+DEFAULT 2025-10-08T04:30:17.974427059Z [resource.labels.instanceId: 2955438643785246914] [tx1] Searching blocks 69950948 → 69952895 for Transfer to 0xb03F8dF7f7E85124dFD7853c5fC46EA05A39B810 with amount 1350000
+DEFAULT 2025-10-08T04:30:18.057113346Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69950948 → 69950957
+DEFAULT 2025-10-08T04:30:18.145323732Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69950958 → 69950967
+DEFAULT 2025-10-08T04:30:18.327399239Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69950968 → 69950977
+DEFAULT 2025-10-08T04:30:18.408584052Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69950978 → 69950987
+DEFAULT 2025-10-08T04:30:18.589171535Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69950988 → 69950997
+DEFAULT 2025-10-08T04:30:18.717858244Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69950998 → 69951007
+DEFAULT 2025-10-08T04:30:18.942866981Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951008 → 69951017
+DEFAULT 2025-10-08T04:30:19.033877031Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951018 → 69951027
+DEFAULT 2025-10-08T04:30:19.195108091Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951028 → 69951037
+DEFAULT 2025-10-08T04:30:19.287144916Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951038 → 69951047
+DEFAULT 2025-10-08T04:30:19.446898539Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951048 → 69951057
+DEFAULT 2025-10-08T04:30:19.529357054Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951058 → 69951067
+DEFAULT 2025-10-08T04:30:19.611732323Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951068 → 69951077
+DEFAULT 2025-10-08T04:30:19.851375071Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951078 → 69951087
+DEFAULT 2025-10-08T04:30:19.944072134Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951088 → 69951097
+DEFAULT 2025-10-08T04:30:20.286797616Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951098 → 69951107
+DEFAULT 2025-10-08T04:30:20.363834168Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951108 → 69951117
+DEFAULT 2025-10-08T04:30:20.444184054Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951118 → 69951127
+DEFAULT 2025-10-08T04:30:20.638345426Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951128 → 69951137
+DEFAULT 2025-10-08T04:30:20.726273455Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951138 → 69951147
+DEFAULT 2025-10-08T04:30:20.968068992Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951148 → 69951157
+DEFAULT 2025-10-08T04:30:21.102899283Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951158 → 69951167
+DEFAULT 2025-10-08T04:30:21.259186488Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951168 → 69951177
+DEFAULT 2025-10-08T04:30:21.343974310Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Searching chunk 69951178 → 69951187
+DEFAULT 2025-10-08T04:30:21.503736649Z [resource.labels.instanceId: 2955438643785246914] [tx1] Check: amount=1350000
+DEFAULT 2025-10-08T04:30:21.504389051Z [resource.labels.instanceId: 2955438643785246914] [tx1] [LogScan] Match in tx=0x593fa7495e80af6147ee4d268be97fb77321403368f2fe0ecbc12f3f8fa04ba6
+
+```
+
+- @ rabi-siddique | 2025-10-15T10:44:14Z | https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3405807787
+I need to correct my previous recommendation. I initially suggested migrating to Alchemy SDK because I wasn't certain whether `JsonRpcProvider` in `ethers.js` was using polling or how reliably it worked for real-time events.
+
+By default, `JsonRpcProvider` does NOT use polling (polling: false). Instead, it tries to use [provided filters](https://docs.ethers.org/v6/api/providers/jsonrpc/#:~:text=polling%20%2D%20use%20the%20polling%20strategy%20is%20used%20immediately%20for%20events%3B%20otherwise%2C%20attempt%20to%20use%20filters%20and%20fall%20back%20onto%20polling%20(default%3A%20false)). Only if those methods fail or aren't supported does it fall back to polling. This fallback is unreliable - if the filter setup fails silently or the RPC endpoint has issues, we simply don't get events.
+
+The live watcher missed the transfer event during its 30-minute window because our provider likely failed to establish a filter subscription with Alchemy, and the fallback mechanism didn't kick in properly. The lookback succeeded because it uses direct `getLogs()` queries with explicit block ranges - a completely different RPC method.
+
+- @ rabi-siddique | 2025-10-15T10:45:29Z | https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3405812266
+Even with `polling: true`, there's a timing risk. Default 4-second polling interval means:
+
+- Avalanche (2s blocks): Checks every ~2 blocks - could miss events if RPC call fails during that window
+- Arbitrum (0.3s blocks): Checks every ~13 blocks - high risk of missing events between polls
+
+If a single getLogs() call fails or times out during polling, we miss all events in that 4-second window. Over 30 minutes (450 polls), even a 1% RPC failure rate means ~4-5 missed polling cycles.
+
+- @ rabi-siddique | 2025-10-15T10:45:51Z | https://github.com/Agoric/agoric-sdk/issues/12077#issuecomment-3405813399
+**Recommendation**: Use `WebSocketProvider` for all chains - eliminates both the filter subscription uncertainty and polling gap risks. Our lookback mechanism remains as the safety net for any edge cases.

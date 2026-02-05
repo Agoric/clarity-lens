@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12346",
+    "quote": "Use Node import `conditions` to pick .ts sources instead of .js build output"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12346",
+    "quote": "Once we have `conditions` support in Endo, we can use them for non-build imports"
+  },
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390",
+    "quote": "If we can maintain this I'm ok with conditions but I fail to see how that would work right now."
+  },
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390",
+    "quote": "The only hoop is that we should disallow cross package (non relative) runtime `.ts` imports (`import type` are acceptable) to satisfy publishing requirements."
+  },
+  {
+    "author": "mhofman",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12346#issuecomment-3791636390",
+    "quote": "That means that the entrypoints (declared in `exports` or not), should be `.js`, which can themselves be importing from relative `.ts` files."
+  }
+]

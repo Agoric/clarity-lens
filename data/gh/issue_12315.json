@@ -1,0 +1,102 @@
+{
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "MEMBER",
+  "body": "## What is the Problem Being Solved?\n\nA contract upgrade may introduce a change in an async-flow guest implementation, but it should maintain compatibility with active flows. Currently if a flow fails replay, it is marked as panicked in the hope that future upgrade can handle the situation.\n\nThis can often be wishful thinking because the incompatible flow can now have new activations, resulting in replay logs of both incompatible behaviors.\n\nA contract should be able to chose failing its upgrade if flows fail to replay.\n\n## Description of the Design\n\nAn option to `prepareAsyncFlowTools` to enable this mode, which would cause the `allWokenP` promise to reject if any flows that were not already in a panic state are now reaching a panic state.\n\n### Security\n\nNone\n\n### Scaling\n\nRequires replaying all flows on upgrade, which we currently do.\n\n### Testing\n\nTBD\n\n### Upgrade\n\nThis is a change that should be upgrade compatible and picked up by any async-flow enabled contract built after landing.",
+  "closed_at": null,
+  "closed_by": null,
+  "comments": 0,
+  "comments_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315/comments",
+  "created_at": "2026-01-07T23:47:30Z",
+  "events_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315/events",
+  "html_url": "https://github.com/Agoric/agoric-sdk/issues/12315",
+  "id": 3790727178,
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "blocking": 0,
+    "total_blocked_by": 0,
+    "total_blocking": 0
+  },
+  "labels": [
+    {
+      "color": "0052cc",
+      "default": false,
+      "description": "developer experience",
+      "id": 2776241896,
+      "name": "devex",
+      "node_id": "MDU6TGFiZWwyNzc2MjQxODk2",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/devex"
+    },
+    {
+      "color": "A716D6",
+      "default": false,
+      "description": "related to membrane-based replay and upgrade of async functions",
+      "id": 6872283453,
+      "name": "asyncFlow",
+      "node_id": "LA_kwDODQ3eAs8AAAABmZ65PQ",
+      "url": "https://api.github.com/repos/Agoric/agoric-sdk/labels/asyncFlow"
+    }
+  ],
+  "labels_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315/labels{/name}",
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDODQ3eAs7h8egK",
+  "number": 12315,
+  "performed_via_github_app": null,
+  "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315/reactions"
+  },
+  "repository_url": "https://api.github.com/repos/Agoric/agoric-sdk",
+  "state": "open",
+  "state_reason": null,
+  "sub_issues_summary": {
+    "completed": 0,
+    "percent_completed": 0,
+    "total": 0
+  },
+  "timeline_url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315/timeline",
+  "title": "Async-flow option to fail upgrade if replay panic",
+  "type": {
+    "color": "blue",
+    "created_at": "2024-01-30T12:31:02Z",
+    "description": "A request, idea, or new functionality",
+    "id": 5925149,
+    "is_enabled": true,
+    "name": "Feature",
+    "node_id": "IT_kwDOAZmTrM4AWmkd",
+    "updated_at": "2024-10-08T12:26:01Z"
+  },
+  "updated_at": "2026-01-07T23:59:37Z",
+  "url": "https://api.github.com/repos/Agoric/agoric-sdk/issues/12315",
+  "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/86499?v=4",
+    "events_url": "https://api.github.com/users/mhofman/events{/privacy}",
+    "followers_url": "https://api.github.com/users/mhofman/followers",
+    "following_url": "https://api.github.com/users/mhofman/following{/other_user}",
+    "gists_url": "https://api.github.com/users/mhofman/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/mhofman",
+    "id": 86499,
+    "login": "mhofman",
+    "node_id": "MDQ6VXNlcjg2NDk5",
+    "organizations_url": "https://api.github.com/users/mhofman/orgs",
+    "received_events_url": "https://api.github.com/users/mhofman/received_events",
+    "repos_url": "https://api.github.com/users/mhofman/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/mhofman/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/mhofman/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/mhofman",
+    "user_view_type": "public"
+  }
+}

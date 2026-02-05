@@ -1,0 +1,43 @@
+Issue: Chain halt: `defineDurableKind` not called for tags [asyncFlow]
+Link: https://github.com/Agoric/agoric-sdk/issues/12138
+
+Issue body:
+### **Summary**
+
+Chain halted due to missing durable kind definition for tag `asyncFlow`.
+
+---
+
+### **Logs**
+
+```
+2025-10-20T14:10:41.161Z SwingSet: xsnap: v290: error during vat dispatch() of startVat,[object Object] (Error#1)
+2025-10-20T14:10:41.162Z SwingSet: xsnap: v290: Error#1: defineDurableKind not called for tags: [asyncFlow]
+...
+2025-10-20T14:10:41.203Z SwingSet: controller: (Error#11)
+Error#11: unfinished slog event cosmic-swingset-run-start ...
+Error#12: storage lacks required key kp115870571.state
+...
+2:10PM ERR CONSENSUS FAILURE!!! err="Error: storage lacks required key (a string)"
+```
+
+---
+
+### **Root Cause**
+
+* Vat startup failed because `defineDurableKind` was not invoked for `asyncFlow`.
+* `processRefCounts` failed because it was not prepared for kpids absent from the database because of rollback, leading to a kernel panic.
+
+---
+
+### **Fix**
+
+**PR:** #12135
+**Branch:** `dev-upgrade-22`
+
+**Summary of Fix:**
+
+* Prevents kernel panic when `processRefcounts` encounters an unknown kpid.
+* Logs such occurrences to the console for diagnostics.
+
+Comments:

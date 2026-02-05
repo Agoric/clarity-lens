@@ -1,0 +1,20 @@
+Issue: ymax: gas estimation for cctp + axelar
+Link: https://github.com/Agoric/agoric-sdk/issues/11468
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+## Why
+
+## How
+
+Comments:
+- @ LuqiPan | 2025-09-12T17:00:46Z | https://github.com/Agoric/agoric-sdk/issues/11468#issuecomment-3286098091
+@frazarshad could you fill this ticket out or close it?
+
+- @ dckc | 2025-09-28T00:11:21Z | https://github.com/Agoric/agoric-sdk/issues/11468#issuecomment-3342131855
+I gather this is done as of
+
+ - #11953

@@ -1,0 +1,18 @@
+Issue: ymax: testcases for contract upgradability
+Link: https://github.com/Agoric/agoric-sdk/issues/11465
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+Write the following test cases:
+- [x] baggage test  #11689
+- [ ] restart vat of contract a la fastusdc https://github.com/Agoric/agoric-sdk/blob/27990f604109ac868fac28a2a0c56cf98a664050/packages/fast-usdc-deploy/test/fast-usdc.test.ts#L1061
+
+## Why
+
+## How
+
+Comments:
+- @ dckc | 2025-06-18T20:20:46Z | https://github.com/Agoric/agoric-sdk/issues/11465#issuecomment-2985583114
+#11444 didn't add tests for ymax upgradability, did it?

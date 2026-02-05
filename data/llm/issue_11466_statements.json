@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11466",
+    "quote": "document external interface to the contract and beware of changes that would affect clients"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11466",
+    "quote": "`documentStorageSchema`"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "author": "@dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12322",
+    "quote": "ymax-tool.ts is unfortunately not flexible enough."
+  },
+  {
+    "author": "@dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12322",
+    "quote": "It has separate code for `--invitePlanner` vs `--inviteResolver`."
+  },
+  {
+    "author": "@dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12322",
+    "quote": "Bonus points for a making it flexible without sacrificing type safety."
+  }
+]

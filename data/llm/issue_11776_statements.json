@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue #11776",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11776",
+    "quote": "the scaledPriceAuthority vats mentioned in #9483 (and their governors) should also be terminated"
+  }
+]

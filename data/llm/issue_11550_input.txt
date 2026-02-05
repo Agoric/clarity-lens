@@ -1,0 +1,14 @@
+Issue: ymax: multichian-test is failing.
+Link: https://github.com/Agoric/agoric-sdk/issues/11550
+
+Issue body:
+Multichain-testing tests for ymax contract at https://github.com/Agoric/agoric-sdk/blob/master/multichain-testing/test/ymax0/ymax-deploy.test.ts are failing.
+
+To reproduce:
+- do `yarn install`, `yarn build`
+- do `yarn install` inside `multichain-testing` directory
+- do `make setup start FILE=config.ymax.yaml`
+- do `make deploy-ymax`
+- do `yarn test:ymd test/ymax0/ymax-deploy.test.ts`
+
+Comments:

@@ -1,0 +1,11 @@
+Issue: Implement UI differences from figma
+Link: https://github.com/Agoric/agoric-sdk/issues/11901
+
+Issue body:
+See: https://docs.google.com/document/d/1NQlUYjnWisV-s10Z-itkiHfW4yhrNq-QqVwoU0apA60/edit?usp=sharing
+
+We want to make some changes in the UI that aren't reflected in [figma](https://www.figma.com/design/hrJHP6HQT09f2jQ01VNp52/YMAX). This issue is to track that work as described in the doc.
+
+Comments:
+- @ abad-agoric | 2025-10-06T23:43:20Z | https://github.com/Agoric/agoric-sdk/issues/11901#issuecomment-3374657310
+This ticket is stale. Will need to track UX items as separate individual items or fixes as needed.

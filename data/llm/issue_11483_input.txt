@@ -1,0 +1,25 @@
+Issue: Optionally don't reject if the `vtransferBridgeManager` is called with an unregistered `obj.target`
+Link: https://github.com/Agoric/agoric-sdk/issues/11483
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+Calling `E(vtransferBridgeManager).fromBridge({ target: 'xxx' })` currently rejects if `'xxx'` is not registered.  It would sometimes be more useful to fulfil even if `'xxx'` is unregistered.
+
+## Why
+
+To avoid round-trips and simplify the localchain send path, it would help to prevent errors due to unregistered targets.
+
+## How
+
+Wrap the `target` with another structure to exit early if the target is not found:
+
+```js
+E(vtransferBridgeManager).fromBridge({ target: { onlyIfRegistered: 'xxx' }, ...);
+```
+
+Handle the unwrapping of the `target` and use `targetToApp.has('xxx')` to check for a registration in `prepareBridgeTargetKit.bridgeHandler.fromBridge`, `agoric-sdk/packages/vats/src/bridge-target.js`.
+
+Comments:

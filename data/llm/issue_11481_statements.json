@@ -1,0 +1,27 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+    "quote": "Make `MsgSend` detect a hooked recipient address and redirect it to deposit in the base account address."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+    "quote": "If the `MsgSend` rejects, propagate the rejection."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+    "quote": "Construct a synthetic `import('@agoric/vats/src/types.js').IBCEvent<'receivePacket', 'VTRANSFER_IBC_EVENT'>` with the transfer details, especially `syntheticReceivePacket.target = { onlyIfRegistered: baseAddress }` (to use #11483)"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+    "quote": "Wait for `E(vtransferBridgeManager).fromBridge(syntheticReceivePacket)`"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11481",
+    "quote": "Return the `MsgSendResponse`"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11886",
+    "quote": "If there is no error message, the input should be treated as successful."
+  }
+]

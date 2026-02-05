@@ -1,0 +1,12 @@
+[
+  {
+    "author": "rabi-siddique",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11905#issuecomment-3269696524",
+    "quote": "We may need a way for it to resolve historical logs as well."
+  },
+  {
+    "author": "LuqiPan",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11905#issuecomment-3271473220",
+    "quote": "We need to solve the lookback for:\n\n- [ ] Axelar GMP txns\n- [ ] CCTP(token transfer) to EVM chains\n- [ ] CCTP(token transfer) to Noble chains"
+  }
+]

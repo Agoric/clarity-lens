@@ -1,0 +1,27 @@
+[
+  {
+    "author": "issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+    "quote": "Example: `gmp-status.ts` currently watches GMP transactions but should be renamed to `gmp-watcher.ts`."
+  },
+  {
+    "author": "issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+    "quote": "If so, import and use them instead of maintaining our own definitions."
+  },
+  {
+    "author": "issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+    "quote": "Consolidate/eliminate duplication to simplify maintenance."
+  },
+  {
+    "author": "issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+    "quote": "Extend logic to also validate the **token address** (e.g., ensure it's the correct USDC contract)."
+  },
+  {
+    "author": "issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11831",
+    "quote": "Update the config to include relevant addresses for **all supported EVM chains** in the orchestration layer."
+  }
+]

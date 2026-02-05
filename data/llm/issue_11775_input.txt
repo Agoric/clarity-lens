@@ -1,0 +1,13 @@
+Issue: Remaining old price_feed vats must be terminated
+Link: https://github.com/Agoric/agoric-sdk/issues/11775
+
+Issue body:
+# What
+
+#11274 terminated v111 zcf-b1-4522b-stkATOM-USD_price_feed and its governor, but the remaining old price_feed vats mentioned in #9483 (and their governors) should also be terminated:
+* v29 ATOM-USD_price_feed
+* v68 stATOM-USD_price_feed
+* v98 stOSMO-USD_price_feed
+* v104 stTIA-USD_price_feed
+
+Comments:

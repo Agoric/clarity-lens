@@ -1,0 +1,9 @@
+Issue: Command line support for publishing large bundles in chunks
+Link: https://github.com/Agoric/agoric-sdk/issues/11823
+
+Issue body:
+Add support for submitting large bundles over multiple transactions using chunked bundles agd support.
+
+- This requires reverting `agoric publish` to shell out to `agd` for Ledger key management
+
+Comments:

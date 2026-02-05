@@ -1,0 +1,24 @@
+Issue: Double check the denom for Aave
+Link: https://github.com/Agoric/agoric-sdk/issues/11960
+
+Issue body:
+The goal is to verify that all aave Addresses in axelarConfig.js are correct and accept the correct USDC token (the one supplied by Circle)
+
+Comments:
+- @ frazarshad | 2025-09-19T10:43:03Z | https://github.com/Agoric/agoric-sdk/issues/11960#issuecomment-3311701015
+After thoroughly checking all addresses for both mainnet and testnet, I have verified that only `Ethereum` and `Base` on testnet dont use the Circle USDC token. other than that all tokens use the correct USDC token
+
+- @ frazarshad | 2025-09-19T10:46:34Z | https://github.com/Agoric/agoric-sdk/issues/11960#issuecomment-3311714075
+I also discovered during this testing that `Optimism` and `Arbitrum` call the Circle USDC token as `USDCn` in their [registry](https://search.onaave.com):
+https://search.onaave.com/?q=usdcn%20underlying%20optimism
+https://search.onaave.com/?q=usdcn%20underlying%20arbitrum
+
+This discrepancy does not exist for other chains, leading us to use `USDC A_TOKEN` addresses from this registry instead of `USDCn A_TOKEN` addresses
+
+- @ frazarshad | 2025-09-19T10:47:27Z | https://github.com/Agoric/agoric-sdk/issues/11960#issuecomment-3311717350
+I have also verified Compound addresses just in case. All Compound addresses use the correct USDC token as their underlying token
+
+- @ LuqiPan | 2025-09-19T16:02:31Z | https://github.com/Agoric/agoric-sdk/issues/11960#issuecomment-3312764442
+> Ethereum and Base on testnet
+
+Confirme dit's ethereum testnet and base testnet

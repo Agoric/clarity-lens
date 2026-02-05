@@ -1,0 +1,13 @@
+Issue: Should Refactor Overlap b/w `init-chain-info.js` & `chain-info.core.js`
+Link: https://github.com/Agoric/agoric-sdk/issues/11492
+
+Issue body:
+## What is the Problem Being Solved?
+
+The `chain-info.core.js` in [upcoming portfolio-deploy](https://github.com/Agoric/agoric-sdk/blob/590ba6ee9eeedc0aabd748c941709c7bee0906f6/packages/portfolio-deploy/src/chain-info.core.js) solves the chain-info auto-fetch issue(s) by publishing required info to vstorage. However, this and any overlaps should be refactored to `init-chain-info.js` in the [orchestration package](https://github.com/Agoric/agoric-sdk/blob/master/packages/orchestration/src/proposals/init-chain-info.js). 
+
+Ref(s): 
+- https://github.com/Agoric/agoric-sdk/issues/9807 
+- https://github.com/Agoric/agoric-sdk/issues/11345
+
+Comments:

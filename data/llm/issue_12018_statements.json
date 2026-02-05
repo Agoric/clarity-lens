@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12018",
+    "quote": "The Factory contract should emit events whenever a failure occurs."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12018",
+    "quote": "These events should include failure messages that explain which contract call failed and why."
+  }
+]

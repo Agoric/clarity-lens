@@ -1,0 +1,17 @@
+[
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11546",
+    "quote": "Add a `manager.releaseAccount(chain, reason)` method that does `accountsPending.delete(chain)` and `publishStatus()`."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11546",
+    "quote": "Each `reserveAccount(c)` caller should treat the continuation as a critical section: use `try { ...make info... ; resolveAccount(info) } catch (reason) { releaseAccount(chain, reason) }`."
+  },
+  {
+    "author": "michaelfig",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11546#issuecomment-3019124024",
+    "quote": "we could return Promise<X | undefined> as well as the catch to signal the next in line to try again."
+  }
+]

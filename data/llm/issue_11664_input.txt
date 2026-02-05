@@ -1,0 +1,36 @@
+Issue: `lerna-8` hangs forever on macOS
+Link: https://github.com/Agoric/agoric-sdk/issues/11664
+
+Issue body:
+## Describe the bug
+
+As described in [lerna/lerna#4010](https://github.com/lerna/lerna/issues/4010#issuecomment-2379576487), running Lerna-8 on macOS often hangs forever.  I suspect the new NX integration used by lerna-8 is causing this.
+
+## To Reproduce
+Steps to reproduce the behavior:
+1. On macOS, Check out `agoric-sdk` that uses lerna-8 (such as `b2b928a9d8f18400bb67d23787b169bb184217cd`)
+2. `yarn install`
+3. `yarn lerna exec pwd`
+4. Hangs forever, after:
+```
+MacBookPro:agoric-sdk michael$ yarn lerna exec pwd
+lerna notice cli v8.2.2
+```
+
+## Expected behavior
+Quickly prints out all package directories.
+
+## Platform Environment
+ - what OS are you using? what version of Node.js? macOS, v20.18.3
+ - is there anything special/unusual about your platform? no
+ - what version of the Agoric-SDK are you using? `ymax-v0.1-alpha-65-gb2b928a9d8`
+
+## Additional context
+n/a
+
+## Screenshots
+n/a
+
+Comments:
+- @ kerryj89 | 2025-10-16T21:14:41Z | https://github.com/Agoric/agoric-sdk/issues/11664#issuecomment-3412884412
+I am also running into this issue, used `lerna-lite` to be able to run `lerna run` commands again without stalling, but had other issues around ConventionalGitClient.getCommits with lerna-lite.  So I'm back here again.  But can confirm ever since the NX integration, `lerna run` and some other commands have stalled or taken very long to complete.

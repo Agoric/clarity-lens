@@ -1,0 +1,12 @@
+Issue: incorporate figma design
+Link: https://github.com/Agoric/agoric-sdk/issues/11908
+
+Issue body:
+https://www.figma.com/design/hrJHP6HQT09f2jQ01VNp52/YMAX
+
+Comments:
+- @ LuqiPan | 2025-09-17T16:05:00Z | https://github.com/Agoric/agoric-sdk/issues/11908#issuecomment-3303669896
+https://docs.google.com/spreadsheets/d/1SJPIlz9O7KkxoFXPUITQUqDp0XD3Qg2ZyLJ51Yy2AyI/edit
+
+- @ abad-agoric | 2025-10-06T23:42:48Z | https://github.com/Agoric/agoric-sdk/issues/11908#issuecomment-3374656518
+This ticket is stale. Will need to track UX items as separate individual items or fixes as needed.

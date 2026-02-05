@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue #11780",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11780",
+    "quote": "Migrate to interchainjs for signing"
+  },
+  {
+    "author": "Issue #11780",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11780",
+    "quote": "Migrate to `@hyperweb/telescope` with `useInterchainJs: true, env: 'v-next'`"
+  },
+  {
+    "author": "Issue #11780",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11780",
+    "quote": "Look into what `cosmic-proto` and `client-utils` exports can be replaced with interchainjs exports"
+  }
+]

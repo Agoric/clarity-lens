@@ -1,0 +1,19 @@
+Issue: Utility Refactoring of ibc-transfers.ts multichain-e2e test
+Link: https://github.com/Agoric/agoric-sdk/issues/11496
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+# What
+
+In context of this PR (https://github.com/Agoric/agoric-sdk/pull/10852), there are some review comments which we'll do as a follow-ip under this Github Issue:
+
+- Remove usage of `Agd`, `makeAgd` and use `Chaind`, `makeChaind`
+- Make `runSerial` in agoric/internal and use it for serial promises.
+- Get version from chain-rpc instead of stderr in `chaind-lib.js`
+
+## Why
+
+## How
+
+Comments:

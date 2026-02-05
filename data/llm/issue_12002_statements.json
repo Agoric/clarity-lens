@@ -1,0 +1,7 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12002",
+    "quote": "The planner's search range is: From the time the pending transaction was posted on vstorage Until the latest block published on the EVM chain at the moment the planner started."
+  }
+]

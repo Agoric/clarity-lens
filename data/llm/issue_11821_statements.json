@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11821",
+    "quote": "Support Cosmic Swingset message types for submitting bundles in chunks that are assembled by agd and passed to the Swingset controller as a single bundle."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11821",
+    "quote": "Account for deadline in both time and block height."
+  }
+]

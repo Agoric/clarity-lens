@@ -1,0 +1,11 @@
+Issue: portfolio shape change needed by engine - policyVersion
+Link: https://github.com/Agoric/agoric-sdk/issues/11805
+
+Issue body:
+I think we will want two fields:
+* `policyVersion`, incremented by the contract every time the user sends a transaction that the planner should respond to (rebalance/open new position/adjust target allocation/etc.) and referenced by the planner in outbound transactions (analogous to [HTTP If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#name-conditional-requests))
+* `rebalanceCount` (_the count of acknowledged submissions [from the planner] associated with the current `policyVersion`_), reset to 0 by the contract when incrementing `policyVersion` and incremented by the contract when accepting transactions from the planner, and used to reject stale transactions (also used by the planner to detect when it doesn't need to submit a new plan)
+
+![state flow diagram](https://github.com/user-attachments/assets/ea19643f-1218-491c-b0e0-c3270fb96e91)
+
+Comments:

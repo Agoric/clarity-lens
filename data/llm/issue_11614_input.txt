@@ -1,0 +1,44 @@
+Issue: Vstorage client utility misreports values in non-chronological order
+Link: https://github.com/Agoric/agoric-sdk/issues/11614
+
+Issue body:
+## Describe the bug
+
+Via https://github.com/Agoric/agoric-sdk/issues/11601#issuecomment-3076607644
+
+The [vstorage client utilities](https://github.com/Agoric/agoric-sdk/blob/master/packages/client-utils/src/vstorage.js#L63) have a `readFully` function that walks StreamCells backward in the chain’s history collecting the values and returning them all in ostensibly reverse chronological order, but if any of those StreamCells have more than one value (as can occur if we publish updates more than once in a single block), the subrange will be in forward chronological order.
+
+## To Reproduce
+
+Create a casting topic that publishes a counter and ensure that it occasionally publishes more than one value in a single block. Then, use `readFully` to read all the published values.
+
+## Expected behavior
+
+`readFully` should report values in strictly descending order. You will find that the values from the same block are in ascending order.
+
+## Platform Environment
+
+
+## Additional context
+
+## Screenshots
+
+Comments:
+- @ dckc | 2025-07-17T14:49:47Z | https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3084373400
+Is `readFully` worth maintaining? I'd rather not give the impression that it works well. I'd rather deprecate it.
+
+I'd rather supply an API for iterating over blocks. Hiding multiple async operations under one call was a bad idea, in retrospect.
+
+- @ kriskowal | 2025-07-17T17:18:53Z | https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3084842953
+I agree we should deprecate it. I would be uncomfortable leaving it around if it’s not correct, though.
+
+- @ dckc | 2025-07-17T18:30:15Z | https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3085038705
+adding `.reverse()` is unlikely to make it correct. The way it detects when to stop iterating is fragile. And when it goes bad, the caller just gets nothing. An API that yields each block's info would at least give the caller something before blowing up.
+
+- @ usmanmani1122 | 2025-07-17T18:49:04Z | https://github.com/Agoric/agoric-sdk/issues/11614#issuecomment-3085084707
+> Is `readFully` worth maintaining? I'd rather not give the impression that it works well. I'd rather deprecate it.
+> 
+> I'd rather supply an API for iterating over blocks. Hiding multiple async operations under one call was a bad idea, in retrospect.
+
+I agree and I would have gone to fixing the implementation (async iteration as you suggested) if we weren't working on the newer version of it
+But this issue is easy to fix in the current implementation which is why I have fixed it in a separate PR

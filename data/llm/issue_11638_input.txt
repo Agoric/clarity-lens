@@ -1,0 +1,28 @@
+Issue: remove the need to patch node-fetch
+Link: https://github.com/Agoric/agoric-sdk/issues/11638
+
+Issue body:
+# What
+
+Find a way to not no longer have to patch node-fetch.
+
+
+## Why
+
+The node-fetch version used is incompatible with frozen prototypes. We had [this problem with Axios](https://github.com/Agoric/agoric-sdk/issues/11098), which https://github.com/Agoric/agoric-sdk/pull/11611 removed, but now we have to patch node-fetch, which is a drain.
+
+## How
+
+See https://github.com/Agoric/agoric-sdk/pull/11611#issuecomment-3100001060
+
+```
+: [drop cross-fetch from tendermint-rpc](https://github.com/cosmos/cosmjs/issues/1627#issuecomment-3108797769)
+: use require(esm) (part of Node 22 and [backported to Node 20](https://github.com/nodejs/node/pull/56927/)). 
+: PR up to cross-fetch to support ESM (node-fetch v3)
+: make an `@endo/cross-fetch` that is SES-compatible
+: make an agoric-labs fork and use a package import service to resolve it as a package
+```
+
+cc @kriskowal @samsiegart
+
+Comments:

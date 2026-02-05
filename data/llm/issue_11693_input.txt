@@ -1,0 +1,10 @@
+Issue: Add Testnet Gas Receiver Address for Axelar Integration
+Link: https://github.com/Agoric/agoric-sdk/issues/11693
+
+Issue body:
+As part of the Axelar integration, we've updated the gas receiver address in #11691 to use the correct mainnet address. However, the testnet currently lacks the appropriate gas receiver configuration.
+
+## Task
+Create a PR to add the correct Axelar gas receiver address for the testnet environment. Pass the Axelar-related addresses from the core eval through `privateArgs` to ensure flexibility and maintainability.
+
+Comments:

@@ -1,0 +1,27 @@
+[
+  {
+    "author": "@dckc, @turadg, @dtribble",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+    "quote": "adding a `.sub(prefixStep)` method to tracers"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+    "quote": "`sub(prefixStep)` would return a new tracer with `prefixStep` added on as an additional prefix."
+  },
+  {
+    "author": "@dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+    "quote": "`sub` should also take the same optional second argument that `makeTracer` takes."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+    "quote": "If `makeTracer`'s `enable argument is omitted, it should continue defaulting to `true` as it current does."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11849",
+    "quote": "If `sub`'s enable argument is omitted, it should default the its parent's `enable` setting."
+  }
+]

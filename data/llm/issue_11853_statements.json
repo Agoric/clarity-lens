@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue #11853",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+    "quote": "Update the **remote wallet contract** to emit an **identifier (ID)** upon successfully deploying funds."
+  },
+  {
+    "author": "Issue #11853",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+    "quote": "This identifier should also be known to Agoric."
+  },
+  {
+    "author": "Issue #11853",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+    "quote": "The `txId` seems like the best fit here."
+  },
+  {
+    "author": "Issue #11853",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11853",
+    "quote": "By tying these txIds to the emitted ID from the remote wallet contract logs, we can reconcile pending GMP transactions with actual Axelar resolutions."
+  }
+]

@@ -1,0 +1,61 @@
+Issue: Use different gas limits for different operations
+Link: https://github.com/Agoric/agoric-sdk/issues/12021
+
+Issue body:
+# What
+https://github.com/Agoric/agoric-sdk/blob/f17e3518c33df54cd81d46f0d0c28d35bbef8d28/services/ymax-planner/src/support.ts#L46-L50
+
+`gasEstimates.Wallet` should be split into different values for different operations on the Wallet contract.
+It also might be the case that this value differs for different chains according to the axelar team. we also need to verify that
+
+The comments for `gasLimitEstimates` should also be updated to indicate how we have come to the decision to use these values https://github.com/Agoric/agoric-sdk/pull/12022#pullrequestreview-3285537450
+
+## Why
+Our gas estimation API uses a value called `gasLimit` which is measure of the gas it will take to run the `_execute` function in our EVM contracts (Factory and Wallet contracts)
+Currenlty we have these gasLimits:
+https://github.com/Agoric/agoric-sdk/blob/f17e3518c33df54cd81d46f0d0c28d35bbef8d28/services/ymax-planner/src/support.ts#L46-L50
+
+While the `Factory` contract's gas limit is constant, the `Wallet` contract's execution code is arbitrary i.e. it is dependant on the payload we send
+meaning for different operations such as "supply to pool", "withdraw from pool", "withdraw from evm to noble" can have different `gasLimits`.
+Currently we represent all these values by an upper bound value `gasLimitEstimates.Wallet` but for better usage of gas resources, we should have specific values for each operation.
+
+Comments:
+- @ amessbee | 2025-10-02T13:43:06Z | https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3361285596
+Avg Gas:
+
+| Pool Place | Supply | Withdraw | Deposit For Burn |
+|--------|--------|--------|--------|
+| Aave_Avalanche | [279473](https://testnet.snowtrace.io/tx/0x2067330773740432372d5817f86c240cb8cc33bd90d54630654984a32b783c26?chainid=43113) | [234327](https://testnet.snowtrace.io/tx/0xbdd88bea55ab88d20436bb412dfcb06eeea50a0df8ac72b3e986414539887e9d?chainid=43113) | [196210](https://testnet.snowtrace.io/tx/0x2301b84ec70eb95b6d1a73432246830b9db3aa5518355223fceeee8c27f9eb2f?chainid=43113) |
+| Aave_Arbitrum | [259756](https://sepolia.arbiscan.io/tx/0x29723aa6f31a3ee136ebf64b069e516d84051966f34d78e90906c10173808ae7) | [240805](https://sepolia.arbiscan.io/tx/0x5b3dd745a6bd421d4f8796919c698b7a11b5e5fa411c6080507d0559f44c5c28) | [156736](https://sepolia.arbiscan.io/tx/0x6d3878d4faaa750d3b526341b43665fd6c2ce73a49e5751a38e95b259827dca9) |
+| Aave_Ethereum | - | - | [151,320](https://sepolia.etherscan.io/tx/0x03ea102e5b3c825590b46b93c422c9fac5b5d582fb235d3826d6802acd42a1d4) |
+| Compound_Ethereum |  [151692](https://sepolia.etherscan.io/tx/0x53224bc14fde23c0440b658fd468d5c021dfbc27ee6a2696bd374b65bf1ebf8d) | [123081](https://sepolia.etherscan.io/tx/0x104d046beec46a4af574f745ad0bf7f6635f6f8761916677fadb99ace49164c9) | [151320](https://sepolia.etherscan.io/tx/0xde99265ff935531bef90a93bf5aa4365de32a512c0df46b9e36a7d8d608dadcb) |
+| Compound_Arbitrum | - | - | [156736](https://sepolia.arbiscan.io/tx/0x68913c0285739647da0127c18f9920c82a27a9562d61627526f0eb8a43c3209b) |
+| Compound_Base | [150898](https://sepolia.basescan.org/tx/0xfffc8b339d2d6c66a987c39de9774d9e9416c61b287a355e7612d0bc09cf7315) and [133798](https://sepolia.basescan.org/tx/0x2cc65055de5c92615969425a46b0a54182508f658318b3f3a8bd31493bd485c2) | [122287](https://sepolia.basescan.org/tx/0xe989503c2bd3d4f46c5ee5ccdb531f8ead9b4e5f0b1d8c119b04a26b8efc3b86) | [156727](https://sepolia.basescan.org/tx/0x009983afd4b087ecfa5acfef0c35dd3663864935d0401ecc4a2aa97adfbf2654) |
+
+- @ dckc | 2025-10-02T17:02:10Z | https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3362188882
+@amessbee nice work collecting the gas details. let's please capture the tx hashes of the transactions where we got the data above.
+
+- @ amessbee | 2025-10-08T10:24:37Z | https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3380845555
+Based on the above data, we are making the following changes: https://github.com/Agoric/agoric-sdk/pull/12076
+
+- @ dckc | 2025-10-16T23:59:01Z | https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3413279614
+## makeAccount on Optimism
+
+a data point:
+
+
+Gas Limit & Usage by Txn:
+26,400,000 | 869,398 (3.29%)
+Gas Fees:
+Base: 0.000000571 Gwei |Max: 0.000120631 Gwei |Max Priority: 0.00012 Gwei
+
+https://optimistic.etherscan.io/tx/0x91d54f0ebaadf832d09a363256f531fc7524b25d955d0aaaa96ab91e72a068a6
+
+there are lots of gas numbers on Axelarscan; I'm not sure what to make of them
+
+https://axelarscan.io/gmp/0xb1efa01517264ca0882c5ed603419d2e44118f7bb353550db35017d2945d74a7-3033114
+
+- @ abad-agoric | 2025-10-21T17:56:11Z | https://github.com/Agoric/agoric-sdk/issues/12021#issuecomment-3428365636
+Abad Notes: This protects us from having Axelar charge us outrageous fees. Not required for first instance of beta. But a should have.
+
+But we need to make sure we don't make the estimates too tight.

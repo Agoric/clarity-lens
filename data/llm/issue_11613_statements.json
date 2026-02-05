@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue #11613",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11613",
+    "quote": "Given an address, a CoreEval can get a promise for a depositFacet without `namesByAddressAdmin`."
+  }
+]

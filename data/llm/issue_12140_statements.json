@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12140",
+    "quote": "in the future, to speed up how quickly a user's request is fulfilled, we should move to doing steps concurrently where possible (other than for steps with dependencies)."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12140#issuecomment-3427049406",
+    "quote": "This needs support in the contract too."
+  },
+  {
+    "author": "dckc",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12140#issuecomment-3706353187",
+    "quote": "The UI could be updated to say so:"
+  }
+]

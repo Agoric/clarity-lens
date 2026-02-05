@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue #11702",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+    "quote": "Our Node version policy is to support the latest Active and Maintenance LTS."
+  },
+  {
+    "author": "Issue #11702",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+    "quote": "Once Node 24 hits Active, that will require supporting it and allow dropping Node 20."
+  },
+  {
+    "author": "Issue #11702",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+    "quote": "At that time we can drop ts-blank-space because Node 22 and 24 have built-in support for stripping types from `.ts` files."
+  },
+  {
+    "author": "Issue #11702",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+    "quote": "Must not affect chain behavior but testing should verify that."
+  },
+  {
+    "author": "Issue #11702",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11702",
+    "quote": "The PR should not merge until Node 24 becomes Active LTS in October, but it can be prepared in advance."
+  }
+]

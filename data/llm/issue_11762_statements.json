@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11762",
+    "quote": "Bump Typedoc to latest"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11762",
+    "quote": "Opt into a strategy that finds package exports (so we don't have to make a typedoc.json for every package, something that can be forgotten)"
+  }
+]

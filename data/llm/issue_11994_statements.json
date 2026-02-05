@@ -1,0 +1,27 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+    "quote": "Implement `connection.sendWithMeta(...): Vow<{ result: Vow<Bytes>, meta: Record<string, any> }>` as part of the Network API."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+    "quote": "Have the `agoric-sdk/vats/src/ibc.js` expose its sequence number in the returned `const meta = { traffic: [{ src: ['ibc', portID, channelID],  dst: ['ibc', portID, channelID], seq: sequence }] }`"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+    "quote": "Create a new `IcaAccountKit['account']['executeEncodedTxWithMeta']` method, using `sendWithMeta`,"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+    "quote": "Use that in `CosmosOrchestrationAccountKit['executeEncodedTxWithMeta']`, postprocessing the returned `meta` to inject the CaipChainId"
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11994",
+    "quote": "This will take a coordinated vat upgrade to accomplish with careful attention to backward compatibility, since `vat-ibc`, `vat-network`, and `vat-orchestration` will all be affected."
+  }
+]

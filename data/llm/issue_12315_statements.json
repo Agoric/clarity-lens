@@ -1,0 +1,12 @@
+[
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12315",
+    "quote": "A contract should be able to chose failing its upgrade if flows fail to replay."
+  },
+  {
+    "author": null,
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12315",
+    "quote": "An option to `prepareAsyncFlowTools` to enable this mode, which would cause the `allWokenP` promise to reject if any flows that were not already in a panic state are now reaching a panic state."
+  }
+]

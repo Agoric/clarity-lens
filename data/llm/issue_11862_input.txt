@@ -1,0 +1,34 @@
+Issue: ymax-planner should provide withdraw step from Eth -> Agoric (using NFA)
+Link: https://github.com/Agoric/agoric-sdk/issues/11862
+
+Issue body:
+# What
+Currently our implementation performs withdraw from Eth -> Agoric in multiple steps
+```
+Eth -> Noble through CCTP
+Noble -> Agoric through IBC
+```
+these are represented as different `flow` steps that are passed to the `Rebalance` offer.
+We should be able to have a single `flow` step for Eth -> Agoric as well
+
+Comments:
+- @ dckc | 2025-09-02T15:49:54Z | https://github.com/Agoric/agoric-sdk/issues/11862#issuecomment-3245903446
+> We should be able to have a single flow step for Eth -> Agoric as well
+
+help me understand why?
+
+- @ dckc | 2025-09-28T00:23:22Z | https://github.com/Agoric/agoric-sdk/issues/11862#issuecomment-3342139307
+Is this the Noble forwarding account optimization?
+
+- @ dckc | 2025-10-08T21:35:35Z | https://github.com/Agoric/agoric-sdk/issues/11862#issuecomment-3383322000
+parts:
+
+ 1. setting up the NFA - https://github.com/Agoric/agoric-sdk/pull/12082
+    - `computeNobleForwardingAddress` - equivalent of `GenerateAddress` defined in `types/account.go`.
+    - function to make the memo
+    - IBC tx to create it
+      - see also [register-forwarding-acct.ts](https://gist.github.com/rabi-siddique/4d03f0d59bc272b64542be4be315d606#file-register-forwarding-acct-ts)
+ 2. getting notified of funds arrival to progress the steps (i.e. using `receiveUpcall`) - https://github.com/Agoric/agoric-sdk/pull/12088
+    - ? how to match incoming event with pending txId
+       - : check against noble channel (and fwding address?); then ask resolver to look up CCTP txId by amount
+ 3. generate new steps (see also #12078)     - alternative: peephole combine EVM->noble->Agoric in the contract

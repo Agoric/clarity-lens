@@ -1,0 +1,47 @@
+Issue: Improve Remote EVM Setup: Gas Funding and Management
+Link: https://github.com/Agoric/agoric-sdk/issues/11589
+
+Issue body:
+## Overview
+
+Currently, when creating a remote EVM account, we rely on a response from the EVM side back to Agoric. This response includes the address of the newly created remote account. However, for this mechanism to work correctly, the Factory contract on the EVM chain must be pre-funded with native tokens (e.g., ETH, AVAX, etc.) to cover the gas costs of this response.
+
+## Current Limitations
+
+### 1. Manual Funding Requirement
+
+The Factory contract must be manually funded with native EVM tokens (e.g., ETH, AVAX) beforehand. This approach is error-prone and fragile, especially when scaling across multiple chains or deployments.
+
+### 2. Hardcoded Gas Amount
+
+Due to the lack of a reliable gas estimation service from Axelar on mainnet, the Factory contract currently **hardcodes a gas value**. According to Milap from Axelar:
+
+> We offer [on-chain gas estimation](https://docs.axelar.dev/dev/gas-service/on-chain-estimation/), but it’s in alpha and not available on mainnet yet, txs might get stuck if gas is volatile
+
+### 3. Remote EVM Account Cannot Respond
+
+Once the remote account is created, it **cannot send a response back to Agoric**. Although the logic to do this is straightforward and could be replicated from the Factory contract, the **same issue of gas funding applies** here too.
+
+## Tasks
+- [ ] Design and implement a dynamic or configurable gas estimation mechanism in the contract.
+- [ ] Design and automate the funding process for the Factory contract.
+- [x] Remove the hardcoded gas limit from the Factory contract.
+- [ ] Implement the ability for remote EVM accounts to send responses back to Agoric.
+- [ ] Ensure remote accounts receive native gas tokens to support outgoing transactions.
+
+Comments:
+- @ dckc | 2025-09-20T22:25:04Z | https://github.com/Agoric/agoric-sdk/issues/11589#issuecomment-3315297440
+@rabi-siddique is this issue addressed at all yet?
+
+- @ rabi-siddique | 2025-09-21T08:49:52Z | https://github.com/Agoric/agoric-sdk/issues/11589#issuecomment-3315791991
+> @rabi-siddique is this issue addressed at all yet?
+
+Apart from removing the hard coded gas limit, the other stuff isn't complete. 
+
+Also, I think the last 2 tasks are something we don't plan to do either as we don't have any usecases related to it, at least for now.
+
+- @ dckc | 2025-09-29T14:30:32Z | https://github.com/Agoric/agoric-sdk/issues/11589#issuecomment-3347320515
+internal discussion concluded that this is done to a certain extent; the remaining work is in...
+
+ - https://github.com/Agoric/agoric-sdk/issues/12020
+ - https://github.com/Agoric/agoric-sdk/issues/12021

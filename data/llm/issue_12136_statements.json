@@ -1,0 +1,27 @@
+[
+  {
+    "author": "Issue #12136",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+    "quote": "Add a new Github action that is only triggered."
+  },
+  {
+    "author": "Issue #12136",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+    "quote": "It takes a package name and a script target (e.g. `portfolio-deploy`, `deploy-devnet`)"
+  },
+  {
+    "author": "Issue #12136",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+    "quote": "It gets the same JS environment as the test jobs"
+  },
+  {
+    "author": "Issue #12136",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+    "quote": "It runs the command in that environment, capturing all logs and the build artifacts"
+  },
+  {
+    "author": "Issue #12136",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/12136",
+    "quote": "It outputs in the job log what to do next (take the artifacts to https://cosgov.org/, etc)"
+  }
+]

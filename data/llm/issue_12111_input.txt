@@ -1,0 +1,27 @@
+Issue: perf test wrapped marshaller
+Link: https://github.com/Agoric/agoric-sdk/issues/12111
+
+Issue body:
+# What
+
+perf test wrapped marshaller
+
+## Why
+
+Determine impact
+Fine tune caching
+
+## How
+
+Run fast usdc chain impact test
+
+- Compare against baseline `wrapRemoteMarshallerDirectSend`
+- Compare cache using Map instead of WeakMap
+
+Comments:
+- @ mhofman | 2025-11-07T21:45:54Z | https://github.com/Agoric/agoric-sdk/issues/12111#issuecomment-3505105054
+The caching marshaller shows an improvement of 5% on the fast usdc chain impact test using direct invocation instead of continuing invitations. The improvement is slightly higher when using continuing invitations.
+
+I have not tested the Map vs WeakMap but #12195 switches to using `Map` only.
+
+The chain impact test is not suitable to test impact of different cache sizes.

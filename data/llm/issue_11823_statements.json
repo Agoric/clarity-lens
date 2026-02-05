@@ -1,0 +1,12 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11823",
+    "quote": "Add support for submitting large bundles over multiple transactions using chunked bundles agd support."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11823",
+    "quote": "This requires reverting `agoric publish` to shell out to `agd` for Ledger key management"
+  }
+]

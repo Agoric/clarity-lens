@@ -1,0 +1,22 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+    "quote": "To support testing of Axelar-related workflows in the Portfolio contract, we need to integrate [`axelar-local-dev`](https://github.com/agoric-labs/agoric-to-axelar-local) (based on our fork, which adds Agoric support)."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+    "quote": "With `axelar-local-dev` in place, we can simulate cross-chain communication and develop integration tests similar to those in [`dapp-evm`](https://github.com/agoric-labs/dapp-evm)."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+    "quote": "Integrate `axelar-local-dev` into the Agoric SDK"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11530",
+    "quote": "Write integration tests to validate Axelar GMP flows and Proxy interactions"
+  }
+]

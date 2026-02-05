@@ -1,0 +1,7 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11861",
+    "quote": "We should capture additional metadata from the execution to improve debugging, and analytics."
+  }
+]

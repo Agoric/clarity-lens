@@ -1,0 +1,19 @@
+Issue: resolver fails to resolve pending transaction if it completes after planner startup
+Link: https://github.com/Agoric/agoric-sdk/issues/12002
+
+Issue body:
+When a contract posts a pending transaction to vstorage before the planner is started, and the transaction has not yet completed on the EVM chain, the planner is unable to resolve it once it starts.
+
+## Scenario
+- A contract posts a pending transaction to vstorage. The planner is not running at this time.
+- The planner is started while the transaction is still pending (not yet completed on the EVM chain).
+- The planner processes the pending transaction in lookback mode.
+- The planner’s search range is:
+    - From the time the pending transaction was posted on vstorage
+    - Until the latest block published on the EVM chain at the moment the planner started.
+
+Since the transaction was not yet complete during this range, it falls outside of the planner’s search window. As a result, the transaction gets resolved with `failed` status after searching range is complete.
+
+Comments:
+- @ dckc | 2025-10-01T18:25:12Z | https://github.com/Agoric/agoric-sdk/issues/12002#issuecomment-3357593971
+see https://github.com/Agoric/agoric-sdk/pull/12031#pullrequestreview-3289775200

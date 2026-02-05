@@ -1,0 +1,42 @@
+Issue: ymax-planner: race conditions in subscription tracking
+Link: https://github.com/Agoric/agoric-sdk/issues/11802
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+  Race condition scenarios:
+  1. Same amount transfers: Two users transfer identical amounts to the same address simultaneously. We might attribute User A's transaction to User B's subscription
+  2. Transaction completes before planner starts watching:
+    - CCTP transaction executes and completes on destination chain
+    - Planner picks up subscription from vstorage events
+    - Starts watching for transfer that already happened
+    - Subscription times out even though transaction succeeded
+
+Comments:
+- @ amessbee | 2025-08-22T11:09:50Z | https://github.com/Agoric/agoric-sdk/issues/11802#issuecomment-3213994181
+@rabi-siddique IMO (1) is not a real issue because we have unique remote addresses for each portfolio on each target chain. So, even if some arbitrary tx lands exact same (or more) USDC in the A's address, it does very little harm, i.e., in the worst-case 
+- settlement will fail and contract will throw because it couldn't find the tx in the registry or 
+- it could settle a tx that is not complete yet but that's okay because money required for the next steps is already there.
+
+@dckc @LuqiPan thoughts?
+
+- @ rabi-siddique | 2025-10-07T08:27:49Z | https://github.com/Agoric/agoric-sdk/issues/11802#issuecomment-3375760152
+> Transaction completes before planner starts watching:
+> - CCTP transaction executes and completes on destination chain
+> - Planner picks up subscription from vstorage events
+> - Starts watching for transfer that already happened
+> - Subscription times out even though transaction succeeded
+
+Look back mode addresses this problem.
+
+- @ rabi-siddique | 2025-10-07T08:51:08Z | https://github.com/Agoric/agoric-sdk/issues/11802#issuecomment-3375848924
+> Same amount transfers: Two users transfer identical amounts to the same address simultaneously. We might attribute User A's transaction to User B's subscription
+
+This is possible with CCTP transactions only.
+
+- @ dckc | 2025-10-07T22:39:55Z | https://github.com/Agoric/agoric-sdk/issues/11802#issuecomment-3378946198
+> We might attribute User A's transaction to User B's subscription
+
+Please explain the screw case(s) more concretely.
+
+Supposing `tx43` is headed for an account on Avalanche, is it always the case that `tx43.destinationAddress` is the same as `accountIdByChain.Avalanche` for some `portfolio23`? Or can the `destinationAddress` be an account not owned by any ymax portfolio?

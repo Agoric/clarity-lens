@@ -1,0 +1,26 @@
+Issue: getting depositFacet in advance of provisioning requires excess authority
+Link: https://github.com/Agoric/agoric-sdk/issues/11613
+
+Issue body:
+## Describe the bug
+
+The current method to send ERTP payments to the owner of an address before they have provisioned a smartWallet uses `E(namesByAddressAdmin).reserve(address)`; [namesByAddressAdmin](https://docs.agoric.com/guides/integration/name-services.html#namesbyaddress-namesbyaddressadmin-and-depositfacet-per-account-namespace) is authority to update the entire nameHub; clearly excess authority.
+
+## Expected behavior
+
+Given an address, a CoreEval can get a promise for a depositFacet without `namesByAddressAdmin`.
+
+## Additional context
+
+related:
+ - #10722
+ - #8594
+
+Comments:
+- @ dckc | 2025-07-16T21:53:22Z | https://github.com/Agoric/agoric-sdk/issues/11613#issuecomment-3081209638
+Modulo updating static types (`XXX move this into BootstrapPowers`), this fixed in 64f0ee20d56f40c9a73c87811500340fcfc20423
+part of #11606
+
+cc @michaelfig @LuqiPan 
+
+cc devrel / @amessbee - if this isn't clear, here's hoping we can talk about some docs or somthing

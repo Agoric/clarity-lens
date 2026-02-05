@@ -1,0 +1,33 @@
+Issue: Async-flow option to fail upgrade if replay panic
+Link: https://github.com/Agoric/agoric-sdk/issues/12315
+
+Issue body:
+## What is the Problem Being Solved?
+
+A contract upgrade may introduce a change in an async-flow guest implementation, but it should maintain compatibility with active flows. Currently if a flow fails replay, it is marked as panicked in the hope that future upgrade can handle the situation.
+
+This can often be wishful thinking because the incompatible flow can now have new activations, resulting in replay logs of both incompatible behaviors.
+
+A contract should be able to chose failing its upgrade if flows fail to replay.
+
+## Description of the Design
+
+An option to `prepareAsyncFlowTools` to enable this mode, which would cause the `allWokenP` promise to reject if any flows that were not already in a panic state are now reaching a panic state.
+
+### Security
+
+None
+
+### Scaling
+
+Requires replaying all flows on upgrade, which we currently do.
+
+### Testing
+
+TBD
+
+### Upgrade
+
+This is a change that should be upgrade compatible and picked up by any async-flow enabled contract built after landing.
+
+Comments:

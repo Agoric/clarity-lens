@@ -1,0 +1,72 @@
+Issue: `pack and install xsnap` test fails on version bumps
+Link: https://github.com/Agoric/agoric-sdk/issues/11896
+
+Issue body:
+## Describe the bug
+I'm not sure how it worked in u20 days (when this test was introduced in https://github.com/Agoric/agoric-sdk/pull/11503), but the test assumes that deps of the xsnap package can be installed. That works as long as the version in the deps is already published, which is true for most PR, except for the release PRs that bump versions (e.g. https://github.com/Agoric/agoric-sdk/pull/11894)
+
+## To Reproduce
+Run the release steps and notice the PR failing
+
+## Logs
+```
+not ok 82 - install › pack and install xsnap %ava-dur=14973ms
+  ---
+    name: AssertionError
+    message: Rejected promise returned by test
+    values:
+      'Rejected promise returned by test. Reason:': |-
+        ExecaError ***
+          command: 'npm install',
+          cwd: '/tmp/xsnap-LThDNO/package',
+          durationMs: 11201.861749,
+          escapedCommand: 'npm install',
+          exitCode: 1,
+          failed: true,
+          ipcOutput: [],
+          isCanceled: false,
+          isForcefullyTerminated: false,
+          isGracefullyCanceled: false,
+          isMaxBuffer: false,
+          isTerminated: false,
+          pipedFrom: [],
+          shortMessage: 'Command failed with exit code 1: npm install',
+          stderr: `npm error code ETARGET␊
+          npm error notarget No matching version found for @agoric/internal@0.4.0-u22.0.␊
+          npm error notarget In most cases you or one of your dependencies are requesting␊
+          npm error notarget a package version that doesn't exist.␊
+          npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2025-09-08T16_40_31_618Z-debug-0.log`,
+          stdio: [
+            undefined,
+            '',
+            `npm error code ETARGET␊
+            npm error notarget No matching version found for @agoric/internal@0.4.0-u22.0.␊
+            npm error notarget In most cases you or one of your dependencies are requesting␊
+            npm error notarget a package version that doesn't exist.␊
+            npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2025-09-08T16_40_31_618Z-debug-0.log`,
+          ],
+          stdout: '',
+          timedOut: false,
+          message: `Command failed with exit code 1: npm install␊
+          ␊
+          npm error code ETARGET␊
+          npm error notarget No matching version found for @agoric/internal@0.4.0-u22.0.␊
+          npm error notarget In most cases you or one of your dependencies are requesting␊
+          npm error notarget a package version that doesn't exist.␊
+          npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2025-09-08T16_40_31_618Z-debug-0.log`,
+        ***
+    at: >-
+      npm error A complete log of this run can be found in:
+      /home/runner/.npm/_logs/2025-09-08T16_40_31_618Z-debug-0.log
+
+      async packages/xsnap/test/install.test.js:18:3
+  ...
+```
+
+## Expected behavior
+Test passing
+
+## Additional context
+Not sure how to address this. Maybe some forced resolution for the deps? We don't actually need them to get `npm install` to succeed.
+
+Comments:

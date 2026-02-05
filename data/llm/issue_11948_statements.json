@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue #11948",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11948",
+    "quote": "`agd build` and possibly more mundane `yarn install` should default to an immutable lockfile, with a clear / easy process for developers to update dependencies and refresh the lockfile when needed."
+  },
+  {
+    "author": "Issue #11948",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11948",
+    "quote": "Either using [`enableImmutableInstalls`](https://yarnpkg.com/configuration/yarnrc#enableImmutableInstalls) in `yarnrc.yml` or sprinkling a few `--immutable` for scripts that invoke `yarn install` where possible."
+  },
+  {
+    "author": "Issue #11948",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11948",
+    "quote": "If the former, the places that do not support immutable or require changing the lockfile would need to switch to using `--no-immutable` or using `YARN_ENABLE_IMMUTABLE_INSTALLS=false`"
+  }
+]

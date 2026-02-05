@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11485",
+    "quote": "Detect and report flakes to Slack for tests running on master or on PRs."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11485",
+    "quote": "Not final but one way could be by comparing different workflow runs on the same commit SHA."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11485",
+    "quote": "Technically, the _conclusion_ for all workflows on the same commit should have the same status."
+  }
+]

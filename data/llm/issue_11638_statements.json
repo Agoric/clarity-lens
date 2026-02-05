@@ -1,0 +1,32 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+    "quote": "Find a way to not no longer have to patch node-fetch."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+    "quote": "drop cross-fetch from tendermint-rpc"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+    "quote": "use require(esm) (part of Node 22 and backported to Node 20)."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+    "quote": "PR up to cross-fetch to support ESM (node-fetch v3)"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+    "quote": "make an `@endo/cross-fetch` that is SES-compatible"
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11638",
+    "quote": "make an agoric-labs fork and use a package import service to resolve it as a package"
+  }
+]

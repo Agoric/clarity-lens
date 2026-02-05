@@ -1,0 +1,23 @@
+Issue: Make the repo agent friendly
+Link: https://github.com/Agoric/agoric-sdk/issues/12381
+
+Issue body:
+# What
+
+Umbrella issue for work to make the repo work well with coding agents.
+
+## Why
+
+We use them all the time now. We can be more productive with them if they have the right tooling and context.
+
+## How
+
+- Encode tribal knowledge
+- Progressive disclosure (à la https://github.com/agentsmd/agents.md/issues/135 ) 
+- Tools for common use cases
+- Fast feedback loops
+- Normalize package handling
+  - https://github.com/Agoric/agoric-sdk/pull/12365
+  - https://github.com/Agoric/agoric-sdk/pull/12365
+
+Comments:

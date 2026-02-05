@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11709",
+    "quote": "Implement an offerHandler that will be used by the resolver to initiate offers."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11709",
+    "quote": "This handler should allow the resolver to notify the contract that the CCTP transfer to the remote account address was successful and the funds have been received."
+  },
+  {
+    "author": "Issue body",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11709",
+    "quote": "Once notified, the contract can proceed with deploying the funds to external protocols like Aave or Compound."
+  }
+]

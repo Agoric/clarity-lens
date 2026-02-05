@@ -1,0 +1,32 @@
+Issue: ymax-planner: add timeout and retry handling for pending transactions
+Link: https://github.com/Agoric/agoric-sdk/issues/11800
+
+Issue body:
+<!-- For sub-tasks of larger issues or for one-off tasks. If your issue can affect chain behavior, file a `feature` or `bug_report` instead. -->
+
+- Engine only processes pending transactions in `pending` state
+- Once pending tx is timed out i.e. no success status in 30 minutes, it's permanently abandoned. It is marked as `failed`
+- No way to retry in order to change the status of a `failed` pending tx
+- Contract may incorrectly assume transaction failure when tx actually succeeded after timeout
+
+Comments:
+- @ rabi-siddique | 2025-12-08T17:20:00Z | https://github.com/Agoric/agoric-sdk/issues/11800#issuecomment-3628139732
+A lot has changed since I last reviewed this issue. The description needs to be updated.
+
+- @ rabi-siddique | 2025-12-12T18:02:03Z | https://github.com/Agoric/agoric-sdk/issues/11800#issuecomment-3647574196
+> Once pending tx is timed out i.e. no success status in 30 minutes, it's permanently abandoned. It is marked as failed
+
+No more true. Resolver can mark transactions fail now after https://github.com/Agoric/agoric-sdk/pull/12276
+
+- @ rabi-siddique | 2025-12-12T18:02:45Z | https://github.com/Agoric/agoric-sdk/issues/11800#issuecomment-3647576258
+> Contract may incorrectly assume transaction failure when tx actually succeeded after timeout
+
+Not true anymore. We keep searching for transaction status unless resolved by the resolver or manually
+
+- @ rabi-siddique | 2025-12-12T18:04:32Z | https://github.com/Agoric/agoric-sdk/issues/11800#issuecomment-3647581481
+> No way to retry in order to change the status of a failed pending tx
+
+Not relevant anymore. As now if we mark a tx as "failed", we're pretty sure it was failed on the EVM chain
+
+- @ rabi-siddique | 2025-12-15T16:07:36Z | https://github.com/Agoric/agoric-sdk/issues/11800#issuecomment-3656445626
+Outdated and not relevant anymore.

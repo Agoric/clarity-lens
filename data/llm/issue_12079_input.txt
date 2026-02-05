@@ -1,0 +1,24 @@
+Issue: make LegibleCapData available outside the SDK
+Link: https://github.com/Agoric/agoric-sdk/issues/12079
+
+Issue body:
+# What
+
+Export this from some package
+https://github.com/Agoric/agoric-sdk/blob/58aed4c20700857ed918eb0835365adccdf888db/packages/fast-usdc-deploy/src/utils/config-marshal.js
+
+## Why
+
+It's a useful encoding. 
+
+1. doesn't impose an extra serialization of JSON. 
+2. provides a type slot generic for the shape of the value you get out
+3. has support utilities for validating the shape during decoding
+
+## How
+
+Move it to `@agoric/client-utils`. That package has a build step already so write it with `.ts` syntax. 
+
+Consider also extending the regular `CapData` type to have a second type parameter (after `slot` type) for the type of what you get after decoding.
+
+Comments:

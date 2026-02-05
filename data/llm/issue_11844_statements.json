@@ -1,0 +1,27 @@
+[
+  {
+    "author": "erights",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11844",
+    "quote": "We (at least @michaelfig and I) hope to eventually update `@jessie-check` so that it enforces the full Jessie static safety rules."
+  },
+  {
+    "author": "erights",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11844",
+    "quote": "Ideally it would have the form of `@ts-ignore` and `@ts-expect-error`, so `@jessie-ignore` and `@jessie-expect-error`."
+  },
+  {
+    "author": "michaelfig",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306",
+    "quote": "`@jessie-check` should remain only advisory."
+  },
+  {
+    "author": "michaelfig",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306",
+    "quote": "Highly strict parsing of only the Jessie subset with conformance to the Jessie static rules, with absolutely no \"ignore-me\" annotations, will be accomplished via the `@jessie.js/parse`-based Jessie implementation."
+  },
+  {
+    "author": "michaelfig",
+    "link": "https://github.com/Agoric/agoric-sdk/issues/11844#issuecomment-3271688306",
+    "quote": "This will be enabled via the `'use jessie';` directive (much like `'use strict';`), which will unconditionally reject non-Jessie syntax and violated static rules."
+  }
+]

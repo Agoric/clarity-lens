@@ -1,0 +1,37 @@
+Issue: ymax: FastUSDC must support advancing funds to Address Hooks
+Link: https://github.com/Agoric/agoric-sdk/issues/11478
+
+Issue body:
+## What is the Problem Being Solved?
+
+When FastUSDC advances funds, it detects if the destination is the contract's host chain (agoric) and, if so, uses LocalOrchestrationAccount['send'] to perform the advance instead of IBC Transfer.  Unfortunately, Address Hooks are not accommodated by this method, so sends to a hooked address will end up in an (inaccessible) verbatim encoded `x/bank` account and not the actual base `x/bank` account.  Additionally, the intended destination contract will not receive a transfer notification.
+
+## Description of the Design
+
+This problem can be solved without any changes to FastUSDC.
+
+LocalChainAccount's `MsgSend` transaction message can be rewritten for hooked address receivers to deposit to the base account address.
+
+After the `MsgSend` completes successfully, the LocalChainAccount will call `E(vtransferBridgeManager).fromBridge(obj)` with a forged `obj` that activates the same vtransfer callbacks as an IBC transfer would.
+
+### Security
+
+Providing the `vtransferBridgeManager` to `prepareLocalChainAccountKit` is an increase of the LCA's privileges, but its limited use can be easily audited.
+
+### Scaling
+
+The cost of this new path should not be more than using Address Hooks with IBC Transfer.
+
+### Testing
+
+FastUSDC multichain tests can exercise this feature.
+
+### Upgrade
+
+Can be accomplished entirely via a core-eval upgrading `vat-transfer` and `vat-localchain`.
+
+## Priortization
+
+Highly desirable for ymax's POC.
+
+Comments:
